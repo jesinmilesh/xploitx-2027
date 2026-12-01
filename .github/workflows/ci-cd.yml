@@ -1,0 +1,83 @@
+name: XPLOITX 2027 CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  continuous-integration:
+    name: Build, Security Checks & Automated Tests
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20.x, 22.x, 24.x]
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run Build, Syntax, Asset & Secret Scan Verification
+        run: npm run build
+
+      - name: Run Unit & API Integration Tests
+        run: npm test
+
+      - name: Security Vulnerability Audit (High/Critical Gate)
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Verify Core Deployment Assets
+        run: |
+          test -f api/index.js
+          test -f backend/server.js
+          test -f backend/src/app.js
+          test -f frontend/index.html
+          test -f frontend/pages/portal.html
+          test -f frontend/pages/register-national.html
+          test -f frontend/pages/register-international.html
+          test -f frontend/pages/attendance.html
+          test -f vercel.json
+          test -f config/.env.example
+
+  continuous-deployment:
+    name: Vercel Production Deployment
+    needs: continuous-integration
+    if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+
+      - name: Deploy to Vercel (Requires Configured Repository Secrets)
+        if: ${{ secrets.VERCEL_TOKEN != '' && secrets.VERCEL_ORG_ID != '' && secrets.VERCEL_PROJECT_ID != '' }}
+        uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          vercel-args: '--prod'
+
+      - name: Vercel Secrets Notice
+        if: ${{ secrets.VERCEL_TOKEN == '' || secrets.VERCEL_ORG_ID == '' || secrets.VERCEL_PROJECT_ID == '' }}
+        run: |
+          echo "Vercel CLI deployment secrets not set; Vercel Git integration handles auto-deploy if linked."
