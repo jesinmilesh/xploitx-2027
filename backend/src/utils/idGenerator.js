@@ -4,37 +4,43 @@ const crypto = require('crypto');
 const { isDbMongo, getSqliteDb } = require('../config/database');
 const { Team, Counter, OdLetter } = require('../models/mongooseModels');
 
-function extractTeamSequence(teamId) {
+const { escapeRegex } = require('../security/sanitize');
+
+function extractTeamSequence(teamId, expectedPrefix = null) {
     if (!teamId || typeof teamId !== 'string') return 0;
-    const match = teamId.match(/^XCTF-(?:26|27)-(\d+)$/i);
+    const rx = expectedPrefix
+        ? new RegExp(`^${escapeRegex(expectedPrefix)}-(\\d+)$`, 'i')
+        : /^XCTF-(?:26|27)-(\d+)$/i;
+    const match = teamId.match(rx);
     return match ? parseInt(match[1], 10) : 0;
 }
 
 /**
- * Generates an atomic monotonically increasing Team ID (XCTF-26-XXXX) across MongoDB and SQLite,
+ * Generates an atomic monotonically increasing Team ID (XCTF-27-XXXX) across MongoDB and SQLite,
  * immune to concurrent registration race conditions.
  */
 async function getNextTeamId() {
-    const prefix = (process.env.TEAM_ID_PREFIX || 'XCTF-26').trim();
+    const prefix = (process.env.TEAM_ID_PREFIX || 'XCTF-27').trim();
+    const counterKey = `team_id_seq_${prefix.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`;
 
     if (isDbMongo()) {
-        let counterDoc = await Counter.findById('team_id_seq').lean();
+        let counterDoc = await Counter.findById(counterKey).lean();
         if (!counterDoc) {
             const teams = await Team.find({}, { team_id: 1 }).lean();
             let maxSeq = 0;
             for (const t of teams) {
-                const n = extractTeamSequence(t.team_id);
+                const n = extractTeamSequence(t.team_id, prefix);
                 if (n > maxSeq) maxSeq = n;
             }
             try {
-                await Counter.create({ _id: 'team_id_seq', seq: maxSeq });
+                await Counter.create({ _id: counterKey, seq: maxSeq });
             } catch {
                 // Concurrent init ignored
             }
         }
 
         const updated = await Counter.findOneAndUpdate(
-            { _id: 'team_id_seq' },
+            { _id: counterKey },
             { $inc: { seq: 1 } },
             { upsert: true, returnDocument: 'after' }
         );
@@ -43,7 +49,7 @@ async function getNextTeamId() {
         // Extra defensive collision loop against out-of-band records
         while (await Team.exists({ team_id: `${prefix}-${String(candidateSeq).padStart(4, '0')}` })) {
             const bumped = await Counter.findOneAndUpdate(
-                { _id: 'team_id_seq' },
+                { _id: counterKey },
                 { $inc: { seq: 1 } },
                 { returnDocument: 'after' }
             );
@@ -54,24 +60,24 @@ async function getNextTeamId() {
 
     const db = getSqliteDb();
     if (db) {
-        const existingCounter = await db.get('SELECT seq FROM counters WHERE name = ?', ['team_id_seq']);
+        const existingCounter = await db.get('SELECT seq FROM counters WHERE name = ?', [counterKey]);
         if (!existingCounter) {
             const rows = await db.all('SELECT team_id FROM teams');
             let maxSeq = 0;
             for (const r of rows) {
-                const n = extractTeamSequence(r.team_id);
+                const n = extractTeamSequence(r.team_id, prefix);
                 if (n > maxSeq) maxSeq = n;
             }
-            await db.run('INSERT OR IGNORE INTO counters (name, seq) VALUES (?, ?)', ['team_id_seq', maxSeq]);
+            await db.run('INSERT OR IGNORE INTO counters (name, seq) VALUES (?, ?)', [counterKey, maxSeq]);
         }
 
-        await db.run('UPDATE counters SET seq = seq + 1 WHERE name = ?', ['team_id_seq']);
-        const row = await db.get('SELECT seq FROM counters WHERE name = ?', ['team_id_seq']);
+        await db.run('UPDATE counters SET seq = seq + 1 WHERE name = ?', [counterKey]);
+        const row = await db.get('SELECT seq FROM counters WHERE name = ?', [counterKey]);
         let candidateSeq = row ? row.seq : 1;
 
         while (await db.get('SELECT 1 FROM teams WHERE team_id = ?', [`${prefix}-${String(candidateSeq).padStart(4, '0')}`])) {
-            await db.run('UPDATE counters SET seq = seq + 1 WHERE name = ?', ['team_id_seq']);
-            const nextRow = await db.get('SELECT seq FROM counters WHERE name = ?', ['team_id_seq']);
+            await db.run('UPDATE counters SET seq = seq + 1 WHERE name = ?', [counterKey]);
+            const nextRow = await db.get('SELECT seq FROM counters WHERE name = ?', [counterKey]);
             candidateSeq = nextRow.seq;
         }
         return `${prefix}-${String(candidateSeq).padStart(4, '0')}`;

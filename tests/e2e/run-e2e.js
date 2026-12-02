@@ -220,7 +220,7 @@ async function runE2E() {
 
         await page.waitForSelector('#step-5-content', { state: 'visible', timeout: 10000 });
         const generatedTeamId = (await page.locator('#conf-team-id').innerText()).trim();
-        assert.match(generatedTeamId, /^XCTF-\d{2}-\d{4}$/);
+        assert.equal(generatedTeamId, 'XCTF-27-0001');
         const confStatus = (await page.locator('#conf-status-text').innerText()).trim();
         assert.match(confStatus, /Pending Manual Payment Verification/i);
         summary.lifecycleStepsPassed.push(`5-stage registration wizard created ${generatedTeamId} with Same-as-Leader, CAPTCHA, Email OTP & PNG proof`);

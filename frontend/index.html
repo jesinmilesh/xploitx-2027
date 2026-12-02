@@ -46,8 +46,8 @@
       "XploitX CTF"
     ],
     "description": "XPLOITX 2.0 (XploitX 2027) - 24-Hour Premier Cybersecurity Capture The Flag Competition organized by Department of Cyber Security, Prathyusha Engineering College.",
-    "startDate": "2027-02-15T10:00:00+05:30",
-    "endDate": "2027-02-16T10:00:00+05:30",
+    "startDate": "2027-02-10T08:00:00+05:30",
+    "endDate": "2027-02-11T10:00:00+05:30",
     "eventAttendanceMode": "https://schema.org/MixedEventAttendanceMode",
     "eventStatus": "https://schema.org/EventScheduled",
     "location": [
@@ -665,6 +665,39 @@
             </div>
             <div class="text-base xs:text-xl sm:text-2xl font-black text-blue-600 font-display tracking-tight leading-none">6 DOMAINS</div>
             <div class="text-[9px] xs:text-[10px] text-blue-800 uppercase tracking-wider font-bold mt-1">ATTACK VECTORS</div>
+          </div>
+        </div>
+
+        <!-- Event Date, Reporting Time & Live Launch Countdown -->
+        <div class="telemetry-hud-chassis mt-5 max-w-lg mx-auto md:mx-0 p-4 sm:p-5 text-left" id="launch-countdown-hud">
+          <div class="flex flex-col xs:flex-row xs:items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200/80 font-mono">
+            <div class="flex items-center gap-2 text-xs sm:text-[13px] font-bold text-slate-900">
+              <i class="fas fa-calendar-days text-emerald-600"></i>
+              <span>EVENT: <span class="text-emerald-700">10 &amp; 11 FEB 2027</span></span>
+            </div>
+            <div class="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200/80 px-2.5 py-1 rounded-full w-fit">
+              <i class="fas fa-clock text-[10px]"></i>
+              <span>REPORTING: 10 FEB, 8:00 AM IST</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2 sm:gap-3 font-mono text-center">
+            <div class="telemetry-tile py-2.5 px-1 sm:px-2">
+              <div id="cd-days" class="text-xl xs:text-2xl sm:text-3xl font-black text-slate-950 font-display leading-none relative z-10">00</div>
+              <div class="text-[9px] sm:text-[10px] font-bold tracking-widest uppercase text-slate-500 mt-1.5 relative z-10">Days</div>
+            </div>
+            <div class="telemetry-tile py-2.5 px-1 sm:px-2">
+              <div id="cd-hours" class="text-xl xs:text-2xl sm:text-3xl font-black text-slate-950 font-display leading-none relative z-10">00</div>
+              <div class="text-[9px] sm:text-[10px] font-bold tracking-widest uppercase text-slate-500 mt-1.5 relative z-10">Hours</div>
+            </div>
+            <div class="telemetry-tile py-2.5 px-1 sm:px-2">
+              <div id="cd-minutes" class="text-xl xs:text-2xl sm:text-3xl font-black text-slate-950 font-display leading-none relative z-10">00</div>
+              <div class="text-[9px] sm:text-[10px] font-bold tracking-widest uppercase text-slate-500 mt-1.5 relative z-10">Mins</div>
+            </div>
+            <div class="telemetry-tile py-2.5 px-1 sm:px-2">
+              <div id="cd-seconds" class="text-xl xs:text-2xl sm:text-3xl font-black text-emerald-600 font-display leading-none relative z-10">00</div>
+              <div class="text-[9px] sm:text-[10px] font-bold tracking-widest uppercase text-emerald-700 mt-1.5 relative z-10">Secs</div>
+            </div>
           </div>
         </div>
 

@@ -5,7 +5,7 @@ const QRCode = require('qrcode');
 const { isEmailConfigured, isSmsConfigured } = require('../config/env');
 const { isDbMongo, getSqliteDb } = require('../config/database');
 const { verifyCaptchaChallenge } = require('../security/captcha');
-const { storeVerifiedPaymentProof } = require('../security/uploadSecurity');
+const { validateVerifiedPaymentProof, storeVerifiedPaymentProof } = require('../security/uploadSecurity');
 const { escapeHtml } = require('../security/sanitize');
 const { verifyEmailVerificationToken, verifyPhoneVerificationToken } = require('../services/otpService');
 const { sendEmail, getEmailHeaderHtml, getEmailFooterHtml, wrapEmailHtml } = require('../services/emailService');
@@ -385,6 +385,13 @@ async function registerWithPayment(req, res) {
 
     if (isNationalOffline && !proofSource) {
         return res.status(400).json({ error: 'Payment receipt screenshot (PNG/JPG/WebP/PDF) is mandatory for National Offline registration.' });
+    }
+
+    if (proofSource) {
+        validateVerifiedPaymentProof({
+            buffer: proofSource.buffer,
+            declaredMime: proofSource.mimetype
+        });
     }
 
     const teamId = await getNextTeamId();

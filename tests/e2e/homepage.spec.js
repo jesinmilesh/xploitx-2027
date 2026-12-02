@@ -9,6 +9,13 @@ module.exports = async function runHomepageSpec({ page, baseUrl, results }) {
     // 1. Reduced motion halts decorative float animation
     const globeAnim = await page.locator('.animate-float-globe').evaluate((el) => getComputedStyle(el).animationName);
     assert.equal(globeAnim, 'none');
+    // Verify Event Date, Reporting Time & Live Countdown HUD on Homepage
+    const hudText = await page.locator('#launch-countdown-hud').innerText();
+    assert.match(hudText, /10 & 11 FEB 2027/i);
+    assert.match(hudText, /8:00 AM/i);
+    const cdDays = Number((await page.locator('#cd-days').innerText()).trim());
+    assert.ok(Number.isFinite(cdDays) && cdDays >= 0, 'Countdown #cd-days must render numeric days');
+
     results.push({ id: 'HOM-01', page: 'index.html', element: '.animate-float-globe', scenario: 'Halts animation under prefers-reduced-motion: reduce', status: 'PASS' });
     await page.emulateMedia({ reducedMotion: 'no-preference' });
 

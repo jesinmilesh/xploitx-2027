@@ -261,10 +261,28 @@ async function updateTeamCore(teamId, body, actor, ip) {
     const team = await findTeamById(teamId);
     if (!team) return { statusCode: 404, error: 'Team not found.' };
 
-    const newTeamName = body.name ? String(body.name).trim() : team.name;
-    const newTeamEmail = body.email ? String(body.email).trim().toLowerCase() : team.email;
-    const newDay = body.day !== undefined ? String(body.day).trim() : team.day;
+    const newTeamName = body.name !== undefined && String(body.name).trim()
+        ? String(body.name).trim()
+        : team.name;
+    const newEvent = body.event !== undefined && String(body.event).trim()
+        ? String(body.event).trim()
+        : team.event;
+    const newDay = body.day !== undefined && String(body.day).trim()
+        ? String(body.day).trim()
+        : team.day;
     const membersPayload = Array.isArray(body.members) ? body.members : null;
+
+    if (membersPayload !== null) {
+        if (membersPayload.length < TEAM_LIMITS.MIN_MEMBERS || membersPayload.length > TEAM_LIMITS.MAX_MEMBERS) {
+            return { statusCode: 400, error: `Squad must have between ${TEAM_LIMITS.MIN_MEMBERS} and ${TEAM_LIMITS.MAX_MEMBERS} members.` };
+        }
+        for (let idx = 0; idx < membersPayload.length; idx++) {
+            const m = membersPayload[idx];
+            if (!m || !String(m.name || '').trim()) {
+                return { statusCode: 400, error: `Member #${idx + 1} name is required.` };
+            }
+        }
+    }
 
     if (newTeamName.toLowerCase() !== String(team.name).toLowerCase()) {
         const collision = await findTeamByName(newTeamName);
@@ -273,59 +291,186 @@ async function updateTeamCore(teamId, body, actor, ip) {
         }
     }
 
+    let derivedLeader = null;
+    if (membersPayload && membersPayload.length > 0) {
+        derivedLeader = membersPayload.find((m) => String(m.role || '').toUpperCase() === 'LEADER') || membersPayload[0];
+    }
+    const newTeamEmail = body.email && String(body.email).trim()
+        ? String(body.email).trim().toLowerCase()
+        : (derivedLeader && derivedLeader.email ? String(derivedLeader.email).trim().toLowerCase() : team.email);
+
     if (isDbMongo()) {
         await models.Team.updateOne(
             { team_id: team.team_id },
-            { $set: { name: newTeamName, name_lower: newTeamName.toLowerCase(), email: newTeamEmail, email_lower: newTeamEmail, day: newDay } }
+            {
+                $set: {
+                    name: newTeamName,
+                    name_lower: newTeamName.toLowerCase(),
+                    email: newTeamEmail,
+                    email_lower: newTeamEmail,
+                    event: newEvent,
+                    day: newDay
+                }
+            }
         );
-        await models.Attendance.updateOne({ team_id: team.team_id }, { $set: { team_name: newTeamName } });
 
         if (membersPayload) {
+            const existingMembers = await models.Member.find({ team_id: team.team_id }).lean();
+            const existingIds = new Set(existingMembers.map((em) => String(em._id)));
+            const keptIds = new Set();
+
             for (const m of membersPayload) {
-                if (!m.id && !m._id) continue;
-                await models.Member.updateOne(
-                    { _id: m._id || m.id, team_id: team.team_id },
-                    {
-                        $set: {
-                            ...(m.name ? { name: String(m.name).trim() } : {}),
-                            ...(m.email ? { email: String(m.email).trim().toLowerCase() } : {}),
-                            ...(m.phone ? { phone: String(m.phone).trim() } : {}),
-                            ...(m.college ? { college: String(m.college).trim() } : {}),
-                            ...(m.department ? { department: String(m.department).trim() } : {}),
-                            ...(m.year ? { year: String(m.year).trim() } : {}),
-                            ...(m.register_no !== undefined ? { register_no: String(m.register_no).trim() } : {})
-                        }
+                const rawId = m._id || m.id;
+                const cleanId = rawId ? String(rawId).trim() : '';
+                const cleanName = String(m.name).trim();
+                const cleanEmail = m.email !== undefined && String(m.email).trim()
+                    ? String(m.email).trim().toLowerCase()
+                    : undefined;
+                const cleanPhone = m.phone !== undefined ? String(m.phone).trim() : undefined;
+                const cleanCollege = m.college !== undefined ? String(m.college).trim() : undefined;
+                const cleanRole = String(m.role || '').toUpperCase() === 'LEADER' ? 'LEADER' : 'MEMBER';
+
+                if (cleanId && existingIds.has(cleanId)) {
+                    keptIds.add(cleanId);
+                    const patch = {
+                        name: cleanName,
+                        role: cleanRole
+                    };
+                    if (cleanEmail !== undefined) {
+                        patch.email = cleanEmail;
+                        patch.email_lower = cleanEmail;
                     }
-                );
+                    if (cleanPhone !== undefined) {
+                        patch.phone = cleanPhone;
+                        patch.whatsapp = cleanPhone;
+                    }
+                    if (cleanCollege !== undefined) patch.college = cleanCollege;
+                    if (m.department !== undefined && String(m.department).trim()) patch.department = String(m.department).trim();
+                    if (m.year !== undefined && String(m.year).trim()) patch.year = String(m.year).trim();
+                    if (m.register_no !== undefined) patch.register_no = String(m.register_no).trim();
+
+                    await models.Member.updateOne({ _id: cleanId, team_id: team.team_id }, { $set: patch });
+                } else {
+                    const created = await models.Member.create({
+                        team_id: team.team_id,
+                        name: cleanName,
+                        email: cleanEmail || '',
+                        email_lower: cleanEmail || '',
+                        phone: cleanPhone || '',
+                        whatsapp: cleanPhone || '',
+                        college: cleanCollege || '',
+                        department: m.department ? String(m.department).trim() : 'Cyber Security',
+                        year: m.year ? String(m.year).trim() : '3rd Year',
+                        register_no: m.register_no ? String(m.register_no).trim() : '',
+                        role: cleanRole
+                    });
+                    keptIds.add(String(created._id));
+                }
+            }
+
+            const removedIds = existingMembers
+                .map((em) => String(em._id))
+                .filter((id) => !keptIds.has(id));
+            if (removedIds.length > 0) {
+                await models.Member.deleteMany({ _id: { $in: removedIds }, team_id: team.team_id });
             }
         }
+
+        const currentMembers = await models.Member.find({ team_id: team.team_id }).lean();
+        const currentLeader = currentMembers.find((m) => m.role === 'LEADER') || currentMembers[0];
+        await models.Attendance.updateOne(
+            { team_id: team.team_id },
+            {
+                $set: {
+                    team_name: newTeamName,
+                    ...(currentLeader ? { team_leader_name: currentLeader.name, team_leader_phone: currentLeader.phone } : {})
+                }
+            }
+        );
     } else {
         const db = getSqliteDb();
-        await db.run('UPDATE teams SET name = ?, email = ?, day = ? WHERE team_id = ?', [newTeamName, newTeamEmail, newDay, team.team_id]);
-        await db.run('UPDATE attendance SET team_name = ? WHERE team_id = ?', [newTeamName, team.team_id]);
+        await db.run(
+            'UPDATE teams SET name = ?, email = ?, event = ?, day = ? WHERE team_id = ?',
+            [newTeamName, newTeamEmail, newEvent, newDay, team.team_id]
+        );
 
         if (membersPayload) {
+            const existingMembers = await db.all('SELECT * FROM members WHERE team_db_id = ?', [team.id]);
+            const existingById = new Map(existingMembers.map((em) => [String(em.id), em]));
+            const keptIds = new Set();
+
             for (const m of membersPayload) {
-                if (!m.id) continue;
-                const existing = await db.get('SELECT * FROM members WHERE id = ? AND team_db_id = ?', [m.id, team.id]);
-                if (!existing) continue;
-                await db.run(
-                    `UPDATE members SET name = ?, email = ?, phone = ?, college = ?, department = ?, year = ?, register_no = ?
-                     WHERE id = ? AND team_db_id = ?`,
-                    [
-                        m.name ? String(m.name).trim() : existing.name,
-                        m.email ? String(m.email).trim().toLowerCase() : existing.email,
-                        m.phone ? String(m.phone).trim() : existing.phone,
-                        m.college ? String(m.college).trim() : existing.college,
-                        m.department ? String(m.department).trim() : existing.department,
-                        m.year ? String(m.year).trim() : existing.year,
-                        m.register_no !== undefined ? String(m.register_no).trim() : existing.register_no,
-                        m.id,
-                        team.id
-                    ]
-                );
+                const rawId = m.id || m._id;
+                const cleanId = rawId ? String(rawId).trim() : '';
+                const existing = cleanId ? existingById.get(cleanId) : null;
+                const cleanName = String(m.name).trim();
+                const cleanEmail = m.email !== undefined && String(m.email).trim()
+                    ? String(m.email).trim().toLowerCase()
+                    : (existing ? existing.email : '');
+                const cleanPhone = m.phone !== undefined ? String(m.phone).trim() : (existing ? existing.phone : '');
+                const cleanCollege = m.college !== undefined ? String(m.college).trim() : (existing ? existing.college : '');
+                const cleanRole = m.role
+                    ? (String(m.role).toUpperCase() === 'LEADER' ? 'LEADER' : 'MEMBER')
+                    : (existing ? existing.role : 'MEMBER');
+
+                if (existing) {
+                    keptIds.add(String(existing.id));
+                    await db.run(
+                        `UPDATE members SET name = ?, email = ?, phone = ?, whatsapp = ?, college = ?, department = ?, year = ?, register_no = ?, role = ?
+                         WHERE id = ? AND team_db_id = ?`,
+                        [
+                            cleanName,
+                            cleanEmail,
+                            cleanPhone,
+                            cleanPhone,
+                            cleanCollege,
+                            m.department ? String(m.department).trim() : existing.department,
+                            m.year ? String(m.year).trim() : existing.year,
+                            m.register_no !== undefined ? String(m.register_no).trim() : existing.register_no,
+                            cleanRole,
+                            existing.id,
+                            team.id
+                        ]
+                    );
+                } else {
+                    const ins = await db.run(
+                        `INSERT INTO members (team_db_id, name, email, phone, whatsapp, college, department, year, register_no, role)
+                         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                        [
+                            team.id,
+                            cleanName,
+                            cleanEmail,
+                            cleanPhone,
+                            cleanPhone,
+                            cleanCollege,
+                            m.department ? String(m.department).trim() : 'Cyber Security',
+                            m.year ? String(m.year).trim() : '3rd Year',
+                            m.register_no ? String(m.register_no).trim() : '',
+                            cleanRole
+                        ]
+                    );
+                    keptIds.add(String(ins.lastID));
+                }
+            }
+
+            for (const em of existingMembers) {
+                if (!keptIds.has(String(em.id))) {
+                    await db.run('DELETE FROM members WHERE id = ? AND team_db_id = ?', [em.id, team.id]);
+                }
             }
         }
+
+        const currentMembers = await db.all('SELECT * FROM members WHERE team_db_id = ? ORDER BY id ASC', [team.id]);
+        const currentLeader = currentMembers.find((m) => m.role === 'LEADER') || currentMembers[0];
+        await db.run(
+            `UPDATE attendance SET team_name = ?, team_leader_name = COALESCE(?, team_leader_name), team_leader_phone = COALESCE(?, team_leader_phone) WHERE team_id = ?`,
+            [
+                newTeamName,
+                currentLeader ? currentLeader.name : null,
+                currentLeader ? currentLeader.phone : null,
+                team.team_id
+            ]
+        );
     }
 
     // Enforce document integrity: invalidate any approved OD letter whenever team/roster details are modified

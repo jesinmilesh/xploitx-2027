@@ -103,7 +103,10 @@ function createProofUploader() {
     });
 }
 
-async function storeVerifiedPaymentProof({ buffer, teamId, declaredMime }) {
+/**
+ * Validates payment proof buffer magic bytes and declared MIME type before persisting or issuing a Team ID.
+ */
+function validateVerifiedPaymentProof({ buffer, declaredMime }) {
     const sig = detectVerifiedFileType(buffer);
     if (!sig.valid) {
         const err = new Error(sig.error);
@@ -117,6 +120,12 @@ async function storeVerifiedPaymentProof({ buffer, teamId, declaredMime }) {
         err.statusCode = 400;
         throw err;
     }
+
+    return sig;
+}
+
+async function storeVerifiedPaymentProof({ buffer, teamId, declaredMime }) {
+    const sig = validateVerifiedPaymentProof({ buffer, declaredMime });
 
     const safeTeamSegment = String(teamId || 'team').replace(/[^a-zA-Z0-9_-]/g, '').substring(0, 32) || 'team';
     const filename = `proof_${safeTeamSegment}_${Date.now()}_${crypto.randomUUID()}${sig.ext}`;
@@ -174,6 +183,7 @@ function getSafeStoredFilename(rawFilename) {
 
 module.exports = {
     detectVerifiedFileType,
+    validateVerifiedPaymentProof,
     createProofUploader,
     storeVerifiedPaymentProof,
     getSafeStoredFilename

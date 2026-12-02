@@ -10,7 +10,7 @@ const EVENT_INFO = Object.freeze({
     SHORT_NAME: 'XPLOITX 2027',
     HOST_INSTITUTION: 'Prathyusha Engineering College (Autonomous)',
     DEPARTMENT: 'Department of Cyber Security',
-    DATES_DISPLAY: '15 - 16 February 2027',
+    DATES_DISPLAY: '10 - 11 February 2027',
     DURATION_HOURS: 24,
     FORMAT: 'Hybrid (24-Hour On-Campus National + Online International)',
     TERMS_VERSION: 'v2027.1',

@@ -859,7 +859,7 @@
 
             <!-- Manual Team ID Input Bar -->
             <div style="display: flex; gap: 10px; max-width: 480px; margin: 0 auto 18px auto; justify-content: center; align-items: center; flex-wrap: wrap;">
-                <input type="text" id="manual-team-id-input" aria-label="Enter Team ID for manual check-in" class="search-input-hud" placeholder="Enter Team ID (e.g. XCTF-26-0001)"
+                <input type="text" id="manual-team-id-input" aria-label="Enter Team ID for manual check-in" class="search-input-hud" placeholder="Enter Team ID (e.g. XCTF-27-0001)"
                     style="text-transform: uppercase; padding: 9px 14px; font-size: 0.9rem;"
                     onkeydown="if(event.key==='Enter'){event.preventDefault(); lookupManualTeamId();}">
                 <button type="button" id="manual-lookup-btn" onclick="lookupManualTeamId()" class="action-btn-hud action-btn-green" style="padding: 9px 18px; font-size: 0.88rem;">
@@ -1272,7 +1272,7 @@
             const input = document.getElementById('manual-team-id-input');
             const val = input ? input.value.trim().toUpperCase() : '';
             if (!val) {
-                showCustomAlert('Please enter a valid Team ID (e.g. XCTF-26-0001).');
+                showCustomAlert('Please enter a valid Team ID (e.g. XCTF-27-0001).');
                 return;
             }
             processAttendance(val);

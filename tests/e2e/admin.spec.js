@@ -29,7 +29,31 @@ module.exports = async function runAdminSpec({ page, baseUrl, mfaSecret, teamInf
     await page.evaluate(() => window.closeCSVModal());
     results.push({ id: 'ADM-01', page: 'Admin Console', element: '#admin-search-input, #csv-modal', scenario: 'Team search & CSV export modal open/close', status: 'PASS' });
 
-    // 2. Payment Verification modal & audit log creation
+    // 2. Edit Team modal updates team name, event, AND member fields cleanly in DB
+    await page.evaluate((tid) => window.openEditModal(tid), teamInfo.teamId);
+    await page.waitForSelector('#edit-modal', { state: 'visible', timeout: 5000 });
+    await page.fill('#edit-name', 'PAYMENT TEST SQUAD EDITED');
+    await page.fill('#edit-event', 'XPLOITX 2027 National Finals');
+    await page.locator('#edit-members-container .mem-college').first().fill('Prathyusha Engineering College (Updated)');
+    await Promise.all([
+        page.waitForResponse((r) => r.url().includes('/api/admin/update_team') && r.status() === 200, { timeout: 8000 }),
+        page.click('#save-changes-btn')
+    ]);
+    await page.waitForFunction(() => document.getElementById('edit-modal').style.display === 'none', { timeout: 5000 });
+    await page.locator('#custom-alert-overlay button').click().catch(() => {});
+    const updatedOk = await page.evaluate((tid) => {
+        const t = (window.teamsData || []).find((x) => x.team_id === tid);
+        return Boolean(
+            t &&
+            t.name === 'PAYMENT TEST SQUAD EDITED' &&
+            t.event === 'XPLOITX 2027 National Finals' &&
+            t.members && t.members[0] &&
+            t.members[0].college === 'Prathyusha Engineering College (Updated)'
+        );
+    }, teamInfo.teamId);
+    assert.equal(updatedOk, true, 'Admin Edit Team modal must persist team and member updates cleanly');
+
+    // 3. Payment Verification modal & audit log creation
     await page.evaluate((tid) => window.openVerifyModal(tid), teamInfo.teamId);
     await page.waitForSelector('#verify-modal', { state: 'visible', timeout: 5000 });
     await page.click('#do-verify-btn');

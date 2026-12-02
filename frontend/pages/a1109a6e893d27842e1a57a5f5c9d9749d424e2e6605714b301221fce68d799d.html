@@ -781,10 +781,10 @@
               <!-- Search box -->
               <div class="relative w-full">
                 <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-                <input aria-label="Search by Team ID (e.g. XCTF-26-0001), Team Name, Leader Name, or College..." 
+                <input aria-label="Search by Team ID (e.g. XCTF-27-0001), Team Name, Leader Name, or College..." 
                   type="text" 
                   id="admin-search-input" 
-                  placeholder="Search by Team ID (e.g. XCTF-26-0001), Team Name, Leader Name, or College..." 
+                  placeholder="Search by Team ID (e.g. XCTF-27-0001), Team Name, Leader Name, or College..." 
                   oninput="performSearch()"
                   class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-300 text-slate-900 text-sm focus:outline-none focus:border-[#00D979] focus:ring-2 focus:ring-[#00D979]/20 transition"
                 />
@@ -2510,7 +2510,11 @@
     function addMemberRow(m = {}) {
       const container = document.getElementById('edit-members-container');
       const div = document.createElement('div');
+      const existingMemberId = m._id || m.id || '';
       div.className = 'p-3 rounded-xl border border-slate-200 bg-slate-50 space-y-2 text-xs member-edit-row';
+      if (existingMemberId) {
+        div.dataset.memberId = String(existingMemberId);
+      }
       div.innerHTML = `
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
           <input type="text" placeholder="Member Name" class="mem-name p-1.5 rounded border border-slate-300 bg-white" value="${escapeHtml(m.name || '')}">
@@ -2530,6 +2534,11 @@
     }
 
     function addNewMember() {
+      const count = document.querySelectorAll('#edit-members-container .member-edit-row').length;
+      if (count >= 4) {
+        showCustomAlert('Maximum 4 squad members allowed per team.');
+        return;
+      }
       addMemberRow({ role: 'MEMBER' });
     }
 
@@ -2537,18 +2546,44 @@
       const teamId = document.getElementById('edit-team-id').value;
       const name = document.getElementById('edit-name').value.trim();
       const eventVal = document.getElementById('edit-event').value.trim();
+      if (!name) {
+        showCustomAlert('Team name is required.');
+        return;
+      }
 
       const memberRows = document.querySelectorAll('#edit-members-container .member-edit-row');
+      if (memberRows.length === 0) {
+        showCustomAlert('Team must have at least 1 member.');
+        return;
+      }
+
       const members = [];
-      memberRows.forEach(row => {
-        members.push({
-          name: row.querySelector('.mem-name').value.trim(),
+      for (const row of memberRows) {
+        const memName = row.querySelector('.mem-name').value.trim();
+        if (!memName) {
+          showCustomAlert('Every squad member row must have a name.');
+          return;
+        }
+        const memberId = (row.dataset.memberId || '').trim();
+        const entry = {
+          name: memName,
           email: row.querySelector('.mem-email').value.trim(),
           phone: row.querySelector('.mem-phone').value.trim(),
           college: row.querySelector('.mem-college').value.trim(),
           role: row.querySelector('.mem-role').value
-        });
-      });
+        };
+        if (memberId) {
+          entry.id = memberId;
+          entry._id = memberId;
+        }
+        members.push(entry);
+      }
+
+      const saveBtn = document.getElementById('save-changes-btn');
+      if (saveBtn) {
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Saving...';
+      }
 
       try {
         const res = await fetch(`${API_BASE_URL}/api/admin/update_team`, {
@@ -2560,15 +2595,20 @@
           body: JSON.stringify({ teamId: teamId, team_id: teamId, name, event: eventVal, members })
         });
         const data = await res.json();
-        if (data.success) {
-          showCustomAlert('Team details updated successfully.');
+        if (res.ok && data.success) {
           closeEditModal();
-          loadData();
+          await loadData();
+          showCustomAlert('Team details updated successfully.');
         } else {
           showCustomAlert(data.error || 'Failed to update team.');
         }
       } catch (e) {
         showCustomAlert('Network error saving changes.');
+      } finally {
+        if (saveBtn) {
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Save Changes';
+        }
       }
     }
 

@@ -193,7 +193,7 @@ test('Full Security, Registration, Portal, OD Lifecycle, RBAC/MFA & Attendance I
         assert.equal(regData.paymentVerified, false);
         assert.equal(regData.status, 'PENDING_PAYMENT_VERIFICATION');
         assert.equal(regData.amountInr, 300);
-        assert.match(regData.teamId, /^XCTF-\d{2}-\d{4}$/);
+        assert.equal(regData.teamId, 'XCTF-27-0001');
         registeredTeamId = regData.teamId;
 
         // 4. Anti-enumeration check on public check-email endpoint
