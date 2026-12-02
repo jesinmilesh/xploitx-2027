@@ -9,14 +9,41 @@ const ROOT = path.resolve(__dirname, '..');
 // 1. Validate JS syntax
 execFileSync(process.execPath, [path.join(__dirname, 'verify-syntax.js')], { stdio: 'inherit' });
 
-// 2. Validate JSON manifests
+// 2. Validate JSON manifests & Vercel routing integrity
+const manifests = {};
 for (const rel of ['package.json', 'vercel.json']) {
     const raw = fs.readFileSync(path.join(ROOT, rel), 'utf8');
-    JSON.parse(raw);
+    manifests[rel] = JSON.parse(raw);
+}
+
+const frontendDir = path.join(ROOT, 'frontend');
+const vercelConfig = manifests['vercel.json'];
+if (vercelConfig.outputDirectory) {
+    const outDir = path.join(ROOT, vercelConfig.outputDirectory);
+    if (!fs.existsSync(outDir)) {
+        throw new Error(`vercel.json outputDirectory does not exist: ${vercelConfig.outputDirectory}`);
+    }
+}
+for (const rule of (vercelConfig.rewrites || [])) {
+    const dest = String(rule.destination || '').split('?')[0];
+    if (!dest.startsWith('/')) continue;
+    const cleanDest = dest.replace(/^\/+/, '');
+    if (cleanDest === 'api/index.js') {
+        if (!fs.existsSync(path.join(ROOT, 'api/index.js'))) {
+            throw new Error(`vercel.json rewrite target missing: ${dest}`);
+        }
+        continue;
+    }
+    const baseStaticDir = vercelConfig.outputDirectory ? path.join(ROOT, vercelConfig.outputDirectory) : frontendDir;
+    const targetPath = cleanDest.includes('$1')
+        ? path.join(baseStaticDir, cleanDest.split('$1')[0].replace(/\/+$/, ''))
+        : path.join(baseStaticDir, cleanDest);
+    if (!fs.existsSync(targetPath)) {
+        throw new Error(`vercel.json rewrite destination missing (${rule.source} -> ${dest}): ${targetPath}`);
+    }
 }
 
 // 3. Verify frontend assets & HTML integrity
-const frontendDir = path.join(ROOT, 'frontend');
 const htmlFiles = [
     path.join(frontendDir, 'index.html'),
     ...fs.readdirSync(path.join(frontendDir, 'pages'))

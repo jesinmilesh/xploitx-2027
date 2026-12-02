@@ -172,7 +172,37 @@ async function setupIsolatedAppEnvironment({ mfaSecret = null } = {}) {
     };
 }
 
+/**
+ * Locate an installed Chromium, Chrome, or Edge executable for Playwright suites.
+ */
+function findChromiumExecutable(chromiumLib) {
+    let playwrightManagedPath = null;
+    try {
+        if (chromiumLib && typeof chromiumLib.executablePath === 'function') {
+            playwrightManagedPath = chromiumLib.executablePath();
+        }
+    } catch (_) {
+        playwrightManagedPath = null;
+    }
+    const candidates = [
+        process.env.PLAYWRIGHT_EXECUTABLE_PATH,
+        process.env.CHROME_PATH,
+        playwrightManagedPath,
+        'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+        'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+        '/usr/bin/google-chrome',
+        '/usr/bin/chromium',
+        '/usr/bin/chromium-browser',
+        '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+    ].filter(Boolean);
+    for (const candidate of candidates) {
+        if (fs.existsSync(candidate)) return candidate;
+    }
+    throw new Error('No Chromium/Chrome/Edge executable found for Playwright E2E.');
+}
+
 module.exports = {
     createValidPngBuffer,
+    findChromiumExecutable,
     setupIsolatedAppEnvironment
 };

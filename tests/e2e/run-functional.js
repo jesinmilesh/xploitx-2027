@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright-core');
-const { setupIsolatedAppEnvironment, createValidPngBuffer } = require('../helpers/testEnv');
+const { setupIsolatedAppEnvironment, createValidPngBuffer, findChromiumExecutable } = require('../helpers/testEnv');
 const { generateBase32Secret } = require('../../backend/src/security/mfa');
 
 const runHomepageSpec = require('./homepage.spec');
@@ -18,20 +18,8 @@ const runOdSpec = require('./od.spec');
 const runAttendanceSpec = require('./attendance.spec');
 const runResponsiveSpec = require('./responsive.spec');
 
-function findBrowserExec() {
-    const list = [
-        process.env.PLAYWRIGHT_EXECUTABLE_PATH,
-        'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
-        'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
-        '/usr/bin/chromium',
-        '/usr/bin/google-chrome'
-    ].filter(Boolean);
-    for (const p of list) if (fs.existsSync(p)) return p;
-    throw new Error('No Chromium browser executable found.');
-}
-
 async function runFunctionalSuite() {
-    const execPath = findBrowserExec();
+    const execPath = findChromiumExecutable(chromium);
     const mfaSecret = generateBase32Secret(20);
     const env = await setupIsolatedAppEnvironment({ mfaSecret });
     const { baseUrl, smtp, tmpDir } = env;
