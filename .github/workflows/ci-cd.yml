@@ -140,24 +140,23 @@ jobs:
           cache: 'npm'
 
       - name: Build & Deploy Preview to Vercel
-        if: ${{ secrets.VERCEL_TOKEN != '' && secrets.VERCEL_ORG_ID != '' && secrets.VERCEL_PROJECT_ID != '' }}
+        shell: bash
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: |
           set -euo pipefail
+          if [ -z "${VERCEL_TOKEN:-}" ] || [ -z "${VERCEL_ORG_ID:-}" ] || [ -z "${VERCEL_PROJECT_ID:-}" ]; then
+            echo "GitHub Actions Vercel secrets (VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID) are not set."
+            echo "If your repository is linked in Vercel Dashboard, Vercel Git Integration deploys PR previews automatically."
+            exit 0
+          fi
           npx --yes vercel@latest pull --yes --environment=preview --token="$VERCEL_TOKEN"
           npx --yes vercel@latest build --token="$VERCEL_TOKEN"
           PREVIEW_URL=$(npx --yes vercel@latest deploy --prebuilt --token="$VERCEL_TOKEN" | grep -Eo 'https://[^[:space:]]+' | tail -n 1)
           echo "Deployed Vercel Preview: $PREVIEW_URL"
           curl --retry 5 --retry-delay 2 --retry-all-errors -fsSL "$PREVIEW_URL/api/health"
-
-      - name: Preview Deployment Secrets Notice
-        if: ${{ secrets.VERCEL_TOKEN == '' || secrets.VERCEL_ORG_ID == '' || secrets.VERCEL_PROJECT_ID == '' }}
-        run: |
-          echo "GitHub Actions Vercel secrets (VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID) are not set."
-          echo "If your repository is linked in Vercel Dashboard, Vercel Git Integration deploys previews automatically."
 
   vercel-production:
     name: Vercel Production Auto-Deploy
@@ -176,22 +175,21 @@ jobs:
           cache: 'npm'
 
       - name: Pull Production Env, Build Prebuilt Bundle & Deploy to Vercel
-        if: ${{ secrets.VERCEL_TOKEN != '' && secrets.VERCEL_ORG_ID != '' && secrets.VERCEL_PROJECT_ID != '' }}
+        shell: bash
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: |
           set -euo pipefail
+          if [ -z "${VERCEL_TOKEN:-}" ] || [ -z "${VERCEL_ORG_ID:-}" ] || [ -z "${VERCEL_PROJECT_ID:-}" ]; then
+            echo "GitHub Actions Vercel secrets (VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID) are not configured."
+            echo "Vercel Git Integration handles auto-deploy when the GitHub repo is linked in Vercel."
+            echo "Add VERCEL_TOKEN, VERCEL_ORG_ID, and VERCEL_PROJECT_ID in GitHub Settings -> Secrets and variables -> Actions to enable CI-gated Vercel CLI deployments + live /api/health checks."
+            exit 0
+          fi
           npx --yes vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
           npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN"
           DEPLOY_URL=$(npx --yes vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN" | grep -Eo 'https://[^[:space:]]+' | tail -n 1)
           echo "Deployed Vercel Production URL: $DEPLOY_URL"
           curl --retry 5 --retry-delay 2 --retry-all-errors -fsSL "$DEPLOY_URL/api/health"
-
-      - name: Production Deployment Notice (Fallback to Vercel Git Integration)
-        if: ${{ secrets.VERCEL_TOKEN == '' || secrets.VERCEL_ORG_ID == '' || secrets.VERCEL_PROJECT_ID == '' }}
-        run: |
-          echo "GitHub Actions Vercel secrets (VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID) are not configured."
-          echo "Vercel Git Integration handles auto-deploy when the GitHub repo is linked in Vercel."
-          echo "Add VERCEL_TOKEN, VERCEL_ORG_ID, and VERCEL_PROJECT_ID in GitHub Settings -> Secrets and variables -> Actions to enforce CI-gated Vercel CLI deployments."
