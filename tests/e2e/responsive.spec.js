@@ -31,11 +31,33 @@ module.exports = async function runResponsiveAndAccessibilitySpec({ page, baseUr
     assert.ok(hBox && hBox.width >= 44 && hBox.height >= 44, `Hamburger touch target too small: ${JSON.stringify(hBox)}`);
     await page.click('#hamburger-btn');
     await page.waitForSelector('#mobile-nav-drawer:not(.hidden)', { timeout: 3000 });
+    const drawerHitOk = await page.evaluate(() => {
+        const drawer = document.getElementById('mobile-nav-drawer');
+        const logo = drawer.querySelector('img[src*="xploitx_logo"]');
+        const homeLink = drawer.querySelector('a[href="/index.html"]');
+        const logoRect = logo.getBoundingClientRect();
+        const homeRect = homeLink.getBoundingClientRect();
+        const topElLogo = document.elementFromPoint(logoRect.left + logoRect.width / 2, logoRect.top + logoRect.height / 2);
+        const topElHome = document.elementFromPoint(homeRect.left + homeRect.width / 2, homeRect.top + homeRect.height / 2);
+        return Boolean(drawer.contains(topElLogo) && drawer.contains(topElHome));
+    });
+    assert.equal(drawerHitOk, true, 'Mobile drawer XPLOITX logo and Home link must appear on top of institutional header');
     await page.click('#mobile-nav-drawer a[href="/register.html"]');
     await page.waitForURL('**/register.html', { timeout: 5000 });
 
+    // Schedule Detailed Timetable fits vertically on mobile with zero horizontal table overflow
+    await page.goto(`${baseUrl}/schedule.html`, { waitUntil: 'domcontentloaded' });
+    const timetableMobileOk = await page.evaluate(() => {
+        const wrap = document.querySelector('.swiss-timetable-mobile-cards');
+        const firstRow = wrap?.querySelector('tbody tr');
+        if (!wrap || !firstRow) return false;
+        const rowDisplay = window.getComputedStyle(firstRow).display;
+        return rowDisplay === 'block' && wrap.scrollWidth <= wrap.clientWidth + 1;
+    });
+    assert.equal(timetableMobileOk, true, 'Detailed timetable must render vertically without horizontal scroll on mobile');
+
     await page.setViewportSize({ width: 1366, height: 900 });
-    results.push({ id: 'RSP-01', page: 'All 15 HTML routes', element: '12 viewports + mobile drawer', scenario: 'All 15 pages pass 12 viewports (320x568-1920x1080, <=2px overflow) & mobile drawer Register -> /register.html', status: 'PASS' });
+    results.push({ id: 'RSP-01', page: 'All 15 HTML routes', element: '12 viewports + mobile drawer + schedule cards', scenario: 'All 15 pages pass 12 viewports, mobile drawer shows XPLOITX logo on top, & timetable fits vertically', status: 'PASS' });
 
     // Accessibility check: button accessible names & keyboard interactive FAQ + Gallery
     await page.goto(`${baseUrl}/faq.html`, { waitUntil: 'domcontentloaded' });
