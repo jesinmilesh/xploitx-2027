@@ -5,7 +5,7 @@ const cors = require('cors');
 const helmet = require('helmet');
 const path = require('path');
 
-const { getAllowedOrigins, isProduction } = require('./config/env');
+const { getAllowedOrigins, normalizeOriginValue, isProduction } = require('./config/env');
 const { initialiseDatabase, isDbMongo, getSqliteDb } = require('./config/database');
 const { requestSanitizerMiddleware } = require('./security/sanitize');
 const { apiGeneralLimiter, honeypotAndSystemFileGuard } = require('./middleware/rateLimiters');
@@ -57,20 +57,41 @@ function createApp() {
         permittedCrossDomainPolicies: { permittedPolicies: 'none' }
     }));
 
-    const allowedOrigins = getAllowedOrigins();
-    app.use(cors({
-        origin: (origin, callback) => {
-            if (
-                !origin ||
-                origin.startsWith('http://localhost') ||
-                origin.startsWith('http://127.0.0.1') ||
-                allowedOrigins.includes(origin)
-            ) {
-                return callback(null, true);
+    const LOCAL_ORIGIN_RX = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i;
+
+    app.use(cors((req, callback) => {
+        const rawOrigin = String(req.headers.origin || '').trim();
+        if (!rawOrigin) {
+            return callback(null, { origin: true, credentials: true });
+        }
+
+        const normalizedOrigin = normalizeOriginValue(rawOrigin);
+        const allowedOrigins = getAllowedOrigins();
+        const requestHost = String(req.headers['x-forwarded-host'] || req.headers.host || '')
+            .split(',')[0]
+            .trim()
+            .toLowerCase();
+
+        let sameHost = false;
+        try {
+            const parsedOrigin = new URL(rawOrigin);
+            const originHost = parsedOrigin.host.toLowerCase();
+            if (requestHost && originHost === requestHost) {
+                sameHost = !prod || parsedOrigin.protocol === 'https:';
             }
-            return callback(new Error(`CORS Policy Blocked: Origin ${origin} not permitted.`));
-        },
-        credentials: true
+        } catch {
+            sameHost = false;
+        }
+
+        if (
+            LOCAL_ORIGIN_RX.test(normalizedOrigin) ||
+            allowedOrigins.includes(normalizedOrigin) ||
+            sameHost
+        ) {
+            return callback(null, { origin: true, credentials: true });
+        }
+
+        return callback(new Error(`CORS Policy Blocked: Origin ${rawOrigin} not permitted.`));
     }));
 
     app.use(express.json({ limit: '6mb' }));

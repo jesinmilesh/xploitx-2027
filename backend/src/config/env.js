@@ -83,13 +83,27 @@ function getApiKey() {
     return (process.env.API_KEY || process.env.XPLOITX_API_KEY || '').trim();
 }
 
+function normalizeOriginValue(raw) {
+    const val = String(raw || '').trim();
+    if (!val) return '';
+    const candidate = /^https?:\/\//i.test(val) ? val : `https://${val}`;
+    try {
+        return new URL(candidate).origin.toLowerCase();
+    } catch {
+        return val.replace(/\/+$/, '').toLowerCase();
+    }
+}
+
 function getAllowedOrigins() {
     const defaults = [
         'https://xploitx-2027-sepia.vercel.app',
         'https://xploitxctf.me',
         'https://www.xploitxctf.me',
         process.env.FRONTEND_URL,
-        process.env.APP_URL
+        process.env.APP_URL,
+        process.env.VERCEL_URL,
+        process.env.VERCEL_BRANCH_URL,
+        process.env.VERCEL_PROJECT_PRODUCTION_URL
     ].filter(Boolean);
 
     const extra = (process.env.ALLOWED_ORIGINS || '')
@@ -97,7 +111,7 @@ function getAllowedOrigins() {
         .map((s) => s.trim())
         .filter(Boolean);
 
-    return Array.from(new Set([...defaults, ...extra]));
+    return Array.from(new Set([...defaults, ...extra].map(normalizeOriginValue).filter(Boolean)));
 }
 
 function getPrivateUploadDir() {
@@ -260,6 +274,7 @@ module.exports = {
     getCaptchaSecret,
     getMessageEncryptionKey,
     getApiKey,
+    normalizeOriginValue,
     getAllowedOrigins,
     getPrivateUploadDir,
     getMaxProofBytes,

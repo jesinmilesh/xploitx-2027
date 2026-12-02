@@ -479,4 +479,64 @@ test('Full Security, Registration, Portal, OD Lifecycle, RBAC/MFA & Attendance I
         });
         assert.equal(dupRes.status, 409);
     });
+
+    await t.test('CORS allows same-origin hosts and Vercel deployment URLs while blocking untrusted origins', async () => {
+        const prevVercelUrl = process.env.VERCEL_URL;
+        const prevVercelProdUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+        process.env.VERCEL_URL = 'xploitx-2027-git-main.vercel.app';
+        process.env.VERCEL_PROJECT_PRODUCTION_URL = 'xploitx-2027.vercel.app';
+
+        try {
+            const vercelOriginRes = await fetch(`${baseUrl}/api/auth/send-verification-otp`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Origin: 'https://xploitx-2027.vercel.app'
+                },
+                body: JSON.stringify({ email: 'cors-vercel@xploitx.test', purpose: 'registration' })
+            });
+            assert.equal(vercelOriginRes.status, 200);
+            assert.equal(vercelOriginRes.headers.get('access-control-allow-origin'), 'https://xploitx-2027.vercel.app');
+
+            const previewOriginRes = await fetch(`${baseUrl}/api/auth/send-verification-otp`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Origin: 'https://xploitx-2027-git-main.vercel.app'
+                },
+                body: JSON.stringify({ email: 'cors-preview@xploitx.test', purpose: 'registration' })
+            });
+            assert.equal(previewOriginRes.status, 200);
+            assert.equal(previewOriginRes.headers.get('access-control-allow-origin'), 'https://xploitx-2027-git-main.vercel.app');
+
+            const customHostRes = await fetch(`${baseUrl}/api/auth/send-verification-otp`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Origin: 'https://custom-portal.example.org',
+                    'X-Forwarded-Host': 'custom-portal.example.org'
+                },
+                body: JSON.stringify({ email: 'cors-samehost@xploitx.test', purpose: 'registration' })
+            });
+            assert.equal(customHostRes.status, 200);
+            assert.equal(customHostRes.headers.get('access-control-allow-origin'), 'https://custom-portal.example.org');
+
+            const blockedRes = await fetch(`${baseUrl}/api/auth/send-verification-otp`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    Origin: 'https://evil-attacker.example.com'
+                },
+                body: JSON.stringify({ email: 'cors-evil@xploitx.test', purpose: 'registration' })
+            });
+            assert.equal(blockedRes.status, 403);
+            const blockedBody = await blockedRes.json();
+            assert.equal(blockedBody.error, 'Origin not permitted by CORS policy.');
+        } finally {
+            if (prevVercelUrl === undefined) delete process.env.VERCEL_URL;
+            else process.env.VERCEL_URL = prevVercelUrl;
+            if (prevVercelProdUrl === undefined) delete process.env.VERCEL_PROJECT_PRODUCTION_URL;
+            else process.env.VERCEL_PROJECT_PRODUCTION_URL = prevVercelProdUrl;
+        }
+    });
 });
