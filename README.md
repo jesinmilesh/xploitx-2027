@@ -25,7 +25,7 @@ XPLOITX 2027 combines a static Swiss Light cybersecurity frontend (`frontend/`) 
    npm install
    ```
 2. **Configure environment variables:**
-   Copy [`config/.env.example`](config/.env.example) (or [`.env.example`](.env.example)) to `.env` and populate secrets & operator bootstrap credentials. Never commit `.env`.
+   Copy [`config/.env.example`](config/.env.example) (or [`backend/.env.example`](backend/.env.example)) to `backend/.env` and populate secrets & operator bootstrap credentials. Never commit `.env`.
    *(When `MONGODB_URI` is omitted in non-production environments, SQLite initializes automatically under `backend/data/hackathon.db`.)*
 3. **Start server:**
    ```bash
