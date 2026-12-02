@@ -11,7 +11,7 @@ const EVENT_CONFIG = {
     eventDate: "2027-02-15T09:30:00+05:30",
     registrationDeadline: "TBA / February 2027",
     venue: "Online Worldwide (International) + PEC Chennai (National)",
-    registrationLink: "register.html",
+    registrationLink: "/register.html",
     teamSize: "1 - 4 Members",
     prizePool: "TBA Upon Formal Sponsor Ratification",
     registrationFee: "Free Proposed (Pending Administrative Approval)"
@@ -593,6 +593,7 @@ function initLogoIntroTriggers() {
 
     // Target all navbar, header, and hero XPLOITX logos
     const logos = document.querySelectorAll(
+        'a[href="/index.html"] img[src*="xploitx_logo"],' +
         'a[href="index.html"] img[src*="xploitx_logo"],' +
         'a[href="/"] img[src*="xploitx_logo"],' +
         'a[aria-label="XPLOITX Home"],' +
@@ -615,7 +616,7 @@ function initLogoIntroTriggers() {
                     initDeterministicIntro(true);
                 } else {
                     try { sessionStorage.setItem('xploitx_force_intro', 'true'); } catch (err) {}
-                    window.location.href = 'index.html?intro=1';
+                    window.location.href = '/index.html?intro=1';
                 }
             });
         } else {
@@ -625,7 +626,7 @@ function initLogoIntroTriggers() {
                     initDeterministicIntro(true);
                 } else {
                     try { sessionStorage.setItem('xploitx_force_intro', 'true'); } catch (err) {}
-                    window.location.href = 'index.html?intro=1';
+                    window.location.href = '/index.html?intro=1';
                 }
             });
         }

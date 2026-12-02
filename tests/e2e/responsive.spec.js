@@ -3,19 +3,39 @@
 const assert = require('node:assert/strict');
 
 module.exports = async function runResponsiveAndAccessibilitySpec({ page, baseUrl, results }) {
-    const widths = [320, 360, 375, 390, 414, 768, 1024, 1366, 1440, 1920];
-    const checkPages = ['/', '/register-national.html', '/portal.html', '/attendance.html'];
+    const viewports = [
+        [320, 568], [360, 800], [375, 812], [390, 844], [414, 896], [430, 932],
+        [768, 1024], [1024, 768], [1280, 720], [1366, 768], [1440, 900], [1920, 1080]
+    ];
+    const checkPages = [
+        '/', '/about.html', '/challenges.html', '/schedule.html', '/rules.html',
+        '/leaderboard.html', '/gallery.html', '/prizes.html', '/faq.html',
+        '/register.html', '/register-international.html', '/register-national.html',
+        '/portal.html', '/attendance.html',
+        '/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d.html'
+    ];
 
-    for (const w of widths) {
-        await page.setViewportSize({ width: w, height: 820 });
-        for (const route of checkPages) {
-            await page.goto(`${baseUrl}${route}`, { waitUntil: 'domcontentloaded' });
+    for (const route of checkPages) {
+        await page.goto(`${baseUrl}${route}`, { waitUntil: 'domcontentloaded' });
+        for (const [w, h] of viewports) {
+            await page.setViewportSize({ width: w, height: h });
             const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-            assert.ok(overflow <= 2, `Horizontal overflow (${overflow}px) on ${route} at ${w}px`);
+            assert.ok(overflow <= 2, `Horizontal overflow (${overflow}px) on ${route} at ${w}x${h}`);
         }
     }
+
+    // Mobile hamburger drawer & Register CTA navigation at 375x812
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
+    const hBox = await page.locator('#hamburger-btn').boundingBox();
+    assert.ok(hBox && hBox.width >= 44 && hBox.height >= 44, `Hamburger touch target too small: ${JSON.stringify(hBox)}`);
+    await page.click('#hamburger-btn');
+    await page.waitForSelector('#mobile-nav-drawer:not(.hidden)', { timeout: 3000 });
+    await page.click('#mobile-nav-drawer a[href="/register.html"]');
+    await page.waitForURL('**/register.html', { timeout: 5000 });
+
     await page.setViewportSize({ width: 1366, height: 900 });
-    results.push({ id: 'RSP-01', page: '4 primary routes', element: 'Viewport layout', scenario: 'All 10 viewports (320px-1920px) pass with <=2px overflow', status: 'PASS' });
+    results.push({ id: 'RSP-01', page: 'All 15 HTML routes', element: '12 viewports + mobile drawer', scenario: 'All 15 pages pass 12 viewports (320x568-1920x1080, <=2px overflow) & mobile drawer Register -> /register.html', status: 'PASS' });
 
     // Accessibility check: button accessible names & keyboard interactive FAQ + Gallery
     await page.goto(`${baseUrl}/faq.html`, { waitUntil: 'domcontentloaded' });

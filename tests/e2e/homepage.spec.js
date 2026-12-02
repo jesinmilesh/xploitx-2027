@@ -32,7 +32,20 @@ module.exports = async function runHomepageSpec({ page, baseUrl, results }) {
     await page.keyboard.press('Escape');
     results.push({ id: 'HOM-03', page: 'index.html', element: '#registerModal', scenario: 'Registration modal track tabs switch cleanly', status: 'PASS' });
 
-    // 4. Footer Portal Login route check
-    assert.equal(await page.locator('footer a:has-text("Portal Login")').getAttribute('href'), 'portal.html');
-    results.push({ id: 'HOM-04', page: 'index.html', element: 'footer a[href="portal.html"]', scenario: 'Footer Portal Login routes to portal.html', status: 'PASS' });
+    // 4. Footer Portal Login & CRITICAL Register buttons route cleanly to /register.html & survive reload
+    assert.equal(await page.locator('footer a:has-text("Portal Login")').getAttribute('href'), '/portal.html');
+    const regSelectors = [
+        'header a[href="/register.html"]',
+        '#main-content a[href="/register.html"]',
+        '#floating-reg-btn'
+    ];
+    for (const sel of regSelectors) {
+        await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
+        await page.click(sel);
+        await page.waitForURL('**/register.html', { timeout: 5000 });
+        assert.ok(page.url().endsWith('/register.html'), `Expected ${sel} to navigate to /register.html, got ${page.url()}`);
+        await page.reload({ waitUntil: 'domcontentloaded' });
+        assert.match(await page.locator('h1.reg-hero-title').innerText(), /CHOOSE YOUR COMPETITION TRACK/i);
+    }
+    results.push({ id: 'HOM-04', page: 'index.html', element: 'All Register buttons & Portal footer link', scenario: 'All homepage Register CTAs navigate to /register.html, survive reload & footer routes to /portal.html', status: 'PASS' });
 };

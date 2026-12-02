@@ -31,7 +31,13 @@ for (const h of htmlFiles) {
         const cleanRef = match[1].split('?')[0].split('#')[0];
         if (/^(https?:|mailto:|tel:|#|data:|javascript:|upi:|\$\{|\/api\/|\/verify-od\/)/i.test(cleanRef)) continue;
         let target;
-        if (cleanRef.startsWith('/')) target = path.join(frontendDir, cleanRef);
+        if (cleanRef.startsWith('/')) {
+            const directTarget = path.join(frontendDir, cleanRef);
+            const pageTarget = cleanRef.endsWith('.html')
+                ? path.join(frontendDir, 'pages', cleanRef.replace(/^\/+/, ''))
+                : null;
+            target = fs.existsSync(directTarget) ? directTarget : (pageTarget && fs.existsSync(pageTarget) ? pageTarget : directTarget);
+        }
         else if (cleanRef === 'index.html') target = path.join(frontendDir, 'index.html');
         else if (cleanRef.endsWith('.html')) target = path.join(frontendDir, 'pages', cleanRef);
         else target = path.join(path.dirname(h), cleanRef);

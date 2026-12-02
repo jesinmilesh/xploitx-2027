@@ -13,9 +13,8 @@
     display: none !important;
 }
 
-/* Responsive Mobile Navigation Drawer */
-#mobile-nav-drawer.hidden,
-#mobile-nav-drawer[class*="hidden"] {
+/* Responsive Mobile Navigation Drawer (strict .hidden match so lg:hidden never hides mobile drawer) */
+#mobile-nav-drawer.hidden {
     display: none !important;
     visibility: hidden !important;
     pointer-events: none !important;
@@ -2792,6 +2791,7 @@ section {
     }
 
     .nav-links li:last-child .nav-link,
+    .nav-link[href="/register.html"],
     .nav-link[href="register.html"] {
         background: linear-gradient(135deg, rgba(0, 255, 102, 0.16) 0%, rgba(0, 240, 255, 0.18) 100%);
         border: 1.5px solid var(--doom-green, #00ff66);
@@ -2803,6 +2803,7 @@ section {
     }
 
     .nav-links li:last-child .nav-link:hover,
+    .nav-link[href="/register.html"]:hover,
     .nav-link[href="register.html"]:hover {
         background: linear-gradient(135deg, rgba(0, 255, 102, 0.28) 0%, rgba(0, 240, 255, 0.3) 100%);
         border-color: #ffffff;
@@ -7448,5 +7449,25 @@ body.intro-locked {
 @media (prefers-reduced-motion: reduce) {
   .animate-float-globe {
     animation: none !important;
+  }
+}
+
+/* Mobile Touch Target (>= 44px) & Table Responsive Guard */
+@media (max-width: 767px) {
+  #hamburger-btn,
+  #mobile-nav-close,
+  .swiss-social-links a {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  header a[href="/register.html"],
+  .intro-skip-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 }

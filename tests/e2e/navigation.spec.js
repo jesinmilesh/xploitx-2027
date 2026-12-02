@@ -30,6 +30,9 @@ module.exports = async function runNavigationSpec({ page, baseUrl, results }) {
                 }
                 if (href && !href.startsWith('http') && !href.startsWith('mailto:') && !href.startsWith('tel:') && !href.startsWith('upi:') && !href.startsWith('#') && !href.startsWith('javascript:')) {
                     internalHrefs.push(href);
+                    if (href.endsWith('register.html') && href !== '/register.html') {
+                        issues.push(`Register CTA must use root-relative /register.html instead of "${href}"`);
+                    }
                 }
             }
             return { issues, internalHrefs };

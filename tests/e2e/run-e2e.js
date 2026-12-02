@@ -102,27 +102,30 @@ async function runE2E() {
         await page.emulateMedia({ reducedMotion: 'reduce' });
         await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
         const portalHref = await page.locator('footer a:has-text("Portal Login")').getAttribute('href');
-        assert.equal(portalHref, 'portal.html', 'Homepage footer Portal Login link must route to portal.html');
+        assert.equal(portalHref, '/portal.html', 'Homepage footer Portal Login link must route to /portal.html');
         const globeAnimName = await page.locator('.animate-float-globe').evaluate((el) => getComputedStyle(el).animationName);
         assert.equal(globeAnimName, 'none', 'Globe float animation must halt under prefers-reduced-motion: reduce');
         await page.emulateMedia({ reducedMotion: 'no-preference' });
         summary.lifecycleStepsPassed.push('Homepage footer link & prefers-reduced-motion verification passed');
 
-        // 3. Responsive & horizontal overflow checks across all 10 mandated widths
-        const widths = [320, 360, 375, 390, 414, 768, 1024, 1366, 1440, 1920];
-        for (const w of widths) {
-            await page.setViewportSize({ width: w, height: 800 });
-            for (const routePath of ['/', '/register-national.html', '/portal.html']) {
+        // 3. Responsive & horizontal overflow checks across all 12 mandated widths
+        const viewports = [
+            [320, 568], [360, 800], [375, 812], [390, 844], [414, 896], [430, 932],
+            [768, 1024], [1024, 768], [1280, 720], [1366, 768], [1440, 900], [1920, 1080]
+        ];
+        for (const [w, h] of viewports) {
+            await page.setViewportSize({ width: w, height: h });
+            for (const routePath of ['/', '/register.html', '/register-national.html', '/portal.html']) {
                 await page.goto(`${baseUrl}${routePath}`, { waitUntil: 'domcontentloaded' });
                 const overflow = await page.evaluate(() => {
                     return document.documentElement.scrollWidth - window.innerWidth;
                 });
-                assert.ok(overflow <= 2, `Horizontal overflow (${overflow}px) detected on ${routePath} at ${w}px width`);
+                assert.ok(overflow <= 2, `Horizontal overflow (${overflow}px) detected on ${routePath} at ${w}x${h}`);
             }
             summary.viewportsChecked.push(w);
         }
         await page.setViewportSize({ width: 1366, height: 900 });
-        summary.lifecycleStepsPassed.push('All 10 responsive viewport widths (320px-1920px) passed with <=2px horizontal overflow');
+        summary.lifecycleStepsPassed.push('All 12 responsive viewport widths (320x568-1920x1080) passed with <=2px horizontal overflow');
 
         // 4. International Interest Waitlist E2E
         await page.goto(`${baseUrl}/register-international.html`, { waitUntil: 'domcontentloaded' });
