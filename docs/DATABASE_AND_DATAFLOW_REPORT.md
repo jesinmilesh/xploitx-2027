@@ -7,7 +7,8 @@
 
 ## 1. Database Connectivity, Resilience & Fixes
 
-- **Serverless Connection Reuse & Timeouts:** Updated `backend/src/config/database.js` (`maxPoolSize: 10`, `serverSelectionTimeoutMS: 8000`, `connectTimeoutMS: 10000`, `socketTimeoutMS: 45000`) plus `error`/`disconnected` listeners.
+- **Serverless Connection Reuse & Timeouts:** Updated `backend/src/config/database.js` (`maxPoolSize: 10`, `serverSelectionTimeoutMS: 8000`, `connectTimeoutMS: 10000`, `socketTimeoutMS: 45000`) plus `error`/`disconnected` listeners gated by `global.__xploitxMongoConnectedOnce`.
+- **Windows / Local DNS SRV Resilience:** When `mongodb+srv://` fails with `querySrv` / `queryTxt` `ECONNREFUSED` (e.g., Windows local `127.0.0.1` stub resolver refusing SRV records), `database.js` automatically falls back to `dns.setServers(['1.1.1.1', '8.8.8.8'])` and reconnects cleanly (`XPLOITX 2027 server listening on http://localhost:3000/ (MongoDB)`).
 - **Fail-Closed Production Guarantee:** In `NODE_ENV=production` or `VERCEL=1`, SQLite fallback is intentionally disabled; unreachable Atlas connections throw `503` without corrupting data into ephemeral storage.
 - **Deprecation Fix:** Updated `Counter.findOneAndUpdate` in `idGenerator.js` from `{ new: true }` to `{ returnDocument: 'after' }`, eliminating Mongoose 9 deprecation warnings.
 

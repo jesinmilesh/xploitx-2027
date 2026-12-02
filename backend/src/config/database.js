@@ -1,5 +1,6 @@
 'use strict';
 
+const dns = require('dns');
 const fs = require('fs');
 const path = require('path');
 const mongoose = require('mongoose');
@@ -85,26 +86,53 @@ async function initialiseDatabase({ force = false } = {}) {
         const prod = isProduction();
 
         if (mongoUri && !isDbMongo()) {
-            try {
-                if (!global.__xploitxMongoListenersAttached) {
-                    mongoose.connection.on('error', (connErr) => {
-                        console.error('[DB Connection Error]:', connErr && connErr.message ? connErr.message : connErr);
-                    });
-                    mongoose.connection.on('disconnected', () => {
-                        console.warn('[DB Notice]: MongoDB connection closed.');
-                    });
-                    global.__xploitxMongoListenersAttached = true;
-                }
-                await mongoose.connect(mongoUri, {
-                    maxPoolSize: 10,
-                    serverSelectionTimeoutMS: 8000,
-                    connectTimeoutMS: 10000,
-                    socketTimeoutMS: 45000
+            const connectOpts = {
+                maxPoolSize: 10,
+                serverSelectionTimeoutMS: 8000,
+                connectTimeoutMS: 10000,
+                socketTimeoutMS: 45000
+            };
+
+            if (!global.__xploitxMongoListenersAttached) {
+                global.__xploitxMongoConnectedOnce = false;
+                mongoose.connection.on('connected', () => {
+                    global.__xploitxMongoConnectedOnce = true;
                 });
+                mongoose.connection.on('error', (connErr) => {
+                    if (global.__xploitxMongoConnectedOnce) {
+                        console.error('[DB Connection Error]:', connErr && connErr.message ? connErr.message : connErr);
+                    }
+                });
+                mongoose.connection.on('disconnected', () => {
+                    if (global.__xploitxMongoConnectedOnce) {
+                        console.warn('[DB Notice]: MongoDB connection closed.');
+                    }
+                });
+                global.__xploitxMongoListenersAttached = true;
+            }
+
+            try {
+                await mongoose.connect(mongoUri, connectOpts);
             } catch (err) {
-                console.error('[DB Error] MongoDB connection failed:', err.message);
-                if (prod) {
-                    throw new Error('Production database unavailable: MongoDB connection failed.');
+                const isSrvDnsError = mongoUri.startsWith('mongodb+srv://') &&
+                    /querySrv|queryTxt|ECONNREFUSED|ESERVFAIL|ETIMEOUT|ENOTFOUND/i.test(String(err && err.message || ''));
+
+                if (isSrvDnsError && process.env.NODE_ENV !== 'test') {
+                    console.warn('[DB Notice] Default DNS could not resolve Atlas SRV record; retrying with 1.1.1.1 / 8.8.8.8...');
+                    try {
+                        dns.setServers(['1.1.1.1', '8.8.8.8']);
+                        await mongoose.connect(mongoUri, connectOpts);
+                    } catch (retryErr) {
+                        console.error('[DB Error] MongoDB connection failed:', retryErr.message);
+                        if (prod) {
+                            throw new Error('Production database unavailable: MongoDB connection failed.');
+                        }
+                    }
+                } else {
+                    console.error('[DB Error] MongoDB connection failed:', err.message);
+                    if (prod) {
+                        throw new Error('Production database unavailable: MongoDB connection failed.');
+                    }
                 }
             }
         }
