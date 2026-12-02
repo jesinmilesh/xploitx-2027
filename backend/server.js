@@ -24,7 +24,13 @@ async function startServer() {
             }
         });
         server.listen(port, '0.0.0.0', () => {
-            const engine = isDbMongo() ? 'MongoDB' : 'SQLite';
+            const mongoConnected = isDbMongo();
+            const engine = mongoConnected ? 'MongoDB' : 'SQLite';
+            if (mongoConnected) {
+                console.log('MongoDB connected');
+            } else {
+                console.log('MongoDB not connected (using SQLite fallback)');
+            }
             console.log(`XPLOITX 2027 server listening on http://localhost:${port}/ (${engine})`);
         });
         app.set('server_started', true);
