@@ -77,19 +77,31 @@ async function seedBootstrapOperators() {
 }
 
 async function initialiseDatabase({ force = false } = {}) {
+    const mongoUri = getMongoUri();
+    const prod = isProduction();
+
+    if (!force && (isDbMongo() || (!mongoUri && !prod && getSqliteDb()))) {
+        return {
+            mongo: isDbMongo(),
+            sqlite: Boolean(getSqliteDb())
+        };
+    }
+
     if (global.__xploitxDbState.initPromise && !force) {
         return global.__xploitxDbState.initPromise;
     }
 
     const runner = (async () => {
-        const mongoUri = getMongoUri();
-        const prod = isProduction();
+        if (prod && !mongoUri && process.env.ALLOW_SQLITE_IN_TEST !== 'true') {
+            console.error('[DB Error] MONGODB_URI is not configured in production environment.');
+            throw new Error('Production database unavailable: MONGODB_URI is not configured.');
+        }
 
         if (mongoUri && !isDbMongo()) {
             const connectOpts = {
                 maxPoolSize: 10,
-                serverSelectionTimeoutMS: 8000,
-                connectTimeoutMS: 10000,
+                serverSelectionTimeoutMS: 4500,
+                connectTimeoutMS: 4500,
                 socketTimeoutMS: 45000
             };
 
@@ -112,6 +124,9 @@ async function initialiseDatabase({ force = false } = {}) {
             }
 
             try {
+                if (mongoose.connection.readyState === 3) {
+                    try { await mongoose.disconnect(); } catch {}
+                }
                 await mongoose.connect(mongoUri, connectOpts);
             } catch (err) {
                 const isSrvDnsError = mongoUri.startsWith('mongodb+srv://') &&
@@ -158,6 +173,10 @@ async function initialiseDatabase({ force = false } = {}) {
             }
         }
 
+        if (!isDbMongo() && !getSqliteDb()) {
+            throw new Error('Database service unavailable: neither MongoDB nor SQLite initialized.');
+        }
+
         await seedBootstrapOperators();
         return {
             mongo: isDbMongo(),
@@ -165,12 +184,14 @@ async function initialiseDatabase({ force = false } = {}) {
         };
     })();
 
-    global.__xploitxDbState.initPromise = runner.catch((err) => {
-        global.__xploitxDbState.initPromise = null;
-        throw err;
-    });
-
-    return global.__xploitxDbState.initPromise;
+    global.__xploitxDbState.initPromise = runner;
+    try {
+        return await runner;
+    } finally {
+        if (global.__xploitxDbState.initPromise === runner) {
+            global.__xploitxDbState.initPromise = null;
+        }
+    }
 }
 
 async function closeDatabases() {

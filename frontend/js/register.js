@@ -294,6 +294,9 @@
             }
         });
 
+        if (step === 1 || (document.getElementById('captchaAnswer')?.value || '').trim()) {
+            document.getElementById('stage4-captcha-box')?.classList.add('hidden');
+        }
         hideAlertBanner();
     }
 
@@ -301,23 +304,34 @@
     // STAGE 1: LEADER DETAILS & VERIFICATION
     // ==========================================
 
+    window.syncStage4CaptchaAnswer = function (val) {
+        const capAnsEl = document.getElementById('captchaAnswer');
+        if (capAnsEl) capAnsEl.value = val;
+    };
+
     window.fetchCaptchaChallenge = async function () {
         const questionEl = document.getElementById('captcha-question-display');
+        const stage4QuestionEl = document.getElementById('stage4-captcha-question-display');
         const tokenInput = document.getElementById('captchaToken');
         if (!questionEl || !tokenInput) return;
 
         questionEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+        if (stage4QuestionEl) stage4QuestionEl.textContent = 'Loading...';
         try {
             const res = await fetch(`${API_BASE_URL}/api/auth/captcha-challenge`);
             if (!res.ok) throw new Error('Failed to load challenge');
             const data = await res.json();
             questionEl.textContent = data.question;
+            if (stage4QuestionEl) stage4QuestionEl.textContent = data.question;
             tokenInput.value = data.token;
             const ansInput = document.getElementById('captchaAnswer');
             if (ansInput) ansInput.value = '';
+            const stage4AnsInput = document.getElementById('stage4CaptchaAnswer');
+            if (stage4AnsInput) stage4AnsInput.value = '';
             clearFieldError('captchaAnswer');
         } catch (err) {
             questionEl.textContent = 'Security challenge: What is 7 + 9?';
+            if (stage4QuestionEl) stage4QuestionEl.textContent = questionEl.textContent;
             console.error('CAPTCHA load error:', err);
         }
     };
@@ -1239,6 +1253,23 @@
             }
         }
 
+        // Ensure CAPTCHA answer is still populated (e.g. if a previous 4xx error refreshed the single-use challenge)
+        const stage4Box = document.getElementById('stage4-captcha-box');
+        const capAnsInput = document.getElementById('captchaAnswer');
+        const capAnsCurrent = capAnsInput ? capAnsInput.value.trim() : '';
+        if (!capAnsCurrent) {
+            const stage4AnsEl = document.getElementById('stage4CaptchaAnswer');
+            const stage4AnsVal = stage4AnsEl ? stage4AnsEl.value.trim() : '';
+            if (stage4AnsVal && capAnsInput) {
+                capAnsInput.value = stage4AnsVal;
+            } else {
+                if (stage4Box) stage4Box.classList.remove('hidden');
+                showAlertBanner('error', 'Please solve the refreshed security check question below before submitting.');
+                stage4AnsEl?.focus();
+                return;
+            }
+        }
+
         const submitBtn = document.getElementById('submit-btn');
         isSubmittingRegistration = true;
         if (submitBtn) {
@@ -1336,15 +1367,23 @@
                 if (document.getElementById('conf-amount-paid')) document.getElementById('conf-amount-paid').textContent = `₹${data.amountInr !== undefined ? data.amountInr : totalFee}`;
                 if (document.getElementById('conf-portal-link')) document.getElementById('conf-portal-link').href = `portal.html?teamId=${encodeURIComponent(data.teamId)}`;
 
+                if (document.getElementById('stage4-captcha-box')) {
+                    document.getElementById('stage4-captcha-box').classList.add('hidden');
+                }
                 updateUIForStep(5);
                 window.scrollTo({ top: 100, behavior: 'smooth' });
             } else {
                 isSubmittingRegistration = false;
                 showAlertBanner('error', data.error || 'Registration submission failed. Please verify your details.');
-                // Refresh single-use CAPTCHA after any failed server attempt because the submitted nonce is consumed on receipt
-                const capAnsEl = document.getElementById('captchaAnswer');
-                if (capAnsEl) capAnsEl.value = '';
-                fetchCaptchaChallenge();
+                // Refresh single-use CAPTCHA only on 4xx client/validation failures; 5xx/503 aborted before consuming the CAPTCHA
+                if (res.status < 500) {
+                    const capAnsEl = document.getElementById('captchaAnswer');
+                    if (capAnsEl) capAnsEl.value = '';
+                    const stage4AnsEl = document.getElementById('stage4CaptchaAnswer');
+                    if (stage4AnsEl) stage4AnsEl.value = '';
+                    await fetchCaptchaChallenge();
+                    if (stage4Box) stage4Box.classList.remove('hidden');
+                }
                 if (submitBtn) {
                     submitBtn.disabled = false;
                     submitBtn.innerHTML = '<i class="fas fa-shield-halved"></i> CONFIRM &amp; COMPLETE REGISTRATION';

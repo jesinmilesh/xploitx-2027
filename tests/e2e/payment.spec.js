@@ -103,6 +103,7 @@ module.exports = async function runPaymentSpec({ page, baseUrl, smtp, tmpDir, re
         const el = document.getElementById('captchaToken');
         return el && el.value && el.value !== oldTok;
     }, consumedToken, { timeout: 5000 });
+    await page.waitForSelector('#stage4-captcha-box:not(.hidden)', { timeout: 5000 });
     results.push({ id: 'PAY-02', page: 'register-national.html', element: '#submit-btn', scenario: 'Backend rejects SVG spoofed as PNG (400) & frontend refreshes single-use CAPTCHA', status: 'PASS' });
 
     // CAPTCHA was consumed on attempt above — verify fresh CAPTCHA message/refresh & valid PNG double-click idempotency

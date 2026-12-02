@@ -1000,6 +1000,23 @@
                       <strong>Official Security Notice:</strong> Never share your UPI PIN. Payments are direct and verifiable by UTR against bank records.
                     </p>
                   </div>
+                  <!-- Stage 4 Re-Verification CAPTCHA (Only revealed if a 4xx submission refreshed the single-use challenge) -->
+                  <div id="stage4-captcha-box" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-bold text-amber-900 uppercase tracking-wider">
+                        <i class="fas fa-shield-halved text-amber-600"></i> Security Check Refreshed — Solve to Retry
+                      </span>
+                      <button type="button" class="text-xs font-semibold text-amber-800 hover:text-amber-950 underline cursor-pointer" onclick="fetchCaptchaChallenge()">
+                        <i class="fas fa-rotate"></i> New Question
+                      </button>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                      <div class="captcha-challenge-badge text-xs font-bold" id="stage4-captcha-question-display">
+                        Loading security challenge...
+                      </div>
+                      <input type="text" id="stage4CaptchaAnswer" aria-label="Refreshed anti-bot math challenge answer" class="reg-input sm:max-w-[200px]" placeholder="Enter Answer" autocomplete="off" oninput="syncStage4CaptchaAnswer(this.value)" />
+                    </div>
+                  </div>
                 </div>
               </div>
 
