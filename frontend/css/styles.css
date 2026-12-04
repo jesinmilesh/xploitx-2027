@@ -7574,3 +7574,280 @@ body.intro-locked {
     margin-top: 2px;
   }
 }
+
+/* ==========================================================================
+   MIGRATED OLD REPO 3D MOTION, FLIP CARDS & CONTAINER QUERY SYSTEMS
+   ========================================================================== */
+#xploitx-three-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.24;
+}
+
+.swiss-page-header,
+.swiss-page-content,
+.swiss-footer,
+main,
+section,
+footer {
+  position: relative;
+  z-index: 2;
+}
+
+.swiss-card-white,
+.about-patron-card,
+.about-alliance-card {
+  position: relative;
+  z-index: 2;
+  background-color: #FFFFFF;
+}
+
+.swiss-motion-fade {
+  will-change: transform, opacity;
+  transform-origin: center top;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.swiss-motion-fade.is-out {
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+}
+
+.swiss-motion-fade.is-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* 3D Flip & Perspective Motion Cards for Faculty & Leadership Boxes */
+[data-3d-flip-card] {
+  perspective: 1200px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.flip-3d-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-3d-flip-card].is-flipped .flip-3d-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-3d-front,
+.flip-3d-back {
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.flip-3d-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  justify-content: center;
+  padding: 18px 14px;
+  text-align: center;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  border-radius: inherit;
+}
+
+.flip-3d-hint {
+  margin-top: auto;
+  padding-top: 8px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748B;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+[data-3d-flip-card]:hover .flip-3d-hint {
+  color: #2563EB;
+}
+
+@media (max-width: 1023px), (prefers-reduced-motion: reduce) {
+  #xploitx-three-bg { display: none !important; }
+  .swiss-motion-fade,
+  .swiss-motion-fade.is-out {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-3d-inner {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Container-Query Structural Adaptation & Content-Visibility */
+@supports (container-type: inline-size) {
+  .swiss-section-header-split,
+  .about-alliance-card,
+  .stat-capsule,
+  .swiss-track-card,
+  .swiss-timeline-item,
+  .swiss-podium-card {
+    container-type: inline-size;
+  }
+
+  .swiss-section-header-split {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  @container (min-width: 560px) {
+    .swiss-section-header-split {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+  }
+
+  @container (max-width: 340px) {
+    .about-alliance-card {
+      flex-direction: column !important;
+      text-align: center !important;
+      padding: 18px 14px !important;
+    }
+    .about-alliance-card .about-alliance-logo-frame {
+      margin: 0 auto 8px auto !important;
+    }
+  }
+
+  @container (min-width: 341px) {
+    .about-alliance-card {
+      flex-direction: row !important;
+      text-align: left !important;
+    }
+  }
+
+  @container (max-width: 155px) {
+    .stat-capsule {
+      padding: 10px 8px !important;
+    }
+  }
+
+  .swiss-track-card img,
+  .about-alliance-logo,
+  .swiss-gallery-item img {
+    aspect-ratio: attr(width) / attr(height);
+  }
+
+  @container (max-width: 260px) {
+    .swiss-track-card .p-5,
+    .swiss-track-card .p-6 {
+      padding: 14px !important;
+    }
+  }
+
+  @container (max-width: 460px) {
+    .swiss-timeline-item {
+      display: grid !important;
+      grid-template-columns: 1fr !important;
+      gap: 8px !important;
+    }
+  }
+}
+
+/* Compact Desktop Nav (1024px-1180px) */
+@media (min-width: 1024px) and (max-width: 1180px) {
+  header.sticky > div {
+    gap: 8px !important;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  #desktop-navbar-links {
+    padding: 6px 14px !important;
+    font-size: 12.5px !important;
+  }
+  #desktop-navbar-links > * + * {
+    margin-left: 12px !important;
+  }
+  #desktop-navbar-links > a,
+  #desktop-navbar-links .swiss-nav-pill {
+    white-space: nowrap !important;
+  }
+  header.sticky a[href="/portal.html"],
+  header.sticky a[href="/register.html"] {
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Keep motion elements visible (no offscreen opacity-0 stalls) */
+.swiss-motion-fade,
+.swiss-motion-fade.is-out {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Mobile (320px-639px) sticky navbar viewport guarantee with 44px hamburger target */
+@media (max-width: 639px) {
+  html, body {
+    overflow-x: clip !important;
+    max-width: 100% !important;
+  }
+  header.sticky {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    max-width: 100% !important;
+    overflow-x: clip !important;
+  }
+  header.sticky > div {
+    gap: 6px !important;
+  }
+  header.sticky > div > div:last-child {
+    gap: 5px !important;
+    flex-shrink: 0 !important;
+  }
+  header.sticky > div > div:last-child > * + * {
+    margin-left: 0 !important;
+  }
+  header.sticky a[aria-label="XPLOITX Home"] img,
+  header.sticky img[src*="xploitx_logo"] {
+    height: 28px !important;
+    max-height: 28px !important;
+    max-width: 82px !important;
+  }
+  header.sticky a[href="/portal.html"],
+  header.sticky a[href="/register.html"] {
+    padding: 5px 8px !important;
+    font-size: 11px !important;
+    min-height: 38px !important;
+  }
+  header.sticky #hamburger-btn {
+    min-width: 44px !important;
+    width: 44px !important;
+    min-height: 44px !important;
+    height: 44px !important;
+    padding: 4px !important;
+  }
+}
+
+html, body {
+  overflow-x: clip;
+}

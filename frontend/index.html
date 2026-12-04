@@ -12,22 +12,22 @@
   <meta name="author" content="Department of Cyber Security, Prathyusha Engineering College" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="google-site-verification" content="google055d25ee15558478" />
-  <link rel="canonical" href="https://xploitxctf.me/" />
+  <link rel="canonical" href="https://www.xploitxctf.me/" />
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://xploitxctf.me/" />
+  <meta property="og:url" content="https://www.xploitxctf.me/" />
   <meta property="og:title" content="XPLOITX 2.0 (2027) | National &amp; International Cyber Security CTF" />
   <meta property="og:description" content="XPLOITX 2.0 (XploitX 2027) - 24-Hour Premier Cyber Security Capture The Flag Competition organized by Department of Cyber Security, Prathyusha Engineering College, Chennai. Register your team now." />
-  <meta property="og:image" content="https://xploitxctf.me/Poster.jpeg" />
+  <meta property="og:image" content="https://www.xploitxctf.me/assets/brand/Poster.jpeg" />
   <meta property="og:site_name" content="XPLOITX 2.0 / 2027" />
 
   <!-- Twitter Meta Tags -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://xploitxctf.me/" />
+  <meta name="twitter:url" content="https://www.xploitxctf.me/" />
   <meta name="twitter:title" content="XPLOITX 2.0 (2027) | National &amp; International Cyber Security CTF" />
   <meta name="twitter:description" content="XPLOITX 2.0 (XploitX 2027) - 24-Hour Premier Cyber Security Capture The Flag Competition organized by Department of Cyber Security, Prathyusha Engineering College, Chennai." />
-  <meta name="twitter:image" content="https://xploitxctf.me/Poster.jpeg" />
+  <meta name="twitter:image" content="https://www.xploitxctf.me/assets/brand/Poster.jpeg" />
 
   <!-- Schema.org JSON-LD Structured Data for Google Rich Snippets -->
   <script type="application/ld+json">
@@ -169,6 +169,127 @@
     }
     .tilt-art-pop {
       transform: translateZ(34px);
+    }
+
+    /* Home Feature Cards (Gallery & Rulebook) Artwork Container */
+    .feature-card-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 210px;
+    }
+    .feature-card-copy {
+      position: relative;
+      z-index: 10;
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-self: stretch;
+      gap: 24px;
+    }
+    .feature-card-art {
+      position: relative;
+      z-index: 5;
+      flex: 0 0 auto;
+      width: 124px;
+      height: 124px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transform: translateZ(28px);
+    }
+    @media (min-width: 640px) {
+      .feature-card-art {
+        width: 172px;
+        height: 172px;
+      }
+    }
+    .feature-card-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 16px;
+      mix-blend-mode: lighten;
+      -webkit-mask-image: radial-gradient(circle at center, #000 62%, transparent 98%);
+      mask-image: radial-gradient(circle at center, #000 62%, transparent 98%);
+    }
+
+    /* Landing Page Community Partners Infinite Scrolling Marquee */
+    .community-marquee-wrap {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      padding: 10px 0;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    }
+    .community-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: communityPartnerScroll 20s linear infinite;
+      will-change: transform;
+    }
+    .community-marquee-wrap:hover .community-marquee-track {
+      animation-play-state: paused;
+    }
+    .community-marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding-right: 20px;
+    }
+    .community-partner-card {
+      background: #000000;
+      border: 1px solid #1E293B;
+      border-radius: 16px;
+      width: 220px;
+      height: 148px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .community-partner-card:hover {
+      transform: translateY(-3px);
+      border-color: #3985FF;
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.22);
+    }
+    .community-partner-logo {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+      display: block;
+    }
+    @keyframes communityPartnerScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .community-marquee-wrap {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .community-marquee-track {
+        animation: none;
+        width: 100%;
+        justify-content: center;
+      }
+      .community-marquee-group {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-right: 0;
+      }
+      .community-marquee-dup {
+        display: none;
+      }
     }
 
     /* Angled Cyber Window on Right Side of Challenge Track Cards */
@@ -461,7 +582,10 @@
     <div class="swiss-college-branding">
       <div class="swiss-branding-container">
         <a href="https://prathyusha.edu.in" target="_blank" rel="noopener noreferrer" class="swiss-college-seal-link" title="Prathyusha Engineering College - Estd. 2001">
-          <img src="/assets/brand/PEC Logo.png" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="105" height="105" />
+          <picture>
+            <source srcset="/assets/brand/PEC Logo.webp" type="image/webp" />
+            <img src="/assets/brand/PEC Logo.png" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="105" height="105" />
+          </picture>
         </a>
         <div class="swiss-college-details">
           <h1 class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</h1>
@@ -478,7 +602,10 @@
     <!-- Tier 2: Institutional & Partner Logo Strip -->
     <div class="swiss-partner-strip">
       <div class="swiss-partner-container">
-        <img src="/assets/brand/Header(2nd).jpeg" alt="Institutional Accreditations &amp; Recognitions: Autonomous, IIC, Anna University, NAAC, AICTE, NBA, IdeaLab, GDG, IEEE, Rotaract" class="swiss-partner-logos-img" width="1528" height="60" />
+        <picture>
+          <source srcset="/assets/brand/Header(2nd).webp" type="image/webp" />
+          <img src="/assets/brand/Header(2nd).jpeg" alt="Institutional Accreditations &amp; Recognitions: Autonomous, IIC, Anna University, NAAC, AICTE, NBA, IdeaLab, GDG, IEEE, Rotaract" class="swiss-partner-logos-img" width="1528" height="60" />
+        </picture>
       </div>
     </div>
 
@@ -533,16 +660,17 @@
         <a href="/faq.html" class="swiss-nav-pill">FAQ<span class="nav-active-indicator"></span></a>
       </nav>
 
-      <!-- Right: Login, Register, & Mobile Hamburger -->
-      <div class="flex items-center space-x-2 sm:space-x-3">
-        <a href="/portal.html" class="hidden sm:inline-flex px-4 sm:px-5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm transition shadow-sm">
-          Login
+      <!-- Right: Team Portal, Register, & Mobile Hamburger -->
+      <div class="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
+        <a href="/portal.html" class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-[11px] xs:text-xs sm:text-sm transition shadow-sm whitespace-nowrap min-h-[38px]">
+          <i class="fas fa-id-badge text-emerald-600 text-xs sm:text-sm" aria-hidden="true"></i>
+          <span>Team Portal</span>
         </a>
-        <a href="/register.html" class="inline-flex px-4 sm:px-6 py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_0_15px_rgba(0,230,118,0.3)]">
+        <a href="/register.html" class="inline-flex items-center justify-center px-2.5 sm:px-6 py-1.5 sm:py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-[11px] xs:text-xs sm:text-sm transition shadow-[0_0_15px_rgba(0,230,118,0.3)] whitespace-nowrap min-h-[38px]">
           Register
         </a>
         <!-- Mobile Hamburger Button -->
-        <button id="hamburger-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-800 transition focus:outline-none" aria-label="Toggle navigation menu">
+        <button id="hamburger-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-800 transition focus:outline-none min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Toggle navigation menu">
           <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -554,13 +682,13 @@
   <!-- MOBILE SLIDE-OUT NAVIGATION DRAWER -->
   <div id="mobile-nav-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
     <div id="mobile-nav-backdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"></div>
-    <div class="fixed inset-y-0 right-0 max-w-xs w-full bg-white shadow-2xl p-6 flex flex-col justify-between z-10 overflow-y-auto">
+    <div class="fixed inset-y-0 right-0 max-w-xs w-[min(85dvw,20rem)] bg-white shadow-2xl p-6 flex flex-col justify-between z-10 overflow-y-auto">
       <div>
         <div class="flex items-center justify-between pb-4 border-b border-slate-100">
           <div class="flex items-center">
             <img src="/assets/brand/xploitx_logo.png" alt="XPLOITX 2027 Logo" class="h-10 sm:h-12 w-auto object-contain" width="160" height="48" />
           </div>
-          <button id="mobile-nav-close" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition">✕</button>
+          <button id="mobile-nav-close" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition" aria-label="Close navigation menu">✕</button>
         </div>
 
         <nav class="mt-5 flex flex-col space-y-1.5 text-sm font-semibold">
@@ -589,12 +717,16 @@
           <a href="/faq.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
             <i class="fas fa-question-circle text-teal-500 text-xs"></i> FAQ & Support
           </a>
+          <a href="/portal.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+            <i class="fas fa-id-badge text-emerald-600 text-xs"></i> Team Portal
+          </a>
         </nav>
       </div>
 
       <div class="pt-5 border-t border-slate-100 space-y-2">
-        <a href="/portal.html" class="block w-full py-2.5 text-center rounded-xl border border-slate-300 font-semibold text-slate-800 text-xs sm:text-sm hover:bg-slate-50 transition">
-          Team Portal Login
+        <a href="/portal.html" class="flex items-center justify-center gap-2 w-full py-2.5 text-center rounded-xl border border-slate-300 font-semibold text-slate-800 text-xs sm:text-sm hover:bg-slate-50 transition">
+          <i class="fas fa-id-badge text-emerald-600 text-xs" aria-hidden="true"></i>
+          <span>Team Portal Login</span>
         </a>
         <a href="/register.html" class="block w-full py-2.5 text-center rounded-xl bg-xGreen font-bold text-slate-950 text-xs sm:text-sm shadow-[0_4px_16px_rgba(0,230,118,0.35)] hover:bg-xGreenDark transition">
           Register Now →
@@ -613,20 +745,15 @@
       <!-- Left Column: Typography & CTAs -->
       <div class="md:col-span-7 z-10 pt-2 text-center md:text-left">
         <!-- Event Brand Logo Hero Replacement -->
-        <div class="flex justify-center md:justify-start mb-2 sm:mb-3">
-          <img src="/assets/brand/xploitx_logo.png" alt="XPLOITX 2.0 (2027)" class="h-20 xs:h-24 sm:h-28 md:h-32 lg:h-36 w-auto object-contain drop-shadow-[0_12px_30px_rgba(0,230,118,0.22)] select-none" width="320" height="110" />
+        <div class="flex justify-center md:justify-start mb-3">
+          <img src="/assets/brand/xploitx_logo.png" alt="XPLOITX 2.0 (2027)" class="h-20 sm:h-24 md:h-28 w-auto object-contain drop-shadow-[0_12px_30px_rgba(0,230,118,0.22)] select-none" width="280" height="96" />
           <h1 class="sr-only">XPLOITX 2.0 — XPLOITX 2027 National &amp; International Cyber Security Capture The Flag Competition</h1>
         </div>
 
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200/90 text-[11px] sm:text-xs font-mono font-bold text-slate-700 mb-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span>EDITION: XPLOITX 2.0 // 2027 NATIONAL ARENA</span>
-        </div>
-
-        <h2 class="font-display font-extrabold text-xl xs:text-2xl sm:text-4xl xl:text-[40px] tracking-tight text-blue-600 uppercase mt-2 sm:mt-3 leading-[1.12]">
+        <h2 class="font-display font-extrabold text-xl xs:text-2xl sm:text-4xl xl:text-[40px] tracking-tight text-blue-700 uppercase mt-2 sm:mt-3 leading-[1.12]">
           INTERNATIONAL HYBRID
         </h2>
-        <h2 class="font-display font-extrabold text-2xl xs:text-3xl sm:text-4xl xl:text-[43px] tracking-tight ctf-green-glow uppercase leading-[1.12]">
+        <h2 class="font-display font-extrabold text-2xl xs:text-3xl sm:text-4xl xl:text-[44px] tracking-tight ctf-green-glow uppercase leading-[1.12]">
           CAPTURE THE FLAG
         </h2>
 
@@ -636,86 +763,88 @@
         </p>
 
         <!-- Tactical Metric Capsules -->
-        <div class="mt-6 grid grid-cols-3 gap-2 sm:gap-3 max-w-lg font-mono">
+        <div class="mt-6 grid grid-cols-1 xs:grid-cols-3 gap-2.5 sm:gap-3.5 max-w-xl mx-auto md:mx-0 font-mono">
           <!-- 24 HRS -->
-          <div class="stat-capsule stat-capsule-amber p-3 sm:p-3.5 text-center sm:text-left">
-            <div class="flex items-center justify-center sm:justify-start gap-1.5 mb-1 text-amber-500">
-              <i class="fas fa-bolt text-[11px]"></i>
-              <span class="text-[9px] font-bold uppercase tracking-wider text-slate-600">DURATION</span>
+          <div class="stat-capsule stat-capsule-amber p-3.5 sm:p-4 text-left bg-white min-w-0">
+            <div class="flex items-center justify-start gap-1.5 mb-1.5 text-amber-500">
+              <i class="fas fa-bolt text-[11px]" aria-hidden="true"></i>
+              <span class="text-[9.5px] font-bold uppercase tracking-wider text-slate-600">DURATION</span>
             </div>
-            <div class="text-base xs:text-xl sm:text-2xl font-black text-slate-950 font-display tracking-tight leading-none">24 HRS</div>
-            <div class="text-[9px] xs:text-[10px] text-slate-500 uppercase tracking-wider font-bold mt-1">NON-STOP ARENA</div>
+            <div class="text-lg sm:text-xl xl:text-2xl font-black text-slate-950 font-display tracking-tight leading-none whitespace-nowrap">24 HRS</div>
+            <div class="text-[9px] xs:text-[10px] text-slate-500 uppercase tracking-wider font-bold mt-1.5">FEB 10–11 • 10AM–2PM</div>
           </div>
 
-          <!-- BOUNTY POOL -->
-          <div class="stat-capsule stat-capsule-green p-3 sm:p-3.5 text-center sm:text-left">
-            <div class="flex items-center justify-center sm:justify-start gap-1.5 mb-1 text-emerald-500">
-              <i class="fas fa-trophy text-[11px]"></i>
-              <span class="text-[9px] font-bold uppercase tracking-wider text-emerald-600/70">REWARDS</span>
+          <!-- PRIZE POOL -->
+          <div class="stat-capsule stat-capsule-green p-3.5 sm:p-4 text-left bg-white min-w-0">
+            <div class="flex items-center justify-start gap-1.5 mb-1.5 text-emerald-600">
+              <i class="fas fa-trophy text-[11px]" aria-hidden="true"></i>
+              <span class="text-[9.5px] font-bold uppercase tracking-wider text-emerald-700">REWARDS</span>
             </div>
-            <div class="text-base xs:text-xl sm:text-2xl font-black text-emerald-600 font-display tracking-tight leading-none">₹1,00,000+</div>
-            <div class="text-[9px] xs:text-[10px] text-emerald-800 uppercase tracking-wider font-bold mt-1">BOUNTY POOL</div>
+            <div class="text-lg sm:text-xl xl:text-2xl font-black text-emerald-600 font-display tracking-tight leading-none whitespace-nowrap">₹5,00,000+</div>
+            <div class="text-[9px] xs:text-[10px] text-emerald-800 uppercase tracking-wider font-bold mt-1.5">PRIZE POOL</div>
           </div>
 
-          <!-- 6 DOMAINS -->
-          <div class="stat-capsule stat-capsule-blue p-3 sm:p-3.5 text-center sm:text-left">
-            <div class="flex items-center justify-center sm:justify-start gap-1.5 mb-1 text-blue-500">
-              <i class="fas fa-shield-virus text-[11px]"></i>
-              <span class="text-[9px] font-bold uppercase tracking-wider text-blue-600/70">CHALLENGES</span>
+          <!-- 8 DOMAINS -->
+          <div class="stat-capsule stat-capsule-blue p-3.5 sm:p-4 text-left bg-white min-w-0">
+            <div class="flex items-center justify-start gap-1.5 mb-1.5 text-blue-600">
+              <i class="fas fa-shield-virus text-[11px]" aria-hidden="true"></i>
+              <span class="text-[9.5px] font-bold uppercase tracking-wider text-blue-700">CHALLENGES</span>
             </div>
-            <div class="text-base xs:text-xl sm:text-2xl font-black text-blue-600 font-display tracking-tight leading-none">6 DOMAINS</div>
-            <div class="text-[9px] xs:text-[10px] text-blue-800 uppercase tracking-wider font-bold mt-1">ATTACK VECTORS</div>
+            <div class="text-lg sm:text-xl xl:text-2xl font-black text-blue-600 font-display tracking-tight leading-none whitespace-nowrap">8 DOMAINS</div>
+            <div class="text-[9px] xs:text-[10px] text-blue-800 uppercase tracking-wider font-bold mt-1.5">ATTACK VECTORS</div>
           </div>
         </div>
 
         <!-- Event Date, Reporting Time & Live Launch Countdown -->
-        <div class="telemetry-hud-chassis mt-5 max-w-lg mx-auto md:mx-0 p-4 sm:p-5 text-left" id="launch-countdown-hud">
-          <div class="flex flex-col xs:flex-row xs:items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-200/80 font-mono">
-            <div class="flex items-center gap-2 text-xs sm:text-[13px] font-bold text-slate-900">
-              <i class="fas fa-calendar-days text-emerald-600"></i>
-              <span>EVENT: <span class="text-emerald-700">10 &amp; 11 FEB 2027</span></span>
-            </div>
-            <div class="flex items-center gap-1.5 text-[11px] sm:text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200/80 px-2.5 py-1 rounded-full w-fit">
-              <i class="fas fa-clock text-[10px]"></i>
-              <span>REPORTING: 10 FEB, 8:00 AM IST</span>
+        <div id="launch-countdown-hud" class="mt-4 inline-flex flex-col items-center md:items-start">
+          <div class="rounded-2xl border border-emerald-500/40 bg-emerald-950/95 px-5 sm:px-7 py-3.5 sm:py-4 shadow-[0_10px_28px_rgba(16,185,129,0.2)]">
+            <div class="flex items-center justify-center gap-2.5 sm:gap-4 font-display">
+              <div class="text-center min-w-[42px] sm:min-w-[54px]">
+                <div id="cd-days" class="text-2xl sm:text-4xl font-extrabold text-emerald-400 leading-none tracking-tight">00</div>
+                <div class="text-[10px] sm:text-xs font-medium text-emerald-200/80 lowercase mt-1.5">days</div>
+              </div>
+              <span class="text-xl sm:text-3xl font-bold text-emerald-500/70 -mt-4 select-none">:</span>
+              <div class="text-center min-w-[42px] sm:min-w-[54px]">
+                <div id="cd-hours" class="text-2xl sm:text-4xl font-extrabold text-emerald-400 leading-none tracking-tight">00</div>
+                <div class="text-[10px] sm:text-xs font-medium text-emerald-200/80 lowercase mt-1.5">hours</div>
+              </div>
+              <span class="text-xl sm:text-3xl font-bold text-emerald-500/70 -mt-4 select-none">:</span>
+              <div class="text-center min-w-[42px] sm:min-w-[54px]">
+                <div id="cd-minutes" class="text-2xl sm:text-4xl font-extrabold text-emerald-400 leading-none tracking-tight">00</div>
+                <div class="text-[10px] sm:text-xs font-medium text-emerald-200/80 lowercase mt-1.5">minutes</div>
+              </div>
+              <span class="text-xl sm:text-3xl font-bold text-emerald-500/70 -mt-4 select-none">:</span>
+              <div class="text-center min-w-[42px] sm:min-w-[54px]">
+                <div id="cd-seconds" class="text-2xl sm:text-4xl font-extrabold text-emerald-300 leading-none tracking-tight">00</div>
+                <div class="text-[10px] sm:text-xs font-medium text-emerald-200/80 lowercase mt-1.5">seconds</div>
+              </div>
             </div>
           </div>
-
-          <div class="grid grid-cols-4 gap-2 sm:gap-3 font-mono text-center">
-            <div class="telemetry-tile py-2.5 px-1 sm:px-2">
-              <div id="cd-days" class="text-xl xs:text-2xl sm:text-3xl font-black text-slate-950 font-display leading-none relative z-10">00</div>
-              <div class="text-[9px] sm:text-[10px] font-bold tracking-widest uppercase text-slate-500 mt-1.5 relative z-10">Days</div>
-            </div>
-            <div class="telemetry-tile py-2.5 px-1 sm:px-2">
-              <div id="cd-hours" class="text-xl xs:text-2xl sm:text-3xl font-black text-slate-950 font-display leading-none relative z-10">00</div>
-              <div class="text-[9px] sm:text-[10px] font-bold tracking-widest uppercase text-slate-500 mt-1.5 relative z-10">Hours</div>
-            </div>
-            <div class="telemetry-tile py-2.5 px-1 sm:px-2">
-              <div id="cd-minutes" class="text-xl xs:text-2xl sm:text-3xl font-black text-slate-950 font-display leading-none relative z-10">00</div>
-              <div class="text-[9px] sm:text-[10px] font-bold tracking-widest uppercase text-slate-500 mt-1.5 relative z-10">Mins</div>
-            </div>
-            <div class="telemetry-tile py-2.5 px-1 sm:px-2">
-              <div id="cd-seconds" class="text-xl xs:text-2xl sm:text-3xl font-black text-emerald-600 font-display leading-none relative z-10">00</div>
-              <div class="text-[9px] sm:text-[10px] font-bold tracking-widest uppercase text-emerald-700 mt-1.5 relative z-10">Secs</div>
-            </div>
+          <div class="mt-2 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 border border-emerald-200/80 px-3 py-1 rounded-full">
+            10 &amp; 11 FEB 2027 &bull; REPORTING: 10 FEB, 8:00 AM IST
           </div>
         </div>
 
         <!-- Hero CTA Buttons -->
-        <div class="mt-6 sm:mt-7 flex flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-4">
+        <div class="mt-6 sm:mt-7 flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-3">
           <a href="/register.html" class="w-full xs:w-auto px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-sm sm:text-base transition-all shadow-[0_10px_28px_rgba(0,230,118,0.45)] hover:-translate-y-0.5 active:translate-y-0 text-center">
             Register Now
           </a>
-          <a href="/challenges.html" class="w-full xs:w-auto px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-sm sm:text-base border-[1.5px] border-slate-800 transition-all shadow-sm hover:-translate-y-0.5 text-center">
-            Explore Challenges
+          <a href="/portal.html" class="w-full xs:w-auto inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm sm:text-base transition-all shadow-md hover:-translate-y-0.5 active:translate-y-0 text-center">
+            <i class="fas fa-id-badge text-xGreen text-sm" aria-hidden="true"></i>
+            <span>Team Portal</span>
+          </a>
+          <a href="/challenges.html" class="w-full xs:w-auto inline-flex items-center justify-center gap-1.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-sm sm:text-base border border-slate-300 hover:border-slate-900 transition-all shadow-sm hover:-translate-y-0.5 text-center">
+            <span>Explore Challenges</span>
+            <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>
 
       <!-- Right Column: Interactive Cyber Globe (Visible on Desktop, Tablet & Mobile) -->
-      <div class="flex col-span-1 md:col-span-5 relative items-center justify-center min-h-[300px] xs:min-h-[340px] sm:min-h-[380px] md:min-h-[420px] max-w-full overflow-hidden py-4 mt-6 md:mt-0">
+      <div class="flex col-span-1 md:col-span-5 relative items-center justify-center min-h-[290px] xs:min-h-[320px] sm:min-h-[360px] md:min-h-[380px] max-w-full overflow-hidden py-4 pb-8 lg:pb-12 mt-4 md:mt-0">
         <!-- Floating Globe Showcase Wrapper with 3D Tilt -->
-        <div class="relative flex items-center justify-center w-[270px] xs:w-[310px] sm:w-[350px] md:w-[380px] lg:w-[430px] aspect-square select-none group" data-tilt title="XPLOITX 2.0 Global Cyber CTF Network">
+        <div class="relative flex items-center justify-center w-[260px] xs:w-[300px] sm:w-[330px] md:w-[350px] lg:w-[385px] aspect-square select-none group" data-tilt title="XPLOITX 2.0 Global Cyber CTF Network">
           
           <!-- Outer Pulsing HUD Rings -->
           <div class="pointer-events-none absolute inset-2 rounded-full border border-slate-300/80 shadow-[inset_0_0_25px_rgba(0,230,118,0.12)]"></div>
@@ -849,7 +978,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="/assets/tracks/track_web.webp" type="image/webp" />
-            <img src="/assets/tracks/track_web.jpg" alt="Web Exploitation Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="/assets/tracks/track_web.jpg" alt="Web Exploitation Track" width="720" height="402" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-emerald-500/15"></div>
         </div>
@@ -872,7 +1001,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="/assets/tracks/track_pwn.webp" type="image/webp" />
-            <img src="/assets/tracks/track_pwn.jpg" alt="PWN Binary Exploitation Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="/assets/tracks/track_pwn.jpg" alt="PWN Binary Exploitation Track" width="720" height="402" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-red-500/15"></div>
         </div>
@@ -894,7 +1023,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="/assets/tracks/track_network.webp" type="image/webp" />
-            <img src="/assets/tracks/track_network.jpg" alt="Network Security Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="/assets/tracks/track_network.jpg" alt="Network Security Track" width="720" height="402" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-blue-500/15"></div>
         </div>
@@ -916,7 +1045,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="/assets/tracks/track_forensics.webp" type="image/webp" />
-            <img src="/assets/tracks/track_forensics.jpg" alt="Digital Forensics Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="/assets/tracks/track_forensics.jpg" alt="Digital Forensics Track" width="720" height="402" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-emerald-500/15"></div>
         </div>
@@ -939,7 +1068,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="/assets/tracks/track_osint.webp" type="image/webp" />
-            <img src="/assets/tracks/track_osint.jpg" alt="OSINT Intelligence Track" width="720" height="402" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="/assets/tracks/track_osint.jpg" alt="OSINT Intelligence Track" width="720" height="402" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-blue-500/15"></div>
         </div>
@@ -962,7 +1091,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="/assets/tracks/track_crypto.webp" type="image/webp" />
-            <img src="/assets/tracks/track_crypto.jpg" alt="Cryptography Track" width="720" height="720" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="/assets/tracks/track_crypto.jpg" alt="Cryptography Track" width="720" height="720" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-red-500/15"></div>
         </div>
@@ -985,7 +1114,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="/assets/tracks/track_stego.webp" type="image/webp" />
-            <img src="/assets/tracks/track_stego.jpg" alt="Steganography Track" width="720" height="720" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="/assets/tracks/track_stego.jpg" alt="Steganography Track" width="720" height="720" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-emerald-500/15"></div>
         </div>
@@ -1007,7 +1136,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="/assets/tracks/track_misc.webp" type="image/webp" />
-            <img src="/assets/tracks/track_misc.jpg" alt="Misc and AI Hacks Track" width="720" height="720" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="/assets/tracks/track_misc.jpg" alt="Misc and AI Hacks Track" width="720" height="720" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-blue-500/15"></div>
         </div>
@@ -1150,130 +1279,215 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
       <!-- Dark Card 1: GALLERY -->
-      <a href="/gallery.html" data-tilt class="tilt-card cursor-pointer group relative rounded-2xl bg-[#070B14] border border-slate-800 p-6 sm:p-7 overflow-hidden min-h-[210px] flex flex-col justify-between shadow-[0_18px_40px_rgba(7,11,20,0.28)]">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_55%,rgba(168,85,247,0.32),rgba(56,189,248,0.22),transparent_68%)] pointer-events-none"></div>
+      <a href="/gallery.html" data-tilt class="tilt-card feature-card-row cursor-pointer group relative rounded-2xl bg-[#070B14] border border-slate-800 p-6 sm:p-7 overflow-hidden shadow-[0_18px_40px_rgba(7,11,20,0.28)]">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_50%,rgba(168,85,247,0.32),rgba(56,189,248,0.22),transparent_68%)] pointer-events-none"></div>
 
-        <!-- 3D Cyber Holographic Stage & Frames Visual -->
-        <div class="tilt-art-pop absolute right-2 bottom-2 w-40 sm:w-44 h-40 sm:h-44 pointer-events-none flex items-center justify-center">
-          <svg class="w-full h-full group-hover:scale-105 transition-transform duration-500" viewBox="0 0 180 170" fill="none">
-            <g transform="translate(22,22) rotate(-8)">
-              <rect x="20" y="15" width="110" height="78" rx="8" fill="#1E1B4B" stroke="#38BDF8" stroke-width="2"/>
-              <rect x="8" y="30" width="110" height="78" rx="8" fill="#0F172A" stroke="#A855F7" stroke-width="2.2"/>
-              <circle cx="38" cy="56" r="9" fill="#38BDF8"/>
-              <path d="M18 96 L48 68 L74 88 L92 74 L108 96 Z" fill="#00E676" fill-opacity="0.65"/>
-            </g>
-          </svg>
+        <div class="tilt-card-inner feature-card-copy">
+          <div>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-wide uppercase">GALLERY</h3>
+            <p class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">Moments that define XPLOITX.</p>
+          </div>
+          <div>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/90 border border-xGreen/70 text-xGreen font-mono font-semibold text-xs group-hover:bg-xGreen group-hover:text-slate-950 transition shadow-[0_0_16px_rgba(0,230,118,0.25)]">
+              <span>Explore Gallery</span>
+              <span>→</span>
+            </span>
+          </div>
         </div>
 
-        <div class="tilt-card-inner relative z-10 max-w-[62%]">
-          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-wide uppercase">GALLERY</h3>
-          <p class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">Moments that define XPLOITX.</p>
-        </div>
-
-        <div class="tilt-card-inner relative z-10 mt-6">
-          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/90 border border-xGreen/70 text-xGreen font-mono font-semibold text-xs group-hover:bg-xGreen group-hover:text-slate-950 transition shadow-[0_0_16px_rgba(0,230,118,0.25)]">
-            <span>Explore Gallery</span>
-            <span>→</span>
-          </span>
+        <!-- 3D Cyber Holographic Lens & Frames Visual -->
+        <div class="feature-card-art">
+          <picture class="w-full h-full flex items-center justify-center">
+            <source srcset="/assets/brand/feature_gallery.webp" type="image/webp" />
+            <img src="/assets/brand/feature_gallery.jpg" alt="" aria-hidden="true" width="172" height="172" decoding="async" class="group-hover:scale-105 transition-transform duration-500" />
+          </picture>
         </div>
       </a>
 
       <!-- Dark Card 2: RULEBOOK -->
-      <a href="/rules.html" data-tilt class="tilt-card cursor-pointer group relative rounded-2xl bg-[#070B14] border border-slate-800 p-6 sm:p-7 overflow-hidden min-h-[210px] flex flex-col justify-between shadow-[0_18px_40px_rgba(7,11,20,0.28)]">
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_82%_55%,rgba(239,68,68,0.28),rgba(0,230,118,0.22),transparent_68%)] pointer-events-none"></div>
+      <a href="/rules.html" data-tilt class="tilt-card feature-card-row cursor-pointer group relative rounded-2xl bg-[#070B14] border border-slate-800 p-6 sm:p-7 overflow-hidden shadow-[0_18px_40px_rgba(7,11,20,0.28)]">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_50%,rgba(239,68,68,0.28),rgba(0,230,118,0.22),transparent_68%)] pointer-events-none"></div>
 
-        <!-- 3D Cyber Ledger / Rulebook Visual -->
-        <div class="tilt-art-pop absolute right-2 bottom-2 w-40 sm:w-44 h-40 sm:h-44 pointer-events-none flex items-center justify-center">
-          <svg class="w-full h-full group-hover:scale-105 transition-transform duration-500" viewBox="0 0 180 170" fill="none">
-            <polygon points="35,115 95,85 160,115 100,148" fill="#1E293B" stroke="#EF4444" stroke-width="2"/>
-            <polygon points="45,92 98,64 152,92 99,122" fill="#0F172A" stroke="#00E676" stroke-width="2.2"/>
-            <path d="M78 88 L95 98 L122 82" stroke="#00E676" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
+        <div class="tilt-card-inner feature-card-copy">
+          <div>
+            <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-wide uppercase">RULEBOOK</h3>
+            <p class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">Fair play. Real challenges.</p>
+          </div>
+          <div>
+            <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/90 border border-xGreen/70 text-xGreen font-mono font-semibold text-xs group-hover:bg-xGreen group-hover:text-slate-950 transition shadow-[0_0_16px_rgba(0,230,118,0.25)]">
+              <span>Read Rulebook</span>
+              <span>→</span>
+            </span>
+          </div>
         </div>
 
-        <div class="tilt-card-inner relative z-10 max-w-[62%]">
-          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-wide uppercase">RULEBOOK</h3>
-          <p class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">Fair play. Real challenges.</p>
-        </div>
-
-        <div class="tilt-card-inner relative z-10 mt-6">
-          <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-950/90 border border-xGreen/70 text-xGreen font-mono font-semibold text-xs group-hover:bg-xGreen group-hover:text-slate-950 transition shadow-[0_0_16px_rgba(0,230,118,0.25)]">
-            <span>Read Rulebook</span>
-            <span>→</span>
-          </span>
+        <!-- 3D Cyber Codex & Security Shield Visual -->
+        <div class="feature-card-art">
+          <picture class="w-full h-full flex items-center justify-center">
+            <source srcset="/assets/brand/feature_rulebook.webp" type="image/webp" />
+            <img src="/assets/brand/feature_rulebook.jpg" alt="" aria-hidden="true" width="172" height="172" decoding="async" class="group-hover:scale-105 transition-transform duration-500" />
+          </picture>
         </div>
       </a>
 
     </div>
   </section>
-  </main>
 
-  <!-- 7. FOOTER -->
-  <footer class="bg-white border-t border-slate-200/90 py-10 sm:py-12 px-4 sm:px-8">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-      
-      <!-- Col 1: Brand + Socials -->
-      <div class="md:col-span-4">
-        <a href="/index.html" class="inline-block group focus:outline-none" aria-label="XPLOITX Home">
-          <img src="/assets/brand/xploitx_logo.png" alt="XPLOITX 2027 Logo" class="h-12 sm:h-14 md:h-16 w-auto object-contain transition-transform group-hover:scale-105" width="180" height="54" />
-        </a>
-        <p class="text-xs text-slate-600 mt-2.5 max-w-xs leading-relaxed">
-          A global platform for the next generation of cybersecurity talent. Think. Exploit. Defend.
+  <!-- 7. COMMUNITY PARTNERS (SCROLLING MARQUEE) -->
+  <section id="community-partners" class="max-w-7xl mx-auto px-4 sm:px-8 pb-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="w-3.5 h-3.5 rounded-[3px] bg-blue-600 flex items-center justify-center text-white text-[9px] font-bold shadow-sm">+</span>
+          <span class="font-mono font-bold text-[11px] tracking-widest uppercase text-blue-700">ECOSYSTEM ALLIANCE</span>
+        </div>
+        <h2 class="font-display font-extrabold text-2xl xs:text-3xl sm:text-4xl text-slate-950 tracking-tight uppercase">
+          COMMUNITY <span class="text-blue-600">PARTNERS</span>
+        </h2>
+        <p class="text-slate-600 text-xs sm:text-sm md:text-[15px] mt-1.5 max-w-xl">
+          Cybersecurity communities powering outreach and collaboration for XPLOITX 2027.
         </p>
-        <!-- Social Icons -->
-        <div class="flex items-center gap-3.5 mt-4 text-slate-700">
-          <a href="#" onclick="showToast('Official XPLOITX 2.0 Discord invite link copied!')" class="hover:text-slate-950 transition" title="Discord">
-            <i class="fab fa-discord text-base"></i>
-          </a>
-          <a href="#" onclick="showToast('Opening XPLOITX Official GitHub Archives')" class="hover:text-slate-950 transition" title="GitHub">
-            <i class="fab fa-github text-base"></i>
-          </a>
-          <a href="#" onclick="showToast('Following @xploitxctf on Instagram')" class="hover:text-slate-950 transition" title="Instagram">
-            <i class="fab fa-instagram text-base"></i>
-          </a>
-          <a href="#" onclick="showToast('Opening Department of Cyber Security - PEC LinkedIn')" class="hover:text-slate-950 transition" title="LinkedIn">
-            <i class="fab fa-linkedin text-base"></i>
-          </a>
+      </div>
+      <a href="/about.html#community-partners" class="inline-flex items-center gap-1.5 font-semibold text-sm text-blue-700 hover:text-blue-900 transition group shrink-0">
+        <span>View Partners</span>
+        <span class="group-hover:translate-x-1 transition-transform">→</span>
+      </a>
+    </div>
+
+    <div class="community-marquee-wrap" aria-label="Community Partners">
+      <div class="community-marquee-track">
+        <div class="community-marquee-group">
+          <div class="community-partner-card" title="Secure Worldz">
+            <picture>
+              <source srcset="/assets/sponsors/secure_worldz.webp" type="image/webp" />
+              <img src="/assets/sponsors/secure_worldz.jpg" alt="Secure Worldz" class="community-partner-logo" width="120" height="120" decoding="async" />
+            </picture>
+          </div>
+          <div class="community-partner-card" title="DragoZ">
+            <picture>
+              <source srcset="/assets/sponsors/dragoz.webp" type="image/webp" />
+              <img src="/assets/sponsors/dragoz.jpg" alt="DragoZ" class="community-partner-logo" width="120" height="120" decoding="async" />
+            </picture>
+          </div>
+          <div class="community-partner-card" title="Secure Worldz">
+            <picture>
+              <source srcset="/assets/sponsors/secure_worldz.webp" type="image/webp" />
+              <img src="/assets/sponsors/secure_worldz.jpg" alt="Secure Worldz" class="community-partner-logo" width="120" height="120" decoding="async" />
+            </picture>
+          </div>
+          <div class="community-partner-card" title="DragoZ">
+            <picture>
+              <source srcset="/assets/sponsors/dragoz.webp" type="image/webp" />
+              <img src="/assets/sponsors/dragoz.jpg" alt="DragoZ" class="community-partner-logo" width="120" height="120" decoding="async" />
+            </picture>
+          </div>
+        </div>
+        <div class="community-marquee-group community-marquee-dup" aria-hidden="true">
+          <div class="community-partner-card" title="Secure Worldz">
+            <picture>
+              <source srcset="/assets/sponsors/secure_worldz.webp" type="image/webp" />
+              <img src="/assets/sponsors/secure_worldz.jpg" alt="" class="community-partner-logo" width="120" height="120" decoding="async" />
+            </picture>
+          </div>
+          <div class="community-partner-card" title="DragoZ">
+            <picture>
+              <source srcset="/assets/sponsors/dragoz.webp" type="image/webp" />
+              <img src="/assets/sponsors/dragoz.jpg" alt="" class="community-partner-logo" width="120" height="120" decoding="async" />
+            </picture>
+          </div>
+          <div class="community-partner-card" title="Secure Worldz">
+            <picture>
+              <source srcset="/assets/sponsors/secure_worldz.webp" type="image/webp" />
+              <img src="/assets/sponsors/secure_worldz.jpg" alt="" class="community-partner-logo" width="120" height="120" decoding="async" />
+            </picture>
+          </div>
+          <div class="community-partner-card" title="DragoZ">
+            <picture>
+              <source srcset="/assets/sponsors/dragoz.webp" type="image/webp" />
+              <img src="/assets/sponsors/dragoz.jpg" alt="" class="community-partner-logo" width="120" height="120" decoding="async" />
+            </picture>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
+  </main>
 
-      <!-- Col 2: Quick Links -->
-      <div class="md:col-span-2 text-xs space-y-2">
-        <h3 class="font-display font-bold text-slate-950 text-sm mb-2.5">Quick Links</h3>
-        <div><a href="/index.html" class="text-slate-600 hover:text-slate-950">Home</a></div>
-        <div><a href="/about.html" class="text-slate-600 hover:text-slate-950">About</a></div>
-        <div><a href="/challenges.html" class="text-slate-600 hover:text-slate-950">Challenges</a></div>
-        <div><a href="/schedule.html" class="text-slate-600 hover:text-slate-950">Schedule</a></div>
-        <div><a href="/prizes.html" class="text-slate-600 hover:text-slate-950">Prizes</a></div>
-      </div>
+  <!-- UNIFIED SWISS FOOTER -->
+  <footer class="swiss-footer">
+    <div class="container">
+      <div class="swiss-footer-grid">
+        <!-- Brand & Actions -->
+        <div class="swiss-footer-brand">
+          <a href="/index.html" class="inline-block" aria-label="XPLOITX Home">
+            <img src="/assets/brand/xploitx_logo.png" alt="XPLOITX 2027 Logo" class="swiss-footer-logo" decoding="async" />
+          </a>
+          <p class="swiss-footer-tagline">
+            A global platform for the next generation of cybersecurity talent. Think. Exploit. Defend.
+          </p>
+          <div class="swiss-social-icons">
+            <a href="https://instagram.com/xploitxctf" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram @xploitxctf"><i class="fab fa-instagram"></i></a>
+            <a href="/about.html" aria-label="About Us" title="About XPLOITX 2.0"><i class="fas fa-info-circle"></i></a>
+            <a href="/rules.html" aria-label="Rules" title="Official Rulebook"><i class="fas fa-gavel"></i></a>
+            <a href="/register.html" aria-label="Register" title="Register Team"><i class="fas fa-user-plus"></i></a>
+          </div>
+        </div>
 
-      <!-- Col 3: Community & Directives -->
-      <div class="md:col-span-3 text-xs space-y-2 md:border-r border-slate-200">
-        <h3 class="font-display font-bold text-slate-950 text-sm mb-2.5">Directives</h3>
-        <div><a href="/rules.html" class="text-slate-600 hover:text-slate-950">Rulebook & Ethics</a></div>
-        <div><a href="/gallery.html" class="text-slate-600 hover:text-slate-950">Gallery Archives</a></div>
-        <div><a href="/faq.html" class="text-slate-600 hover:text-slate-950">FAQ & Support</a></div>
-        <div><a href="/portal.html" class="text-slate-600 hover:text-slate-950">Team Portal Login</a></div>
-      </div>
+        <!-- Quick Links -->
+        <div class="swiss-footer-links-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/challenges.html">Challenges</a></li>
+            <li><a href="/schedule.html">Schedule</a></li>
+            <li><a href="/rules.html">Rulebook</a></li>
+          </ul>
+        </div>
 
-      <!-- Col 4: Organized By Prathyusha Engineering College -->
-      <div class="md:col-span-3">
-        <h3 class="font-display font-bold text-slate-950 text-sm mb-3">Organized By</h3>
-        <div class="flex items-center gap-3.5">
-          <img src="/assets/brand/PEC Logo.png" alt="Prathyusha Engineering College" class="w-12 h-12 object-contain rounded-lg border border-slate-200 bg-white p-1 shadow-sm" width="48" height="48" />
-          <div>
-            <p class="font-display font-bold text-slate-900 text-xs sm:text-sm leading-snug">Prathyusha Engineering College</p>
-            <p class="text-xs text-slate-600 font-semibold">Department of Cyber Security</p>
-            <a href="https://maps.google.com/?q=Prathyusha+Engineering+College,+Poonamallee+-+Thiruvallur+High+Road,+Aranvoyalkuppam,+Tamil+Nadu+602025" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-[11px] text-blue-600 hover:text-blue-800 font-medium hover:underline mt-0.5">
-              <i class="fas fa-map-marker-alt text-red-500 text-[10px] mr-1"></i>Chennai, India
+        <!-- Community -->
+        <div class="swiss-footer-links-col">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="/gallery.html">Gallery Archives</a></li>
+            <li><a href="/prizes.html">Prizes &amp; Bounties</a></li>
+            <li><a href="/faq.html">FAQ &amp; Support</a></li>
+            <li><a href="/portal.html">Team Portal Login</a></li>
+            <li><a href="/register.html">Register Team</a></li>
+          </ul>
+        </div>
+
+        <!-- Organized By -->
+        <div class="swiss-footer-org-col">
+          <h4>Organized By</h4>
+          <div class="swiss-org-card" style="align-items: flex-start;">
+            <a href="https://prathyusha.edu.in/rt-department/cybersecurity/" target="_blank" rel="noopener noreferrer" class="flex-shrink-0" title="Department of Cyber Security — Prathyusha Engineering College">
+              <img src="/assets/brand/PEC Logo.png" alt="Prathyusha Engineering College" class="swiss-org-logo" decoding="async" />
             </a>
-            <a href="mailto:xploitx@prathyusha.edu.in" class="flex items-center text-[11px] text-emerald-700 hover:text-emerald-900 font-semibold mt-1">
-              <i class="fas fa-envelope text-[10px] mr-1.5 text-emerald-600"></i>xploitx@prathyusha.edu.in
-            </a>
+            <div class="swiss-org-text">
+              <a href="https://prathyusha.edu.in/rt-department/cybersecurity/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
+                <strong style="display: block;">Prathyusha Engineering College</strong>
+                <span style="display: block; font-weight: 600; color: #475569;">Department of Cyber Security</span>
+              </a>
+              <a href="https://maps.google.com/?q=Prathyusha+Engineering+College,+Poonamallee+-+Thiruvallur+High+Road,+Aranvoyalkuppam,+Tamil+Nadu+602025" target="_blank" rel="noopener noreferrer" style="font-size: 0.75rem; color: #2563EB; text-decoration: none; margin-top: 3px; display: inline-flex; align-items: center; gap: 4px;">
+                <i class="fas fa-map-marker-alt" style="color: #EF4444; font-size: 0.7rem;"></i> Chennai, India
+              </a>
+              <a href="mailto:xploitx@prathyusha.edu.in" style="font-size: 0.75rem; color: #047857; font-weight: 600; text-decoration: none; margin-top: 2px; display: inline-flex; align-items: center; gap: 5px;">
+                <i class="fas fa-envelope" style="color: #059669; font-size: 0.7rem;"></i> xploitx@prathyusha.edu.in
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
+      <div class="swiss-footer-bottom">
+        <span>&copy; 2027 XPLOITX 2.0 • Department of Cyber Security • Prathyusha Engineering College. All rights reserved.</span>
+        <div class="swiss-footer-bottom-links">
+          <a href="/rules.html">Rules of Engagement</a>
+          <a href="/rules.html">Code of Conduct</a>
+          <a href="/faq.html">FAQ</a>
+        </div>
+      </div>
     </div>
   </footer>
 
@@ -1381,7 +1595,11 @@
     const mobileNavBackdrop = document.getElementById('mobile-nav-backdrop');
 
     function openMobileDrawer() {
-      if (mobileNavDrawer) mobileNavDrawer.classList.remove('hidden');
+      if (mobileNavDrawer) {
+        mobileNavDrawer.classList.remove('hidden');
+        const panel = mobileNavDrawer.querySelector('.overflow-y-auto');
+        if (panel) panel.scrollTop = 0;
+      }
       document.body.classList.add('overflow-hidden');
     }
 
@@ -1508,6 +1726,8 @@
     });
   </script>
 
-  <script src="/js/script.js?v=4.0"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="/js/script.js?v=4.2"></script>
 </body>
 </html>

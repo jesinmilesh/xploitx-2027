@@ -86,6 +86,7 @@ function createRouter() {
 
     // Protected payment proof downloads (no static /uploads exposure)
     router.get('/uploads/:filename', uploadController.getProtectedUpload);
+    router.get('/api/admin/payment-proof/:teamId', verifyAdmin, requirePermission('uploads:read'), uploadController.getAdminTeamPaymentProof);
 
     // ==========================================
     // HEALTH & REGISTRATION CAPABILITIES / CONFIG

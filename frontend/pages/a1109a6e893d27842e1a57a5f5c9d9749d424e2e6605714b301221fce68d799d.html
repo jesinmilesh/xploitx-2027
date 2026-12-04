@@ -2290,19 +2290,44 @@
       applyFilters();
     };
 
+    let activeProofBlobUrl = null;
+    function revokeActiveProofBlobUrl() {
+      if (activeProofBlobUrl) {
+        try { URL.revokeObjectURL(activeProofBlobUrl); } catch (_) { }
+        activeProofBlobUrl = null;
+      }
+    }
+
+    async function fetchProtectedProofBlob(url) {
+      const r = await fetch(url, {
+        headers: inMemoryAdminToken ? { 'Authorization': 'Bearer ' + inMemoryAdminToken } : {},
+        credentials: 'include'
+      });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const blob = await r.blob();
+      return { blob, objUrl: URL.createObjectURL(blob) };
+    }
+
     // Verification Modal
-    function openVerifyModal(teamId) {
+    async function openVerifyModal(teamId) {
       const team = window.teamsData.find(t => t.team_id === teamId);
       if (!team) return;
 
-      let proofUrl = null;
+      revokeActiveProofBlobUrl();
+
+      const rawProof = team.payment_proof ? String(team.payment_proof).trim() : '';
+      const hasAnyProof = Boolean(team.payment_proof_data || team.has_payment_proof || (rawProof && rawProof !== 'NOT_PROVIDED'));
+      const primaryApiUrl = `${API_BASE_URL}/api/admin/payment-proof/${encodeURIComponent(team.team_id)}`;
+
+      let directDataUrl = null;
+      let fallbackDiskUrl = null;
       if (team.payment_proof_data) {
-        proofUrl = team.payment_proof_data;
-      } else if (team.payment_proof && team.payment_proof !== 'NOT_PROVIDED') {
-        if (team.payment_proof.startsWith('data:')) proofUrl = team.payment_proof;
-        else if (team.payment_proof.startsWith('/uploads/')) proofUrl = `${API_BASE_URL}${team.payment_proof}`;
-        else if (team.payment_proof.startsWith('/')) proofUrl = `${API_BASE_URL}${team.payment_proof}`;
-        else proofUrl = `${API_BASE_URL}/uploads/${team.payment_proof}`;
+        directDataUrl = team.payment_proof_data;
+      } else if (rawProof && rawProof.startsWith('data:')) {
+        directDataUrl = rawProof;
+      } else if (rawProof && rawProof !== 'NOT_PROVIDED' && rawProof !== 'INLINE_BASE64' && !rawProof.startsWith('/api/')) {
+        if (rawProof.startsWith('/uploads/') || rawProof.startsWith('/')) fallbackDiskUrl = `${API_BASE_URL}${rawProof}`;
+        else fallbackDiskUrl = `${API_BASE_URL}/uploads/${rawProof}`;
       }
 
       document.getElementById('verify-team-id').innerText = team.team_id;
@@ -2310,47 +2335,70 @@
 
       const imgContainer = document.getElementById('verify-img-container');
       imgContainer.innerHTML = '';
-      if (proofUrl && proofUrl.startsWith('data:')) {
-        const img = document.createElement('img');
-        img.src = proofUrl;
-        img.className = "max-w-full max-h-[400px] object-contain rounded-lg border border-slate-300 shadow-xs";
-        imgContainer.appendChild(img);
-      } else if (proofUrl) {
-        imgContainer.innerHTML = '<span class="text-xs text-slate-500 font-mono"><i class="fas fa-spinner fa-spin mr-1"></i> Loading secure receipt...</span>';
-        fetch(proofUrl, {
-          headers: inMemoryAdminToken ? { 'Authorization': 'Bearer ' + inMemoryAdminToken } : {},
-          credentials: 'include'
-        }).then(async (r) => {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          const blob = await r.blob();
-          const objUrl = URL.createObjectURL(blob);
-          imgContainer.innerHTML = '';
-          if (blob.type === 'application/pdf') {
-            const link = document.createElement('a');
-            link.href = objUrl;
-            link.target = '_blank';
-            link.rel = 'noopener noreferrer';
-            link.className = 'px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold inline-flex items-center gap-2';
-            link.innerHTML = '<i class="fas fa-file-pdf"></i> Open Verified PDF Proof';
-            imgContainer.appendChild(link);
-          } else {
-            const img = document.createElement('img');
-            img.src = objUrl;
-            img.className = "max-w-full max-h-[400px] object-contain rounded-lg border border-slate-300 shadow-xs";
-            imgContainer.appendChild(img);
-          }
-        }).catch(() => {
-          imgContainer.innerHTML = '<span class="text-rose-600 font-mono font-bold text-xs"><i class="fas fa-exclamation-triangle"></i> UNABLE TO LOAD PROTECTED PROOF FILE</span>';
-        });
-      } else {
-        imgContainer.innerHTML = '<span class="text-slate-500 font-bold text-xs">NO PAYMENT PROOF UPLOADED YET</span>';
-      }
 
       document.getElementById('verify-modal').style.display = 'flex';
       document.getElementById('do-verify-btn').onclick = () => performVerification(team.team_id);
       document.getElementById('do-reject-btn').onclick = () => performReject(team.team_id);
+
+      const renderProofContent = (displaySrc, mimeType = '') => {
+        if (document.getElementById('verify-team-id').innerText !== team.team_id) return;
+        const wrapper = document.createElement('div');
+        wrapper.className = "flex flex-col items-center gap-2 w-full";
+        if (mimeType === 'application/pdf') {
+          const link = document.createElement('a');
+          link.href = displaySrc;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.className = 'px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold inline-flex items-center gap-2';
+          link.innerHTML = '<i class="fas fa-file-pdf"></i> Open Verified PDF Proof';
+          wrapper.appendChild(link);
+        } else {
+          const img = document.createElement('img');
+          img.src = displaySrc;
+          img.alt = `Payment Receipt for ${team.team_id}`;
+          img.className = "max-w-full max-h-[400px] object-contain rounded-lg border border-slate-300 shadow-xs bg-white";
+          img.onerror = () => {
+            wrapper.innerHTML = '<span class="text-rose-600 font-mono font-bold text-xs"><i class="fas fa-exclamation-triangle"></i> PAYMENT RECEIPT NOT FOUND OR UNAVAILABLE</span>';
+          };
+          wrapper.appendChild(img);
+
+          const openLink = document.createElement('a');
+          openLink.href = displaySrc;
+          openLink.target = '_blank';
+          openLink.rel = 'noopener noreferrer';
+          openLink.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold text-blue-700 hover:text-blue-900 underline mt-1';
+          openLink.innerHTML = '<i class="fas fa-up-right-from-square"></i> Open Full-Size Receipt';
+          wrapper.appendChild(openLink);
+        }
+        imgContainer.innerHTML = '';
+        imgContainer.appendChild(wrapper);
+      };
+
+      if (directDataUrl) {
+        renderProofContent(directDataUrl);
+      } else if (hasAnyProof) {
+        imgContainer.innerHTML = '<span class="text-xs text-slate-500 font-mono"><i class="fas fa-spinner fa-spin mr-1"></i> Loading secure receipt...</span>';
+        try {
+          const fetched = await fetchProtectedProofBlob(primaryApiUrl);
+          activeProofBlobUrl = fetched.objUrl;
+          renderProofContent(fetched.objUrl, fetched.blob.type);
+        } catch (_) {
+          if (fallbackDiskUrl && fallbackDiskUrl !== primaryApiUrl) {
+            try {
+              const fallback = await fetchProtectedProofBlob(fallbackDiskUrl);
+              activeProofBlobUrl = fallback.objUrl;
+              renderProofContent(fallback.objUrl, fallback.blob.type);
+              return;
+            } catch (_) { }
+          }
+          imgContainer.innerHTML = '<span class="text-rose-600 font-mono font-bold text-xs"><i class="fas fa-exclamation-triangle"></i> UNABLE TO LOAD PROTECTED PROOF FILE</span>';
+        }
+      } else {
+        imgContainer.innerHTML = '<span class="text-slate-500 font-bold text-xs">NO PAYMENT PROOF UPLOADED YET</span>';
+      }
     }
     function closeVerifyModal() {
+      revokeActiveProofBlobUrl();
       document.getElementById('verify-modal').style.display = 'none';
     }
 

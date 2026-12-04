@@ -55,17 +55,7 @@ function getMimeFromExt(filename) {
     return 'application/octet-stream';
 }
 
-async function getProtectedUpload(req, res) {
-    const safeFilename = getSafeStoredFilename(req.params.filename);
-    if (!safeFilename) {
-        return res.status(400).json({ error: 'Invalid filename requested.' });
-    }
-
-    const authz = await authorizeUploadViewer(req, safeFilename);
-    if (!authz.authorized) {
-        return res.status(401).json({ error: 'Unauthorized: Valid administrator or owning team authentication required.' });
-    }
-
+async function readStoredProofFile(safeFilename) {
     let fileBuf = null;
     let mimeType = getMimeFromExt(safeFilename);
 
@@ -88,11 +78,10 @@ async function getProtectedUpload(req, res) {
             }
         }
     }
+    return { fileBuf, mimeType };
+}
 
-    if (!fileBuf) {
-        return res.status(404).json({ error: 'Payment proof file not found.' });
-    }
-
+function sendProofBuffer(res, fileBuf, mimeType, safeFilename) {
     res.setHeader('Content-Type', mimeType);
     res.setHeader('Content-Length', String(fileBuf.length));
     res.setHeader('Content-Disposition', `inline; filename="${safeFilename}"`);
@@ -102,6 +91,63 @@ async function getProtectedUpload(req, res) {
     return res.send(fileBuf);
 }
 
+async function getProtectedUpload(req, res) {
+    const safeFilename = getSafeStoredFilename(req.params.filename);
+    if (!safeFilename) {
+        return res.status(400).json({ error: 'Invalid filename requested.' });
+    }
+
+    const authz = await authorizeUploadViewer(req, safeFilename);
+    if (!authz.authorized) {
+        return res.status(401).json({ error: 'Unauthorized: Valid administrator or owning team authentication required.' });
+    }
+
+    const { fileBuf, mimeType } = await readStoredProofFile(safeFilename);
+    if (!fileBuf) {
+        return res.status(404).json({ error: 'Payment proof file not found.' });
+    }
+
+    return sendProofBuffer(res, fileBuf, mimeType, safeFilename);
+}
+
+/**
+ * Ported persistent Admin receipt lookup by teamId (`/api/admin/payment-proof/:teamId`).
+ * Checks inline base64 data URI first, then falls back to stored proof blob/disk file.
+ */
+async function getAdminTeamPaymentProof(req, res) {
+    const rawId = String((req.params && req.params.teamId) || '').trim();
+    if (!rawId) {
+        return res.status(400).json({ error: 'Missing teamId parameter.' });
+    }
+
+    const team = await findTeamById(rawId);
+    if (!team) {
+        return res.status(404).json({ error: 'Team not found.' });
+    }
+
+    const rawInline = team.payment_proof_data || (team.payment_proof && String(team.payment_proof).startsWith('data:') ? team.payment_proof : null);
+    if (rawInline && typeof rawInline === 'string') {
+        const trimmed = rawInline.trim();
+        const dataMatch = trimmed.match(/^data:(image\/[a-zA-Z0-9.+-]+|application\/pdf);base64,(.+)$/s);
+        if (dataMatch) {
+            const mime = dataMatch[1] === 'image/jpg' ? 'image/jpeg' : dataMatch[1];
+            const buf = Buffer.from(dataMatch[2].replace(/\s+/g, ''), 'base64');
+            return sendProofBuffer(res, buf, mime, `${team.team_id}_proof`);
+        }
+    }
+
+    const safeFilename = getSafeStoredFilename(path.basename(String(team.payment_proof || '')));
+    if (safeFilename) {
+        const { fileBuf, mimeType } = await readStoredProofFile(safeFilename);
+        if (fileBuf) {
+            return sendProofBuffer(res, fileBuf, mimeType, safeFilename);
+        }
+    }
+
+    return res.status(404).json({ error: 'Payment proof not uploaded or unavailable.' });
+}
+
 module.exports = {
-    getProtectedUpload
+    getProtectedUpload,
+    getAdminTeamPaymentProof
 };

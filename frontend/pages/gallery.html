@@ -3,22 +3,45 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Event Gallery | XPLOITX 2027 - International Hybrid CTF</title>
     <meta name="description"
         content="Visual gallery and photo archive of XPLOITX cybersecurity hackathons, workshops, and competitions at Prathyusha Engineering College.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" /></noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
-    <link rel="stylesheet" href="/css/styles.css?v=3.6">
+  <link rel="stylesheet" href="/css/tailwind.css" />
+      <script src="/js/tailwind.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          screens: { 'xs': '420px' },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            cyber: ['Orbitron', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            swissBg: '#F6F8FB',
+            xGreen: '#00E676',
+            xGreenDark: '#00C864',
+            xRed: '#EF4444',
+            xBlue: '#2563EB',
+            darkCard: '#0B101B',
+          }
+        }
+      }
+    };
+  </script>
+    <link rel="stylesheet" href="/css/styles.css?v=4.2">
     <link rel="icon" type="image/jpeg" href="/assets/brand/Favicon.jpeg">
     <link rel="apple-touch-icon" href="/assets/brand/Favicon.jpeg">
-  <script src="/js/tailwind.min.js"></script>
 
   
   
@@ -137,9 +160,10 @@
 
     .gallery-edition-header {
         display: flex;
+        flex-wrap: wrap;
         align-items: flex-end;
         justify-content: space-between;
-        gap: 20px;
+        gap: 12px 20px;
         margin-bottom: 24px;
         padding-bottom: 14px;
         border-bottom: 1px solid #E2E8F0;
@@ -282,8 +306,9 @@
 
     .swiss-lightbox-container {
         position: relative;
-        max-width: 92vw;
-        max-height: 92vh;
+        width: 100%;
+        max-width: min(94dvw, 1100px);
+        max-height: 92dvh;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -291,8 +316,11 @@
 
     .swiss-lightbox-img-wrap {
         position: relative;
-        max-width: 90vw;
-        max-height: 74vh;
+        width: 100%;
+        max-width: 100%;
+        max-height: 62dvh;
+        min-height: 0;
+        flex: 0 1 auto;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -303,8 +331,8 @@
     }
 
     .swiss-lightbox-img {
-        max-width: 90vw;
-        max-height: 74vh;
+        max-width: 100%;
+        max-height: 62dvh;
         width: auto;
         height: auto;
         object-fit: contain;
@@ -314,16 +342,19 @@
     }
 
     .swiss-lightbox-topbar {
-        position: absolute;
-        top: -46px;
-        left: 0;
-        right: 0;
+        position: relative;
+        z-index: 30;
+        flex-shrink: 0;
+        width: 100%;
+        margin-bottom: 12px;
         display: flex;
+        flex-wrap: nowrap;
         align-items: center;
         justify-content: space-between;
+        gap: 8px;
         color: #FFFFFF;
         font-family: var(--font-mono, monospace);
-        font-size: 13px;
+        font-size: clamp(11px, 2.5vw, 13px);
         padding: 0 4px;
     }
 
@@ -338,8 +369,8 @@
         background: rgba(255, 255, 255, 0.12);
         border: 1px solid rgba(255, 255, 255, 0.2);
         color: #FFFFFF;
-        width: 36px;
-        height: 36px;
+        width: 44px;
+        height: 44px;
         border-radius: 50%;
         display: flex;
         align-items: center;
@@ -347,6 +378,7 @@
         font-size: 18px;
         cursor: pointer;
         transition: all 0.2s ease;
+        flex-shrink: 0;
     }
 
     .swiss-lightbox-close:hover {
@@ -419,6 +451,17 @@
         margin-top: 3px;
     }
   </style>
+  <link rel="canonical" href="https://www.xploitxctf.me/gallery" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="XPLOITX 2.0 / 2027" />
+  <meta property="og:url" content="https://www.xploitxctf.me/gallery" />
+  <meta property="og:title" content="Event Gallery | XPLOITX 2027 - International Hybrid CTF" />
+  <meta property="og:description" content="Visual gallery and photo archive of XPLOITX cybersecurity hackathons, workshops, and competitions at Prathyusha Engineering College." />
+  <meta property="og:image" content="https://www.xploitxctf.me/assets/brand/xploitx_logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Event Gallery | XPLOITX 2027 - International Hybrid CTF" />
+  <meta name="twitter:description" content="Visual gallery and photo archive of XPLOITX cybersecurity hackathons, workshops, and competitions at Prathyusha Engineering College." />
+  <meta name="twitter:image" content="https://www.xploitxctf.me/assets/brand/xploitx_logo.png" />
 </head>
 <body class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
 <!-- SITE-WIDE 3D CYBER CORE AMBIENT BACKGROUND SYSTEM -->
@@ -445,48 +488,16 @@
         </picture>
     </div>
 
-
-    <!-- FLOATING REGISTER CTA (03 ESPORTS GRADIENT EDITION) -->
-    <a href="/register.html" class="register-floating-btn" id="floating-reg-btn" title="Join The CTF - Register Now">
-        <div class="esports-btn-inner">
-            <div class="esports-main-body">
-                <!-- Glowing Shield Icon with X -->
-                <div class="esports-shield-wrap" aria-hidden="true">
-                    <svg class="esports-shield-svg" viewBox="0 0 34 38" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M17 1.5L31 6.5V17C31 25.5 24.8 32.8 17 35.5C9.2 32.8 3 25.5 3 17V6.5L17 1.5Z" stroke="#00F0FF" stroke-width="2.6" fill="rgba(0, 240, 255, 0.16)" stroke-linejoin="round"/>
-                        <path d="M11 12.5L23 24.5M23 12.5L11 24.5" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
-                    </svg>
-                </div>
-
-                <!-- Slanted Cyan Divider -->
-                <div class="esports-divider" aria-hidden="true"></div>
-
-                <!-- Text Stack -->
-                <div class="esports-content">
-                    <span class="esports-title">JOIN THE CTF</span>
-                    <span class="esports-subtitle">REGISTER NOW</span>
-                </div>
-            </div>
-
-            <!-- Right Green Arrow Chevron Plate -->
-            <div class="esports-arrow-plate" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M4 12H18M18 12L12 6M18 12L12 18" stroke="#032313" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </div>
-        </div>
-    </a>
-
             <!-- TOP INSTITUTIONAL COLLEGE HEADER (CLEAN SWISS LIGHT 3-TIER ARCHITECTURE) -->
   <header class="swiss-institutional-header" role="banner">
     <!-- Tier 1: College Branding Strip -->
     <div class="swiss-college-branding">
       <div class="swiss-branding-container">
         <a href="https://prathyusha.edu.in" target="_blank" rel="noopener noreferrer" class="swiss-college-seal-link" title="Prathyusha Engineering College - Estd. 2001">
-          <img src="/assets/brand/PEC Logo.png" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="105" height="105" />
+          <img src="/assets/brand/PEC Logo.webp" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="105" height="105" />
         </a>
         <div class="swiss-college-details">
-          <h1 class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</h1>
+          <p class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</p>
           <div class="swiss-college-autonomous">[AN AUTONOMOUS INSTITUTION]</div>
           <div class="swiss-college-accreditation">
             <span class="accred-line">Approved by AICTE &amp; Affiliated to Anna University, NAAC "A" Grade Accredited Institution</span>
@@ -500,7 +511,7 @@
     <!-- Tier 2: Institutional & Partner Logo Strip -->
     <div class="swiss-partner-strip">
       <div class="swiss-partner-container">
-        <img src="/assets/brand/Header(2nd).jpeg" alt="Institutional Accreditations &amp; Recognitions: Autonomous, IIC, Anna University, NAAC, AICTE, NBA, IdeaLab, GDG, IEEE, Rotaract" class="swiss-partner-logos-img" />
+        <img src="/assets/brand/Header(2nd).webp" alt="Institutional Accreditations &amp; Recognitions: Autonomous, IIC, Anna University, NAAC, AICTE, NBA, IdeaLab, GDG, IEEE, Rotaract" class="swiss-partner-logos-img" />
       </div>
     </div>
 
@@ -540,7 +551,7 @@
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
       <!-- Left: XPLOITX Logo -->
       <a href="/index.html" class="flex items-center group focus:outline-none flex-shrink-0" aria-label="XPLOITX Home">
-        <img src="/assets/brand/xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" />
+        <img src="/assets/brand/xploitx_logo.webp" alt="XPLOITX 2.0 Logo" class="h-8 xs:h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" />
       </a>
 
             <!-- Center: Navigation Links to Separate Pages (Desktop) -->
@@ -555,16 +566,17 @@
         <a href="/faq.html" class="swiss-nav-pill">FAQ<span class="nav-active-indicator"></span></a>
       </nav>
 
-            <!-- Right: Login, Register, & Mobile Hamburger -->
-      <div class="flex items-center space-x-2 sm:space-x-3">
-        <a href="/portal.html" class="hidden sm:inline-flex px-4 sm:px-5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-800 font-semibold text-xs sm:text-sm transition shadow-sm">
-          Login
+      <!-- Right: Team Portal, Register, & Mobile Hamburger -->
+      <div class="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
+        <a href="/portal.html" class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-[11px] xs:text-xs sm:text-sm transition shadow-sm whitespace-nowrap min-h-[38px]">
+          <i class="fas fa-id-badge text-emerald-600 text-xs sm:text-sm" aria-hidden="true"></i>
+          <span>Team Portal</span>
         </a>
-        <a href="/register.html" class="inline-flex px-4 sm:px-6 py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-xs sm:text-sm transition shadow-[0_0_15px_rgba(0,230,118,0.3)]">
+        <a href="/register.html" class="inline-flex items-center justify-center px-2.5 sm:px-6 py-1.5 sm:py-2 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-bold text-[11px] xs:text-xs sm:text-sm transition shadow-[0_0_15px_rgba(0,230,118,0.3)] whitespace-nowrap min-h-[38px]">
           Register
         </a>
         <!-- Mobile Hamburger Button -->
-        <button id="hamburger-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-800 transition focus:outline-none" aria-label="Toggle navigation menu">
+        <button id="hamburger-btn" class="lg:hidden p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-800 transition focus:outline-none min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label="Toggle navigation menu">
           <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -576,13 +588,13 @@
   <!-- MOBILE SLIDE-OUT NAVIGATION DRAWER -->
   <div id="mobile-nav-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
     <div id="mobile-nav-backdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity"></div>
-    <div class="fixed inset-y-0 right-0 max-w-xs w-full bg-white shadow-2xl p-6 flex flex-col justify-between z-10 overflow-y-auto">
+    <div class="fixed inset-y-0 right-0 max-w-xs w-[min(85dvw,20rem)] bg-white shadow-2xl p-6 flex flex-col justify-between z-10 overflow-y-auto">
       <div>
         <div class="flex items-center justify-between pb-4 border-b border-slate-100">
           <div class="flex items-center">
-            <img src="/assets/brand/xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-10 sm:h-12 w-auto object-contain" />
+            <img src="/assets/brand/xploitx_logo.webp" alt="XPLOITX 2.0 Logo" class="h-10 sm:h-12 w-auto object-contain" />
           </div>
-          <button id="mobile-nav-close" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition">✕</button>
+          <button id="mobile-nav-close" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition" aria-label="Close navigation menu">✕</button>
         </div>
 
         <nav class="mt-5 flex flex-col space-y-1.5 text-sm font-semibold">
@@ -632,13 +644,13 @@
     <header class="swiss-page-header">
         <div class="container">
             <div class="swiss-page-tag text-blue">
-                <i class="fas fa-camera"></i> // VISUAL ARCHIVE & MEMORIES
+                <i class="fas fa-camera"></i> EVENT PHOTO ARCHIVE
             </div>
             <h1 class="swiss-page-title">
                 EVENT <span class="cyber-text-black">GALLERY</span> & <span class="cyber-text-green">CAMPUS LIFE</span>
             </h1>
             <p class="swiss-page-subtitle">
-                Explore memories from previous XPLOITX editions, cutting-edge cyber research centers, student presentations, and award ceremonies at Prathyusha Engineering College.
+                Explore memories from previous XPLOITX editions, hands-on cyber research centers, student presentations, and award ceremonies at Prathyusha Engineering College.
             </p>
 
             <!-- Quick Highlights Strip (Swiss Light Theme) -->
@@ -649,7 +661,7 @@
                 </div>
                 <div class="gallery-metric-pill">
                     <i class="fas fa-layer-group text-emerald-600"></i>
-                    <span><strong>2</strong> Event Editions (1.0 & 2.0 Beta)</span>
+                    <span><strong>2</strong> Event Editions (1.0 &amp; 2.0 Beta)</span>
                 </div>
                 <div class="gallery-metric-pill">
                     <i class="fas fa-university text-amber-600"></i>
@@ -657,396 +669,339 @@
                 </div>
                 <div class="gallery-metric-pill">
                     <i class="fas fa-trophy text-purple-600"></i>
-                    <span><strong>Podium</strong> Awards & Honors</span>
+                    <span><strong>Podium</strong> Awards &amp; Honors</span>
                 </div>
             </div>
         </div>
     </header>
 
+    <style>
+      /* =====================================================================
+         WIDESCREEN SLIDING GALLERY SHOWCASE
+         ===================================================================== */
+      .gallery-screen-shell {
+        background: #070B14;
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(7, 11, 20, 0.22);
+      }
+
+      .gallery-screen-stage {
+        position: relative;
+        background: radial-gradient(circle at 50% 45%, #0F172A 0%, #050811 100%);
+      }
+
+      .gallery-carousel-track {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        touch-action: manipulation;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .gallery-carousel-track::-webkit-scrollbar {
+        display: none;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .gallery-carousel-track {
+          scroll-behavior: smooth;
+        }
+      }
+
+      .gallery-slide {
+        flex: 0 0 100%;
+        scroll-snap-align: center;
+        position: relative;
+        height: 250px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        cursor: zoom-in;
+        background: radial-gradient(circle at 50% 42%, #13251e 0%, #070d0a 72%);
+      }
+
+      @media (min-width: 420px) { .gallery-slide { height: 320px; } }
+      @media (min-width: 640px) { .gallery-slide { height: 420px; } }
+      @media (min-width: 1024px) { .gallery-slide { height: 520px; } }
+
+      .gallery-slide-img {
+        position: relative;
+        z-index: 2;
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: 100%;
+        object-fit: contain;
+        padding: 10px 14px;
+        filter: drop-shadow(0 14px 30px rgba(0, 0, 0, 0.5));
+      }
+
+      .gallery-stage-controls {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 10px;
+        pointer-events: none;
+      }
+
+      @media (min-width: 640px) {
+        .gallery-stage-controls { padding: 0 18px; }
+      }
+
+      .gallery-nav-btn {
+        pointer-events: auto;
+        width: 44px;
+        height: 44px;
+        border-radius: 9999px;
+        background: rgba(7, 11, 20, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.26);
+        color: #FFFFFF;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+        touch-action: manipulation;
+      }
+
+      .gallery-nav-btn:hover {
+        background: #00E676;
+        border-color: #00E676;
+        color: #050B09;
+        transform: scale(1.06);
+      }
+
+      .gallery-nav-btn:focus-visible {
+        outline: 2px solid #00E676;
+        outline-offset: 2px;
+      }
+
+      .gallery-filmstrip {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        padding: 14px 16px;
+        background: #0B1120;
+        border-top: 1px solid rgba(148, 163, 184, 0.16);
+        scrollbar-width: thin;
+        scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+      }
+
+      .gallery-thumb-btn {
+        position: relative;
+        flex: 0 0 auto;
+        width: 78px;
+        height: 52px;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 2px solid rgba(148, 163, 184, 0.25);
+        background: #070B14;
+        opacity: 0.72;
+        transition: opacity 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+        touch-action: manipulation;
+      }
+
+      @media (min-width: 640px) {
+        .gallery-thumb-btn { width: 92px; height: 60px; }
+      }
+
+      .gallery-thumb-btn:hover {
+        opacity: 0.95;
+        border-color: rgba(255, 255, 255, 0.65);
+      }
+
+      .gallery-thumb-btn[aria-current="true"] {
+        opacity: 1;
+        border-color: #00E676;
+        box-shadow: 0 0 0 2px rgba(0, 230, 118, 0.28);
+        transform: translateY(-2px);
+      }
+
+      .gallery-thumb-btn[aria-current="true"]::after {
+        content: "";
+        position: absolute;
+        left: 6px;
+        right: 6px;
+        bottom: 3px;
+        height: 3px;
+        border-radius: 9999px;
+        background: #00E676;
+      }
+
+      .gallery-thumb-btn img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .gallery-view-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        min-height: 40px;
+        border-radius: 10px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        border: 1px solid #CBD5E1;
+        background: #FFFFFF;
+        color: #334155;
+        transition: all 0.15s ease;
+      }
+
+      .gallery-view-btn.is-active {
+        background: #0F172A;
+        color: #FFFFFF;
+        border-color: #0F172A;
+      }
+
+      @media (max-width: 639px) {
+        .gallery-edition-tabs {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+          padding: 6px;
+        }
+        .gallery-edition-tab {
+          padding: 7px 10px;
+          font-size: 0.76rem;
+          gap: 6px;
+          flex: 1 1 auto;
+          justify-content: center;
+        }
+        .edition-tab-count {
+          display: none;
+        }
+        .gallery-nav-btn {
+          width: 36px;
+          height: 36px;
+        }
+        .gallery-thumb-btn {
+          width: 68px;
+          height: 46px;
+        }
+      }
+    </style>
+
     <!-- MAIN CONTENT -->
     <main class="swiss-page-content">
         <div class="container">
 
-            <!-- EDITION SWITCHER / TABS -->
-            <div class="gallery-edition-nav-wrap">
-                <div class="gallery-edition-tabs" role="tablist" aria-label="XPLOITX Event Editions">
-                    <button class="gallery-edition-tab active" data-edition="v2" role="tab" aria-selected="true" onclick="switchEdition('v2', this)">
-                        <span class="edition-tab-pill">LATEST</span>
-                        <span class="edition-tab-title">XPLOITX 2.0 (Beta)</span>
-                        <span class="edition-tab-count">18 Captures</span>
+            <!-- EDITION SWITCHER & VIEW MODE BAR -->
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4 mb-5 sm:mb-6">
+                <div class="gallery-edition-nav-wrap w-full lg:w-auto" style="margin-bottom: 0;">
+                    <div class="gallery-edition-tabs" role="tablist" aria-label="XPLOITX Event Editions">
+                        <button class="gallery-edition-tab active" data-edition="v2" role="tab" aria-selected="true" onclick="switchEdition('v2', this)">
+                            <span class="edition-tab-pill">LATEST</span>
+                            <span class="edition-tab-title">XPLOITX 2.0 (Beta)</span>
+                            <span class="edition-tab-count">18 Captures</span>
+                        </button>
+                        <button class="gallery-edition-tab" data-edition="v1" role="tab" aria-selected="false" onclick="switchEdition('v1', this)">
+                            <span class="edition-tab-pill edition-tab-pill-origins">ORIGINS</span>
+                            <span class="edition-tab-title">XPLOITX 1.0</span>
+                            <span class="edition-tab-count">15 Captures</span>
+                        </button>
+                        <button class="gallery-edition-tab" data-edition="all" role="tab" aria-selected="false" onclick="switchEdition('all', this)">
+                            <span class="edition-tab-title">All Editions</span>
+                            <span class="edition-tab-count">33 Captures</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto" role="group" aria-label="Gallery View Mode">
+                    <button type="button" id="view-btn-screen" class="gallery-view-btn is-active" onclick="setGalleryViewMode('screen')" aria-pressed="true">
+                        <i class="fas fa-desktop" aria-hidden="true"></i> Screen Slider
                     </button>
-                    <button class="gallery-edition-tab" data-edition="v1" role="tab" aria-selected="false" onclick="switchEdition('v1', this)">
-                        <span class="edition-tab-pill edition-tab-pill-origins">ORIGINS</span>
-                        <span class="edition-tab-title">XPLOITX 1.0</span>
-                        <span class="edition-tab-count">15 Captures</span>
-                    </button>
-                    <button class="gallery-edition-tab" data-edition="all" role="tab" aria-selected="false" onclick="switchEdition('all', this)">
-                        <span class="edition-tab-title">All Editions</span>
-                        <span class="edition-tab-count">33 Captures</span>
+                    <button type="button" id="view-btn-grid" class="gallery-view-btn" onclick="setGalleryViewMode('grid')" aria-pressed="false">
+                        <i class="fas fa-th-large" aria-hidden="true"></i> Archive Grid
                     </button>
                 </div>
             </div>
 
-                        <!-- PART 1: XPLOITX 2.0 BETA SECTION -->
-            <section class="gallery-edition-section" id="edition-v2-section">
-                <div class="gallery-edition-header">
-                    <div>
-                        <div class="gallery-edition-tagline">// FLAGSHIP HYBRID CTF EDITION</div>
-                        <h2 class="gallery-edition-title">XPLOITX 2.0 <span class="cyber-text-green">BETA</span> ARCHIVE</h2>
-                        <p class="gallery-edition-desc">High-intensity incursion arena, automated flag telemetry, and hybrid team competition captures from the latest October 2026 edition.</p>
+            <!-- WIDESCREEN SLIDING PRESENTATION VIEW -->
+            <section id="gallery-screen-showcase" class="gallery-screen-shell mb-12" role="region" aria-roledescription="carousel" aria-label="XPLOITX Event Photo Screen Showcase">
+                <!-- Screen Top Telemetry Bar -->
+                <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-[#0B1120] border-b border-white/10">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-2.5 h-2.5 rounded-full bg-xGreen  shrink-0"></span>
+                        <span id="screen-edition-label" class="font-mono text-xs font-bold tracking-wider uppercase text-emerald-300">
+                            XPLOITX 2.0 (BETA)
+                        </span>
                     </div>
-                    <span class="cyber-badge cyber-badge-green">18 CAPTURES</span>
+
+                    <div class="flex items-center gap-2">
+                        <span id="screen-slide-counter" class="px-2.5 py-1 rounded-md bg-white/10 font-mono text-xs font-bold text-white">
+                            01 / 10
+                        </span>
+                        <button type="button" id="screen-autoplay-btn" aria-pressed="false" onclick="toggleScreenAutoplay()"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-mono text-xs font-semibold transition">
+                            <i class="fas fa-play text-[10px]" aria-hidden="true"></i>
+                            <span>Auto-Slide</span>
+                        </button>
+                        <button type="button" id="screen-expand-btn" onclick="openCurrentScreenLightbox()"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-xGreen hover:bg-xGreenDark text-slate-950 font-mono text-xs font-bold transition"
+                            aria-label="View active capture fullscreen">
+                            <i class="fas fa-expand text-[10px]" aria-hidden="true"></i>
+                            <span class="hidden sm:inline">Fullscreen</span>
+                        </button>
+                    </div>
                 </div>
 
-                <!-- 2.0 Pure Photo Grid -->
-                <div class="swiss-gallery-grid" id="gallery-grid-v2">
-                    <div class="swiss-gallery-item" onclick="openLightbox(0)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/xploitx_2_beta/IMG_2953.JPG" alt="Participant Check-in & Registration" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
+                <!-- Main Sliding Viewport -->
+                <div class="gallery-screen-stage">
+                    <div class="gallery-stage-controls">
+                        <button type="button" id="screen-prev-btn" class="gallery-nav-btn" aria-label="Previous slide" onclick="stepScreenSlide(-1)">
+                            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" id="screen-next-btn" class="gallery-nav-btn" aria-label="Next slide" onclick="stepScreenSlide(1)">
+                            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                        </button>
                     </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(1)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/xploitx_2_beta/IMG_2956.JPG" alt="Organizers and Tech Volunteers" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(2)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/xploitx_2_beta/IMG_2978.JPG" alt="Auditorium Inauguration" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(3)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/xploitx_2_beta/IMG_2980.JPG" alt="Security Desk Verification" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(4)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/xploitx_2_beta/IMG_2987.JPG" alt="Traditional Lamp Lighting Inauguration" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(5)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/xploitx_2_beta/IMG_2991.JPG" alt="Department of Cyber Security Presidential Address" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(6)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/xploitx_2_beta/IMG_3004.JPG" alt="Problem Statements Announcement" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(7)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/xploitx_2_beta/IMG_3005.JPG" alt="Participants In The Arena" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(8)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/xploitx_2_beta/IMG_3007.JPG" alt="Teams at Workstations" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(9)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/xploitx_2_beta/IMG_3008.JPG" alt="CTF Arena Operations" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(10)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/xploitx_2_beta/IMG_3009.JPG" alt="Scoreboard Telemetry" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(11)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/xploitx_2_beta/IMG_3011.JPG" alt="Mentorship Session" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(12)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/xploitx_2_beta/IMG_3012.JPG" alt="Team Discussion" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(13)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/xploitx_2_beta/IMG_3015.JPG" alt="Deep Binary Analysis" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(14)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/xploitx_2_beta/IMG_3018.JPG" alt="Faculty Evaluators Panel" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(15)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/xploitx_2_beta/IMG_3023.JPG" alt="Countdown & Code Freeze" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(16)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/xploitx_2_beta/IMG_3024.JPG" alt="Jury Evaluation" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(17)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/xploitx_2_beta/IMG_3030.JPG" alt="Awards and Trophy" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+
+                    <div id="gallery-carousel-track" class="gallery-carousel-track" tabindex="0" role="group" aria-label="Gallery slides"></div>
                 </div>
+
+                <!-- Screen Caption Bar -->
+                <div class="px-4 sm:px-6 py-4 bg-[#070B14] border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div>
+                        <h2 id="screen-caption-title" class="font-display text-lg sm:text-xl font-bold text-white leading-snug">
+                            Participant Onboarding &amp; Badging
+                        </h2>
+                        <p id="screen-caption-sub" class="text-slate-300 text-xs sm:text-sm mt-0.5">
+                            Credential Check &amp; Welcome Desk • Reception Hall
+                        </p>
+                    </div>
+                    <span class="font-mono text-[11px] text-slate-400 whitespace-nowrap">
+                        Use arrows or select any frame below
+                    </span>
+                </div>
+
+                <!-- Visually Hidden Polite Status Region -->
+                <p id="gallery-slide-status" class="sr-only" role="status" aria-live="polite"></p>
+
+                <!-- Interactive Filmstrip Marker Rail -->
+                <nav id="gallery-filmstrip" class="gallery-filmstrip" aria-label="Choose a slide"></nav>
             </section>
 
-            <!-- PART 2: XPLOITX 1.0 ORIGINS SECTION -->
-            <section class="gallery-edition-section" id="edition-v1-section">
+            <!-- SECONDARY ARCHIVE GRID VIEW (TOGGLEABLE) -->
+            <section id="gallery-grid-view" class="hidden mb-12" aria-label="Gallery Archive Grid">
                 <div class="gallery-edition-header">
                     <div>
-                        <div class="gallery-edition-tagline">// INAUGURAL HACKATHON EDITION</div>
-                        <h2 class="gallery-edition-title">XPLOITX 1.0 <span class="cyber-text-blue">ORIGINS</span> ARCHIVE</h2>
-                        <p class="gallery-edition-desc">Founding memories, keynote inaugurations, physical cybersecurity laboratory sprints, and pioneer felicitations from the first edition.</p>
+                        <div class="gallery-edition-tagline" id="grid-tagline">FLAGSHIP HYBRID EDITION</div>
+                        <h2 class="gallery-edition-title" id="grid-title">XPLOITX 2.0 <span class="cyber-text-green">BETA</span> ARCHIVE</h2>
+                        <p class="gallery-edition-desc" id="grid-desc">Click any capture to inspect in full-screen high resolution.</p>
                     </div>
-                    <span class="cyber-badge cyber-badge-blue">15 CAPTURES</span>
+                    <span class="cyber-badge cyber-badge-green" id="grid-count-badge">10 CAPTURES</span>
                 </div>
-
-                <!-- 1.0 Pure Photo Grid -->
-                <div class="swiss-gallery-grid" id="gallery-grid-v1">
-                    <div class="swiss-gallery-item" onclick="openLightbox(18)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/0D4A0741.JPG" alt="Inauguration Ceremony & Keynote" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(19)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/0D4A0770.JPG" alt="Dignitaries & Chief Guests" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(20)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/0D4A0788.JPG" alt="Auditorium Gathering" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(21)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/0D4A0793.JPG" alt="Faculty Leadership & Organizers" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(22)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/0D4A0798.JPG" alt="Participant Registration Desk" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(23)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/0D4A0818.JPG" alt="Technical Arena In Action" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(24)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/0D4A0824.JPG" alt="Squad Collaboration & Exploitation" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(25)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/0D4A0839.JPG" alt="Lab Workstations & Mentorship" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(26)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/0D4A0862.JPG" alt="Flag Submission & Telemetry Review" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(27)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/0D4A0865.JPG" alt="Security Researchers In Discussion" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(28)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/0D4A0981.JPG" alt="Late Night Hacking Sprint" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(29)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/0D4A1005.JPG" alt="Jury Evaluation & Write-Up Audit" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(30)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/0D4A1034.JPG" alt="Trophy Presentation & Honors" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(31)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/0D4A1038.JPG" alt="Prize Felicitation Ceremony" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiss-gallery-item" onclick="openLightbox(32)">
-                        <div class="swiss-gallery-thumb">
-                            <img src="/assets/gallery/0D4A1045.JPG" alt="Group Valedictory & Closing" loading="lazy" />
-                            <div class="gallery-thumb-overlay">
-                                <div class="gallery-zoom-badge" title="View Fullscreen">
-                                    <i class="fas fa-expand"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <div class="swiss-gallery-grid" id="gallery-dynamic-grid"></div>
             </section>
         </div>
     </main>
@@ -1057,7 +1012,7 @@
             <!-- Top Bar: Counter & Close -->
             <div class="swiss-lightbox-topbar">
                 <span class="swiss-lightbox-counter" id="lightbox-counter">XPLOITX 2.0 (Beta) • Photo 1 of 15</span>
-                <button class="swiss-lightbox-close" onclick="closeLightbox()" title="Close (Esc)" aria-label="Close Lightbox">
+                <button type="button" id="lightbox-close" class="swiss-lightbox-close" onclick="closeLightbox()" title="Close (Esc)" aria-label="Close Lightbox">
                     <i class="fas fa-times"></i>
                 </button>
             </div>
@@ -1080,77 +1035,90 @@
             </div>
         </div>
     </div>
-<!-- FOOTER -->
-    <footer class="swiss-footer">
-        <div class="container">
-            <div class="swiss-footer-grid">
-                <!-- Brand Column -->
-                <div class="swiss-footer-brand">
-                    <img src="/assets/brand/xploitx_logo.png" alt="XPLOITX 2027 Logo" class="swiss-footer-logo">
-                    <p class="swiss-footer-tagline">
-                        A global platform for the next generation of cybersecurity talent. Think. Exploit. Defend.
-                    </p>
-                    <div class="swiss-social-icons">
-                        <a href="https://instagram.com/xploitxctf" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="/about.html" aria-label="About Us"><i class="fas fa-info-circle"></i></a>
-                        <a href="/rules.html" aria-label="Rules"><i class="fas fa-gavel"></i></a>
-                        <a href="/register.html" aria-label="Register"><i class="fas fa-user-plus"></i></a>
-                    </div>
-                </div>
-
-                <!-- Quick Links -->
-                <div class="swiss-footer-links-col">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="/index.html">Home</a></li>
-                        <li><a href="/about.html">About</a></li>
-                        <li><a href="/challenges.html">Challenges</a></li>
-                        <li><a href="/schedule.html">Schedule</a></li>
-                        <li><a href="/rules.html">Rulebook</a></li>
-                    </ul>
-                </div>
-
-                <!-- Community -->
-                <div class="swiss-footer-links-col">
-                    <h4>Community</h4>
-                    <ul>
-                        <li><a href="/gallery.html">Gallery</a></li>
-                        <li><a href="/faq.html">FAQ</a></li>
-                        <li><a href="/portal.html">Team Portal</a></li>
-                        <li><a href="/prizes.html">Prizes</a></li>
-                        <li><a href="/register.html">Register</a></li>
-                    </ul>
-                </div>
-
-                <!-- Organized By -->
-                <div class="swiss-footer-org-col">
-                    <h4>Organized By</h4>
-                    <div class="swiss-org-card">
-                        <img src="/assets/brand/PEC Logo.png" alt="Prathyusha Engineering College" class="swiss-org-logo">
-                        <div class="swiss-org-text">
-                            <strong>Department of Cyber Security</strong>
-                            <span>Prathyusha Engineering College</span>
-                            <span>Chennai, India</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="swiss-footer-bottom">
-                <span>&copy; 2027 XPLOITX 2.0 • Department of Cyber Security • Prathyusha Engineering College. All rights reserved.</span>
-                <div class="swiss-footer-bottom-links">
-                    <a href="/rules.html">Rules of Engagement</a>
-                    <a href="/rules.html">Code of Conduct</a>
-                    <a href="/faq.html">FAQ</a>
-                </div>
-            </div>
+  <!-- UNIFIED SWISS FOOTER -->
+  <footer class="swiss-footer">
+    <div class="container">
+      <div class="swiss-footer-grid">
+        <!-- Brand & Actions -->
+        <div class="swiss-footer-brand">
+          <a href="/index.html" class="inline-block" aria-label="XPLOITX Home">
+            <img src="/assets/brand/xploitx_logo.webp" alt="XPLOITX 2027 Logo" class="swiss-footer-logo" loading="lazy" decoding="async" />
+          </a>
+          <p class="swiss-footer-tagline">
+            A global platform for the next generation of cybersecurity talent. Think. Exploit. Defend.
+          </p>
+          <div class="swiss-social-icons">
+            <a href="https://instagram.com/xploitxctf" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram @xploitxctf"><i class="fab fa-instagram"></i></a>
+            <a href="/about.html" aria-label="About Us" title="About XPLOITX 2.0"><i class="fas fa-info-circle"></i></a>
+            <a href="/rules.html" aria-label="Rules" title="Official Rulebook"><i class="fas fa-gavel"></i></a>
+            <a href="/register.html" aria-label="Register" title="Register Team"><i class="fas fa-user-plus"></i></a>
+          </div>
         </div>
-    </footer>
+
+        <!-- Quick Links -->
+        <div class="swiss-footer-links-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/about.html">About</a></li>
+            <li><a href="/challenges.html">Challenges</a></li>
+            <li><a href="/schedule.html">Schedule</a></li>
+            <li><a href="/rules.html">Rulebook</a></li>
+          </ul>
+        </div>
+
+        <!-- Community -->
+        <div class="swiss-footer-links-col">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="/gallery.html">Gallery Archives</a></li>
+            <li><a href="/prizes.html">Prizes &amp; Bounties</a></li>
+            <li><a href="/faq.html">FAQ &amp; Support</a></li>
+            <li><a href="/portal.html">Team Portal</a></li>
+            <li><a href="/register.html">Register Team</a></li>
+          </ul>
+        </div>
+
+        <!-- Organized By -->
+        <div class="swiss-footer-org-col">
+          <h4>Organized By</h4>
+          <div class="swiss-org-card" style="align-items: flex-start;">
+            <a href="https://prathyusha.edu.in/rt-department/cybersecurity/" target="_blank" rel="noopener noreferrer" class="flex-shrink-0" title="Department of Cyber Security — Prathyusha Engineering College">
+              <img src="/assets/brand/PEC Logo.webp" alt="Prathyusha Engineering College" class="swiss-org-logo" loading="lazy" decoding="async" />
+            </a>
+            <div class="swiss-org-text">
+              <a href="https://prathyusha.edu.in/rt-department/cybersecurity/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
+                <strong style="display: block;">Prathyusha Engineering College</strong>
+                <span style="display: block; font-weight: 600; color: #475569;">Department of Cyber Security</span>
+              </a>
+              <a href="https://maps.google.com/?q=Prathyusha+Engineering+College,+Poonamallee+-+Thiruvallur+High+Road,+Aranvoyalkuppam,+Tamil+Nadu+602025" target="_blank" rel="noopener noreferrer" style="font-size: 0.75rem; color: #2563EB; text-decoration: none; margin-top: 3px; display: inline-flex; align-items: center; gap: 4px;">
+                <i class="fas fa-map-marker-alt" style="color: #EF4444; font-size: 0.7rem;"></i> Chennai, India
+              </a>
+              <a href="mailto:xploitx@prathyusha.edu.in" style="font-size: 0.75rem; color: #047857; font-weight: 600; text-decoration: none; margin-top: 2px; display: inline-flex; align-items: center; gap: 5px;">
+                <i class="fas fa-envelope" style="color: #059669; font-size: 0.7rem;"></i> xploitx@prathyusha.edu.in
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="swiss-footer-bottom">
+        <span>&copy; 2027 XPLOITX 2.0 • Department of Cyber Security • Prathyusha Engineering College. All rights reserved.</span>
+        <div class="swiss-footer-bottom-links">
+          <a href="/rules.html">Rules of Engagement</a>
+          <a href="/rules.html">Code of Conduct</a>
+          <a href="/faq.html">FAQ</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 
     
     
     
-    <script src="/js/script.js?v=3.2"></script>
+    <script src="/js/script.js?v=4.2"></script>
         <script>
         const allGalleryItems = [
   {
@@ -1385,12 +1353,179 @@
     "edition": "XPLOITX 1.0"
   }
 ];
-        const v2Count = 18;
-        const v1Count = 15;
+        const v2Count = allGalleryItems.filter(i => i.edition.indexOf('2.0') !== -1).length;
+        const v1Count = allGalleryItems.length - v2Count;
 
         let currentActiveIndex = 0;
         let currentEditionMode = 'v2'; // 'v2', 'v1', 'all'
         let currentActiveIndices = Array.from({ length: v2Count }, (_, i) => i);
+        let screenSlidePos = 0;
+        let lastSettledPos = 0;
+        let userInitiatedSlide = false;
+        let autoplayTimer = null;
+        let scrollRaf = 0;
+        let settleDebounce = 0;
+
+        function pad2(n) {
+            return String(n).padStart(2, '0');
+        }
+
+        function renderScreenAndGrid() {
+            const track = document.getElementById('gallery-carousel-track');
+            const strip = document.getElementById('gallery-filmstrip');
+            const grid = document.getElementById('gallery-dynamic-grid');
+            const edLabel = document.getElementById('screen-edition-label');
+            const gridTag = document.getElementById('grid-tagline');
+            const gridTitle = document.getElementById('grid-title');
+            const gridBadge = document.getElementById('grid-count-badge');
+
+            if (currentEditionMode === 'v2') {
+                if (edLabel) edLabel.textContent = 'XPLOITX 2.0 (BETA)';
+                if (gridTag) gridTag.textContent = 'FLAGSHIP HYBRID EDITION';
+                if (gridTitle) gridTitle.innerHTML = 'XPLOITX 2.0 <span class="cyber-text-green">BETA</span> ARCHIVE';
+                if (gridBadge) gridBadge.textContent = v2Count + ' CAPTURES';
+            } else if (currentEditionMode === 'v1') {
+                if (edLabel) edLabel.textContent = 'XPLOITX 1.0 ORIGINS';
+                if (gridTag) gridTag.textContent = 'INAUGURAL EDITION';
+                if (gridTitle) gridTitle.innerHTML = 'XPLOITX 1.0 <span class="cyber-text-blue">ORIGINS</span> ARCHIVE';
+                if (gridBadge) gridBadge.textContent = v1Count + ' CAPTURES';
+            } else {
+                if (edLabel) edLabel.textContent = 'ALL EDITIONS (1.0 & 2.0 BETA)';
+                if (gridTag) gridTag.textContent = 'COMPLETE ARCHIVE';
+                if (gridTitle) gridTitle.innerHTML = 'ALL XPLOITX <span class="cyber-text-green">CAPTURES</span>';
+                if (gridBadge) gridBadge.textContent = allGalleryItems.length + ' CAPTURES';
+            }
+
+            if (track) {
+                track.innerHTML = currentActiveIndices.map((realIdx, pos) => {
+                    const item = allGalleryItems[realIdx];
+                    const eagerAttr = pos < 2 ? 'loading="eager"' : 'loading="lazy"';
+                    return `<div class="gallery-slide swiss-gallery-item" role="button" tabindex="0" aria-label="View photo ${pos + 1} of ${currentActiveIndices.length}: ${item.title}" data-pos="${pos}" onclick="openLightbox(${realIdx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(${realIdx});}">
+                        <img src="${item.file}" alt="${item.alt}" class="gallery-slide-img" ${eagerAttr} decoding="async" />
+                    </div>`;
+                }).join('');
+                track.scrollTo({ left: 0, behavior: 'instant' });
+            }
+
+            if (strip) {
+                strip.innerHTML = currentActiveIndices.map((realIdx, pos) => {
+                    const item = allGalleryItems[realIdx];
+                    return `<button type="button" class="gallery-thumb-btn" data-pos="${pos}" aria-label="Go to slide ${pos + 1}: ${item.title}" aria-current="${pos === 0 ? 'true' : 'false'}" onclick="goToScreenSlide(${pos})">
+                        <img src="${item.file}" alt="${item.title}" ${pos < 6 ? 'loading="eager" decoding="sync"' : 'loading="lazy" decoding="async"'} />
+                    </button>`;
+                }).join('');
+            }
+
+            if (grid) {
+                grid.innerHTML = currentActiveIndices.map((realIdx) => {
+                    const item = allGalleryItems[realIdx];
+                    return `<div class="swiss-gallery-item" role="button" tabindex="0" aria-label="View photo: ${item.title}" onclick="openLightbox(${realIdx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(${realIdx});}">
+                        <div class="swiss-gallery-thumb">
+                            <img src="${item.file}" alt="${item.alt}" loading="lazy" decoding="async" />
+                            <div class="gallery-thumb-overlay">
+                                <div class="gallery-zoom-badge" title="View Fullscreen">
+                                    <i class="fas fa-expand"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+            }
+
+            screenSlidePos = 0;
+            lastSettledPos = 0;
+            syncScreenUI(0, false);
+        }
+
+        function syncScreenUI(pos, announce) {
+            const total = currentActiveIndices.length;
+            if (!total) return;
+            const safePos = Math.max(0, Math.min(total - 1, pos));
+            screenSlidePos = safePos;
+            const realIdx = currentActiveIndices[safePos];
+            const item = allGalleryItems[realIdx];
+
+            const counter = document.getElementById('screen-slide-counter');
+            const titleEl = document.getElementById('screen-caption-title');
+            const subEl = document.getElementById('screen-caption-sub');
+            const statusEl = document.getElementById('gallery-slide-status');
+
+            if (counter) counter.textContent = `${pad2(safePos + 1)} / ${pad2(total)}`;
+            if (titleEl && item) titleEl.textContent = item.title;
+            if (subEl && item) subEl.textContent = item.sub;
+
+            document.querySelectorAll('#gallery-filmstrip .gallery-thumb-btn').forEach((btn, idx) => {
+                const isCur = idx === safePos;
+                btn.setAttribute('aria-current', isCur ? 'true' : 'false');
+                if (isCur && (announce || userInitiatedSlide) && btn.parentElement) { const strip = btn.parentElement; strip.scrollLeft = Math.max(0, btn.offsetLeft - (strip.clientWidth / 2) + (btn.offsetWidth / 2)); }
+            });
+
+            if (announce && safePos !== lastSettledPos && statusEl && item) {
+                lastSettledPos = safePos;
+                statusEl.textContent = `Slide ${safePos + 1} of ${total}: ${item.title}`;
+            }
+        }
+
+        let programmaticScrollUntil = 0;
+
+        function goToScreenSlide(pos) {
+            const track = document.getElementById('gallery-carousel-track');
+            if (!track || !currentActiveIndices.length) return;
+            const total = currentActiveIndices.length;
+            const targetPos = ((pos % total) + total) % total;
+            userInitiatedSlide = true;
+            programmaticScrollUntil = Date.now() + 650;
+            syncScreenUI(targetPos, false);
+            const targetSlide = track.children[targetPos];
+            const targetLeft = targetSlide ? targetSlide.offsetLeft : targetPos * track.clientWidth;
+            track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        }
+
+        function stepScreenSlide(delta) {
+            goToScreenSlide(screenSlidePos + delta);
+        }
+
+        function openCurrentScreenLightbox() {
+            const realIdx = currentActiveIndices[screenSlidePos];
+            if (realIdx !== undefined) openLightbox(realIdx);
+        }
+
+        function toggleScreenAutoplay() {
+            const btn = document.getElementById('screen-autoplay-btn');
+            if (!btn) return;
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (autoplayTimer) {
+                clearInterval(autoplayTimer);
+                autoplayTimer = null;
+                btn.setAttribute('aria-pressed', 'false');
+                btn.innerHTML = '<i class="fas fa-play text-[10px]" aria-hidden="true"></i><span>Auto-Slide</span>';
+            } else {
+                if (reduceMotion) return;
+                autoplayTimer = setInterval(() => stepScreenSlide(1), 4200);
+                btn.setAttribute('aria-pressed', 'true');
+                btn.innerHTML = '<i class="fas fa-pause text-[10px]" aria-hidden="true"></i><span>Pause</span>';
+            }
+        }
+
+        function setGalleryViewMode(mode) {
+            const screenEl = document.getElementById('gallery-screen-showcase');
+            const gridEl = document.getElementById('gallery-grid-view');
+            const btnScreen = document.getElementById('view-btn-screen');
+            const btnGrid = document.getElementById('view-btn-grid');
+            const isGrid = mode === 'grid';
+
+            if (screenEl) screenEl.classList.toggle('hidden', isGrid);
+            if (gridEl) gridEl.classList.toggle('hidden', !isGrid);
+            if (btnScreen) {
+                btnScreen.classList.toggle('is-active', !isGrid);
+                btnScreen.setAttribute('aria-pressed', !isGrid ? 'true' : 'false');
+            }
+            if (btnGrid) {
+                btnGrid.classList.toggle('is-active', isGrid);
+                btnGrid.setAttribute('aria-pressed', isGrid ? 'true' : 'false');
+            }
+            if (isGrid && autoplayTimer) toggleScreenAutoplay();
+        }
 
         // Switch Edition Tab Logic
         function switchEdition(edition, btn) {
@@ -1403,39 +1538,68 @@
             btn.classList.add('active');
             btn.setAttribute('aria-selected', 'true');
 
-            const secV2 = document.getElementById('edition-v2-section');
-            const secV1 = document.getElementById('edition-v1-section');
-
             if (edition === 'v2') {
-                secV2.style.display = 'block';
-                secV1.style.display = 'none';
                 currentActiveIndices = Array.from({ length: v2Count }, (_, i) => i);
             } else if (edition === 'v1') {
-                secV2.style.display = 'none';
-                secV1.style.display = 'block';
                 currentActiveIndices = Array.from({ length: v1Count }, (_, i) => v2Count + i);
             } else {
-                secV2.style.display = 'block';
-                secV1.style.display = 'block';
                 currentActiveIndices = Array.from({ length: allGalleryItems.length }, (_, i) => i);
             }
+
+            userInitiatedSlide = false;
+            renderScreenAndGrid();
+            if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
         }
 
-        // Initialize display to XPLOITX 2.0 by default and enable keyboard access on cards
+        // Initialize Screen Showcase & Scroll Listeners
         document.addEventListener('DOMContentLoaded', () => {
-            const secV1 = document.getElementById('edition-v1-section');
-            if (secV1) secV1.style.display = 'none';
-            document.querySelectorAll('.swiss-gallery-item[onclick]').forEach((item) => {
-                item.setAttribute('role', 'button');
-                item.setAttribute('tabindex', '0');
-                const caption = item.querySelector('.swiss-gallery-caption, h4, h3, img')?.textContent?.trim() || item.querySelector('img')?.alt || 'Open gallery photo';
-                if (!item.getAttribute('aria-label')) item.setAttribute('aria-label', caption);
-                item.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        item.click();
-                    }
+            renderScreenAndGrid();
+            const track = document.getElementById('gallery-carousel-track');
+            if (!track) return;
+
+            const computeNearestIndex = () => {
+                const total = currentActiveIndices.length;
+                if (total > 0 && track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) {
+                    return total - 1;
+                }
+                const w = track.clientWidth || 1;
+                return Math.round(track.scrollLeft / w);
+            };
+
+            track.addEventListener('scroll', () => {
+                userInitiatedSlide = true;
+                if (Date.now() < programmaticScrollUntil) return;
+                if (scrollRaf) return;
+                scrollRaf = requestAnimationFrame(() => {
+                    scrollRaf = 0;
+                    if (Date.now() < programmaticScrollUntil) return;
+                    const nearest = computeNearestIndex();
+                    if (nearest !== screenSlidePos) syncScreenUI(nearest, false);
                 });
+                if (!('onscrollend' in window)) {
+                    clearTimeout(settleDebounce);
+                    settleDebounce = setTimeout(() => {
+                        if (Date.now() < programmaticScrollUntil) return;
+                        syncScreenUI(computeNearestIndex(), userInitiatedSlide);
+                    }, 120);
+                }
+            }, { passive: true });
+
+            if ('onscrollend' in window) {
+                track.addEventListener('scrollend', () => {
+                    if (Date.now() < programmaticScrollUntil) return;
+                    syncScreenUI(computeNearestIndex(), userInitiatedSlide);
+                }, { passive: true });
+            }
+
+            track.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    stepScreenSlide(1);
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    stepScreenSlide(-1);
+                }
             });
         });
 

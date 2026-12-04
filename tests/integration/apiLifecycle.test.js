@@ -260,12 +260,29 @@ test('Full Security, Registration, Portal, OD Lifecycle, RBAC/MFA & Attendance I
         const queryTokenProof = await fetch(`${baseUrl}${registeredProofPath}?token=${encodeURIComponent(superAdminToken)}`);
         assert.equal(queryTokenProof.status, 401);
 
-        // Authenticated admin fetches valid PNG proof
+        // Authenticated admin fetches valid PNG proof via /uploads/:filename
         const authProof = await fetch(`${baseUrl}${registeredProofPath}`, {
             headers: { Authorization: `Bearer ${superAdminToken}` }
         });
         assert.equal(authProof.status, 200);
         assert.equal(authProof.headers.get('content-type'), 'image/png');
+
+        // Ported /api/admin/payment-proof/:teamId endpoint works for Admin & rejects unauth
+        const unauthTeamProof = await fetch(`${baseUrl}/api/admin/payment-proof/${encodeURIComponent(registeredTeamId)}`);
+        assert.equal(unauthTeamProof.status, 401);
+        const authTeamProof = await fetch(`${baseUrl}/api/admin/payment-proof/${encodeURIComponent(registeredTeamId)}`, {
+            headers: { Authorization: `Bearer ${superAdminToken}` }
+        });
+        assert.equal(authTeamProof.status, 200);
+        assert.equal(authTeamProof.headers.get('content-type'), 'image/png');
+
+        // Unauthenticated raw .log file access blocked at security guard (403) while /api/admin/activity-log enforces Admin auth
+        const probeRawLog = await fetch(`${baseUrl}/admin_activity.log`);
+        assert.equal(probeRawLog.status, 403);
+        const authLog = await fetch(`${baseUrl}/api/admin/activity-log`, {
+            headers: { Authorization: `Bearer ${superAdminToken}` }
+        });
+        assert.equal(authLog.status, 200);
 
         // Verify payment
         const verRes = await fetch(`${baseUrl}/api/admin/verify_payment`, {
