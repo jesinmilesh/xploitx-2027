@@ -92,6 +92,8 @@ function createRouter() {
     // HEALTH & REGISTRATION CAPABILITIES / CONFIG
     // ==========================================
     router.get('/api/health', healthController.getHealth);
+    router.get('/api/visitors/count', healthController.getVisitorCount);
+    router.post('/api/visitors/hit', qrRateLimiter, healthController.recordVisitorHit);
     router.get('/api/qr', qrRateLimiter, registrationController.generateQrEndpoint);
     router.get('/api/registration/pricing-config', registrationController.getPricingConfig);
     router.get('/api/registration/terms', registrationController.getRegistrationTerms);

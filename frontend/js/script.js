@@ -30,6 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initSwissCrosshairs();
     init3DTiltCards();
     initLogoIntroTriggers();
+    initVisitorCounter();
 });
 
 
@@ -2002,6 +2003,54 @@ function initXploitxMotionSuite() {
     initThreeMotionBackdrop();
     init3DProfileCards();
     initScrollMotionGraphics();
+}
+
+async function initVisitorCounter() {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    let countEl = document.getElementById('site-visitor-count');
+    if (!countEl) {
+        const footerLinks = document.querySelector('.swiss-footer-bottom-links');
+        if (footerLinks) {
+            const badge = document.createElement('span');
+            badge.id = 'site-visitor-badge';
+            badge.title = 'Total Website Visitors';
+            badge.className = 'inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md';
+            badge.innerHTML = '<i class="fas fa-eye text-emerald-600" aria-hidden="true"></i><span>Visitors:</span><span id="site-visitor-count" class="text-slate-900 font-bold">—</span>';
+            footerLinks.prepend(badge);
+            countEl = document.getElementById('site-visitor-count');
+        }
+    }
+    if (!countEl) return;
+
+    const apiBase = (window.XPLOITX_CONFIG && window.XPLOITX_CONFIG.API_BASE_URL)
+        ? String(window.XPLOITX_CONFIG.API_BASE_URL).replace(/\/+$/, '')
+        : '';
+
+    const SESSION_KEY = 'xploitx_visitor_counted';
+    let alreadyCounted = false;
+    try {
+        alreadyCounted = sessionStorage.getItem(SESSION_KEY) === '1';
+    } catch (_) {}
+
+    try {
+        const endpoint = alreadyCounted
+            ? `${apiBase}/api/visitors/count`
+            : `${apiBase}/api/visitors/hit`;
+        const res = await fetch(endpoint, {
+            method: alreadyCounted ? 'GET' : 'POST',
+            headers: alreadyCounted ? {} : { 'Content-Type': 'application/json' }
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (typeof data.visitors === 'number') {
+            countEl.textContent = data.visitors.toLocaleString('en-IN');
+            if (!alreadyCounted) {
+                try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (_) {}
+            }
+        }
+    } catch (_) {
+        // Offline / static preview fallback: leave default placeholder
+    }
 }
 
 if (typeof document !== 'undefined') {
