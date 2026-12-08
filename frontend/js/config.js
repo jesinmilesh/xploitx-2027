@@ -32,7 +32,7 @@ window.XPLOITX_CONFIG = {
 
     // Fast Keep-Alive / Pre-warm ping for Render free-tier
     // Pings /api/health asynchronously on initial page load so Render is awake
-    // before the user completes registration or admin login.
+    // before the user completes registration or portal login.
     function warmBackend() {
         if (sessionStorage.getItem('xploitx_warmed')) return;
         sessionStorage.setItem('xploitx_warmed', '1');

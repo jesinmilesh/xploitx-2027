@@ -6,15 +6,9 @@ const path = require('path');
 
 const { createProofUploader } = require('../security/uploadSecurity');
 const {
-    verifyAdmin,
-    requireRole,
-    requirePermission,
-    verifyAttendanceAuth,
     verifyTeamAuth
 } = require('../middleware/authMiddleware');
 const {
-    adminLoginLimiter,
-    attendanceLoginLimiter,
     otpRequestLimiter,
     otpVerifyLimiter,
     registrationLimiter,
@@ -22,15 +16,12 @@ const {
     portalRequestLimiter,
     qrRateLimiter
 } = require('../middleware/rateLimiters');
-const { ROLES } = require('../../../shared/constants');
 
 const healthController = require('../controllers/healthController');
 const otpController = require('../controllers/otpController');
 const registrationController = require('../controllers/registrationController');
 const portalController = require('../controllers/portalController');
 const odController = require('../controllers/odController');
-const adminController = require('../controllers/adminController');
-const attendanceController = require('../controllers/attendanceController');
 const uploadController = require('../controllers/uploadController');
 
 const upload = createProofUploader();
@@ -57,7 +48,6 @@ function createRouter() {
 
     const pageMappings = [
         [['/portal', '/portal.html'], 'pages/portal.html'],
-        [['/attendance', '/attendance.html'], 'pages/attendance.html'],
         [['/register', '/register.html'], 'pages/register.html'],
         [['/register-international', '/register-international.html'], 'pages/register-international.html'],
         [['/register-national', '/register-national.html'], 'pages/register-national.html'],
@@ -68,13 +58,11 @@ function createRouter() {
         [['/leaderboard', '/leaderboard.html'], 'pages/leaderboard.html'],
         [['/gallery', '/gallery.html'], 'pages/gallery.html'],
         [['/prizes', '/prizes.html'], 'pages/prizes.html'],
-        [['/faq', '/faq.html'], 'pages/faq.html'],
-        [['/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d', '/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d.html'], 'pages/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d.html']
+        [['/faq', '/faq.html'], 'pages/faq.html']
     ];
     for (const [routes, relPath] of pageMappings) {
         router.get(routes, (req, res) => sendPageFile(res, relPath));
     }
-    router.get(['/attendance-login', '/attendance-login.html'], (req, res) => res.redirect('/attendance'));
 
     // Public OD verification view (QR scan target)
     router.get('/verify-od/:referenceId', odController.verifyOdHtmlPage);
@@ -86,7 +74,6 @@ function createRouter() {
 
     // Protected payment proof downloads (no static /uploads exposure)
     router.get('/uploads/:filename', uploadController.getProtectedUpload);
-    router.get('/api/admin/payment-proof/:teamId', verifyAdmin, requirePermission('uploads:read'), uploadController.getAdminTeamPaymentProof);
 
     // ==========================================
     // HEALTH & REGISTRATION CAPABILITIES / CONFIG
@@ -148,65 +135,6 @@ function createRouter() {
     router.get('/api/portal/od-letter/status', verifyTeamAuth, odController.getPortalOdStatus);
     router.post('/api/portal/od-letter/request', verifyTeamAuth, portalRequestLimiter, odController.submitPortalOdRequest);
     router.get('/api/portal/od-letter/download', verifyTeamAuth, odController.downloadPortalOdPdf);
-
-    // ==========================================
-    // ADMINISTRATIVE CONSOLE API (RBAC + MFA)
-    // ==========================================
-    router.post('/api/admin/login', adminLoginLimiter, adminController.adminLogin);
-    router.post('/api/admin/mfa/verify', adminLoginLimiter, adminController.adminVerifyMfa);
-    router.post('/api/admin/mfa/setup', verifyAdmin, adminController.setupAdminMfa);
-    router.post('/api/admin/logout', verifyAdmin, adminController.adminLogout);
-    router.get('/api/admin/verify-session', verifyAdmin, adminController.verifyAdminSession);
-
-    router.get('/api/admin/operators', verifyAdmin, requireRole(ROLES.SUPER_ADMIN), adminController.listOperators);
-    router.post('/api/admin/operators', verifyAdmin, requireRole(ROLES.SUPER_ADMIN), adminController.createOperator);
-
-    router.get('/api/admin/data', verifyAdmin, requirePermission('teams:read'), adminController.getAdminDashboardData);
-    router.get('/api/team/:id', verifyAdmin, requirePermission('teams:read'), adminController.getTeamByIdAdmin);
-    router.get('/api/registration/count', verifyAdmin, requirePermission('teams:read'), adminController.getRegistrationCountAdmin);
-
-    router.post('/api/admin/update_team', verifyAdmin, requirePermission('teams:update'), adminController.updateTeamPostHandler);
-    router.post('/api/team/:id/update', verifyAdmin, requirePermission('teams:update'), adminController.updateTeamPostHandler);
-
-    router.post('/api/admin/verify_payment', verifyAdmin, requirePermission('payments:verify'), adminController.verifyPaymentAdmin);
-    router.post('/api/admin/reject_payment', verifyAdmin, requirePermission('payments:reject'), adminController.rejectPaymentAdmin);
-    router.post('/api/admin/restore_payment', verifyAdmin, requirePermission('payments:restore'), adminController.restorePaymentAdmin);
-    router.post('/api/admin/resend_confirmation', verifyAdmin, requirePermission('payments:verify'), adminController.resendConfirmationAdmin);
-    router.get('/api/admin/od_letter/:teamId', verifyAdmin, requirePermission('od:download'), adminController.downloadAdminOdPdf);
-    router.post('/api/admin/delete_team', verifyAdmin, requireRole(ROLES.SUPER_ADMIN), adminController.deleteTeamAdmin);
-
-    router.get('/api/admin/change-requests', verifyAdmin, requirePermission('change_requests:review'), adminController.listChangeRequestsAdmin);
-    router.post('/api/admin/change-requests/:id/approve', verifyAdmin, requirePermission('change_requests:review'), adminController.approveChangeRequestAdmin);
-    router.post('/api/admin/change-requests/:id/reject', verifyAdmin, requirePermission('change_requests:review'), adminController.rejectChangeRequestAdmin);
-
-    router.get('/api/admin/communications/teams', verifyAdmin, requirePermission('comms:read'), adminController.getAdminCommTeams);
-    router.get('/api/admin/communications/messages/:teamId', verifyAdmin, requirePermission('comms:read'), adminController.getAdminTeamMessages);
-    router.post('/api/admin/communications/message', verifyAdmin, requirePermission('comms:send'), adminController.postAdminTeamMessage);
-
-    router.get('/api/admin/communications/announcements', verifyAdmin, requirePermission('comms:read'), adminController.listAnnouncementsAdmin);
-    router.get('/api/admin/communications/announcement/:id', verifyAdmin, requirePermission('comms:read'), adminController.getAnnouncementByIdAdmin);
-    router.post('/api/admin/communications/announcement', verifyAdmin, requirePermission('announcements:publish'), adminController.createAnnouncementAdmin);
-    router.delete('/api/admin/communications/announcement/:id', verifyAdmin, requirePermission('announcements:publish'), adminController.deleteAnnouncementAdmin);
-
-    router.get('/api/admin/od-letters', verifyAdmin, requirePermission('od:read'), odController.listAdminOdLetters);
-    router.post('/api/admin/od-letters/:id/approve', verifyAdmin, requirePermission('od:approve'), odController.approveAdminOdLetter);
-    router.post('/api/admin/od-letters/:id/reject', verifyAdmin, requirePermission('od:reject'), odController.rejectAdminOdLetter);
-    router.post('/api/admin/od-letters/:id/revoke', verifyAdmin, requirePermission('od:revoke'), odController.revokeAdminOdLetter);
-
-    router.get('/api/admin/activity-log', verifyAdmin, requirePermission('logs:read'), adminController.getActivityLogsAdmin);
-    router.post('/api/admin/clear-activity-log', verifyAdmin, requireRole(ROLES.SUPER_ADMIN), adminController.clearActivityLogsAdmin);
-    router.get('/api/admin/backup-db', verifyAdmin, requireRole(ROLES.SUPER_ADMIN), adminController.exportDatabaseBackupAdmin);
-
-    // ==========================================
-    // ATTENDANCE CHECK-IN TERMINAL API
-    // ==========================================
-    router.post('/api/attendance/login', attendanceLoginLimiter, attendanceController.attendanceLogin);
-    router.get('/api/attendance/verify-session', attendanceController.verifyAttendanceSession);
-    router.post('/api/attendance/logout', attendanceController.attendanceLogout);
-    router.get('/api/attendance/scan_info/:teamId', verifyAttendanceAuth, attendanceController.scanInfo);
-    router.post('/api/attendance/mark_members', verifyAttendanceAuth, attendanceController.markMembers);
-    router.post('/api/attendance/toggle_member', verifyAttendanceAuth, attendanceController.toggleMember);
-    router.get('/api/attendance/all', verifyAttendanceAuth, attendanceController.listAllAttendance);
 
     return router;
 }
