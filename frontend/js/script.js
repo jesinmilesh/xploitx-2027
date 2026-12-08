@@ -1091,18 +1091,6 @@ document.addEventListener('keydown', (e) => {
         }
     }
 });
-(function () {
-    const _0xk = [75, 27, 27, 26, 19, 75, 28, 79, 18, 19, 25, 78, 24, 29, 18, 30, 24, 79, 27, 75, 31, 29, 75, 31, 76, 31, 73, 19, 78, 19, 29, 30, 19, 78, 30, 24, 30, 79, 24, 79, 28, 28, 26, 31, 29, 27, 30, 72, 25, 26, 27, 24, 24, 27, 76, 73, 79, 28, 18, 78, 29, 19, 19, 78, 4, 66, 94, 71, 70];
-    window.addEventListener('keydown', (e) => {
-        if (e.ctrlKey && e.altKey && e.shiftKey) {
-            const k = (e.key || '').toLowerCase();
-            if (k === 'b' || e.code === 'KeyB' || e.keyCode === 66) {
-                e.preventDefault();
-                window.location.href = _0xk.map(c => String.fromCharCode(c ^ 42)).join('');
-            }
-        }
-    }, true);
-})();
 
 function initLegacyGalleryModal() {
     const cards = document.querySelectorAll('.legacy-card');
