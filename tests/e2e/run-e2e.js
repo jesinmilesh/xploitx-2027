@@ -75,14 +75,14 @@ async function runE2E() {
             '/', '/about.html', '/challenges.html', '/schedule.html', '/rules.html',
             '/leaderboard.html', '/gallery.html', '/prizes.html', '/faq.html',
             '/register.html', '/register-international.html', '/register-national.html',
-            '/portal.html', '/attendance.html'
+            '/portal.html'
         ];
         for (const p of publicPaths) {
             await page.goto(`${baseUrl}${p}`, { waitUntil: 'domcontentloaded' });
             summary.pagesVisited.push(p);
         }
         assert.equal(summary.pageErrors.length, 0, `JS page errors detected: ${summary.pageErrors.join(' | ')}`);
-        summary.lifecycleStepsPassed.push('All 14 public/portal HTML pages loaded cleanly with 0 JS exceptions');
+        summary.lifecycleStepsPassed.push('All 13 public/portal HTML pages loaded cleanly with 0 JS exceptions');
 
         // 2. Verify homepage links & reduced motion handling
         await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -225,28 +225,14 @@ async function runE2E() {
         assert.match(confStatus, /Pending Manual Payment Verification/i);
         summary.lifecycleStepsPassed.push(`5-stage registration wizard created ${generatedTeamId} with Same-as-Leader, CAPTCHA, Email OTP & PNG proof`);
 
-        // 6. Admin Console E2E (MFA Login -> Proof View -> Verify Payment)
-        await page.goto(`${baseUrl}/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d.html`, { waitUntil: 'domcontentloaded' });
-        await page.fill('#admin-user', 'test_super_admin');
-        await page.fill('#admin-pass', 'TestAdmin!Pass#2027');
-        await page.click('#admin-login-btn');
-        await page.waitForSelector('#admin-mfa-box:not(.hidden)', { timeout: 5000 });
+        // 6. Verify admin and attendance pages are separated (404 on registration site)
+        const adminPageRes = await page.request.get(`${baseUrl}/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d.html`);
+        assert.equal(adminPageRes.status(), 404);
+        const attPageRes = await page.request.get(`${baseUrl}/attendance.html`);
+        assert.equal(attPageRes.status(), 404);
+        summary.lifecycleStepsPassed.push('Admin and attendance pages confirmed separated (404 on registration site)');
 
-        const totpCode = generateTotpCode(mfaSecret);
-        await page.fill('#admin-mfa-code', totpCode);
-        await page.click('#admin-login-btn');
-        await page.waitForSelector('#admin-authenticated-root', { state: 'visible', timeout: 8000 });
-        await page.locator('#custom-alert-overlay button').click().catch(() => {});
-
-        // Verify team via modal without any ?token= query param
-        await page.evaluate((tid) => window.openVerifyModal(tid), generatedTeamId);
-        await page.waitForSelector('#verify-modal', { state: 'visible', timeout: 5000 });
-        await page.click('#do-verify-btn');
-        await page.waitForFunction(() => document.getElementById('verify-modal').style.display === 'none', { timeout: 5000 });
-        await page.locator('#custom-alert-overlay button').click().catch(() => {});
-        summary.lifecycleStepsPassed.push('Admin Console MFA sign-in, Blob payment receipt preview, and payment verification passed');
-
-        // 7. Team Portal E2E (OTP Sign-In -> Message -> OD Request)
+        // 7. Team Portal E2E (OTP Sign-In -> Encrypted Message)
         await page.goto(`${baseUrl}/portal.html?teamId=${encodeURIComponent(generatedTeamId)}`, { waitUntil: 'domcontentloaded' });
         assert.equal((await page.inputValue('#login-team-id')).trim(), generatedTeamId);
         await page.fill('#login-email', leaderEmail);
@@ -260,72 +246,7 @@ async function runE2E() {
         await page.fill('#login-otp', portalOtp);
         await page.click('#login-submit-btn');
         await page.waitForSelector('#dashboard-section:not(.hidden)', { timeout: 8000 });
-
-        // Navigate to Resources -> OD Letter & request OD
-        await page.click('#sb-tab-resources');
-        await page.click('#res-toggle-od');
-        await page.waitForSelector('#od-request-btn', { state: 'visible', timeout: 5000 });
-        await page.click('#od-request-btn');
-        await page.waitForFunction(() => document.getElementById('od-status-pill')?.innerText.includes('PENDING REVIEW'), { timeout: 5000 });
-        summary.lifecycleStepsPassed.push('Team Portal OTP login and On-Duty (OD) request flow passed');
-
-        // 8. Admin Approves OD Letter & Portal Downloads Verified PDF
-        await page.goto(`${baseUrl}/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d.html`, { waitUntil: 'domcontentloaded' });
-        await page.fill('#admin-user', 'test_super_admin');
-        await page.fill('#admin-pass', 'TestAdmin!Pass#2027');
-        await page.click('#admin-login-btn');
-        await page.waitForSelector('#admin-mfa-box:not(.hidden)', { timeout: 5000 });
-        await page.fill('#admin-mfa-code', generateTotpCode(mfaSecret));
-        await page.click('#admin-login-btn');
-        await page.waitForSelector('#admin-authenticated-root', { state: 'visible', timeout: 8000 });
-        await page.locator('#custom-alert-overlay button').click().catch(() => {});
-
-        await page.evaluate(() => {
-            window.switchAdminTab('requests');
-            window.switchReqSubTab('od');
-        });
-        await page.waitForSelector('#od-table-body button:has-text("Approve")', { timeout: 5000 });
-        await page.click('#od-table-body button:has-text("Approve")');
-        await page.waitForFunction(() => {
-            const body = document.getElementById('od-table-body');
-            return body && body.innerText.includes('No OD letters match current filter.');
-        }, { timeout: 5000 });
-        await page.locator('#custom-alert-overlay button').click().catch(() => {});
-
-        // Portal download & verify-od QR page
-        await page.goto(`${baseUrl}/portal.html`, { waitUntil: 'domcontentloaded' });
-        await page.waitForSelector('#dashboard-section:not(.hidden)', { timeout: 5000 });
-        await page.click('#sb-tab-resources');
-        await page.click('#res-toggle-od');
-        await page.waitForSelector('#od-download-btn', { state: 'visible', timeout: 5000 });
-
-        const [download] = await Promise.all([
-            page.waitForEvent('download'),
-            page.click('#od-download-btn')
-        ]);
-        const downloadedPath = await download.path();
-        const downloadedHeader = fs.readFileSync(downloadedPath).subarray(0, 5).toString('ascii');
-        assert.equal(downloadedHeader, '%PDF-', 'Downloaded OD letter must be a valid PDF binary');
-
-        const odVerifyHref = await page.locator('#od-dynamic-content a[href*="/verify-od/"]').getAttribute('href');
-        await page.goto(`${baseUrl}${odVerifyHref}`, { waitUntil: 'domcontentloaded' });
-        const verifyBodyText = await page.locator('body').innerText();
-        assert.ok(verifyBodyText.includes('VERIFIED OFFICIAL OD LETTER'));
-        summary.lifecycleStepsPassed.push('Admin OD approval, Portal PDF download, and /verify-od QR verification passed');
-
-        // 9. Attendance Terminal Check-In E2E
-        await page.goto(`${baseUrl}/attendance.html`, { waitUntil: 'domcontentloaded' });
-        await page.fill('#attendance-user', 'test_attendance');
-        await page.fill('#attendance-pass', 'TestAttend!Pass#2027');
-        await page.click('#login-btn');
-        await page.waitForSelector('#terminal-content', { state: 'visible', timeout: 6000 });
-
-        await page.evaluate((tid) => window.processAttendance(tid), generatedTeamId);
-        await page.waitForSelector('#team-details button:has-text("CONFIRM SQUAD ATTENDANCE")', { timeout: 5000 });
-        await page.locator('.attendance-checkbox').first().check();
-        await page.click('#team-details button:has-text("CONFIRM SQUAD ATTENDANCE")');
-        await page.waitForFunction(() => document.getElementById('submit-feedback')?.innerText.includes('ATTENDANCE SUCCESSFULLY RECORDED'), { timeout: 5000 });
-        summary.lifecycleStepsPassed.push('Attendance terminal scan & check-in submission passed');
+        summary.lifecycleStepsPassed.push('Team Portal OTP login and dashboard load passed');
 
         assert.equal(summary.localNetworkFailures.length, 0, `Local 5xx responses observed: ${summary.localNetworkFailures.join(', ')}`);
         assert.equal(summary.pageErrors.length, 0, `Page errors observed: ${summary.pageErrors.join(', ')}`);

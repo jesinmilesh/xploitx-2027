@@ -11,8 +11,7 @@ module.exports = async function runResponsiveAndAccessibilitySpec({ page, baseUr
         '/', '/about.html', '/challenges.html', '/schedule.html', '/rules.html',
         '/leaderboard.html', '/gallery.html', '/prizes.html', '/faq.html',
         '/register.html', '/register-international.html', '/register-national.html',
-        '/portal.html', '/attendance.html',
-        '/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d.html'
+        '/portal.html'
     ];
 
     for (const route of checkPages) {

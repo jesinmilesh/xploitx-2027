@@ -7,7 +7,7 @@ module.exports = async function runNavigationSpec({ page, baseUrl, results }) {
         '/', '/about.html', '/challenges.html', '/schedule.html', '/rules.html',
         '/leaderboard.html', '/gallery.html', '/prizes.html', '/faq.html',
         '/register.html', '/register-international.html', '/register-national.html',
-        '/portal.html', '/attendance.html'
+        '/portal.html'
     ];
 
     const visitedTargets = new Set();
@@ -47,7 +47,7 @@ module.exports = async function runNavigationSpec({ page, baseUrl, results }) {
         const status = await page.evaluate(async (u) => (await fetch(u)).status, cleanUrl);
         assert.ok(status < 400, `Internal link "${target}" returned HTTP ${status}`);
     }
-    results.push({ id: 'NAV-01', page: 'All 14 public pages', element: 'All <a> anchors', scenario: `Verified ${visitedTargets.size} unique internal targets (<400) & external rel="noopener noreferrer"`, status: 'PASS' });
+    results.push({ id: 'NAV-01', page: 'All 13 public pages', element: 'All <a> anchors', scenario: `Verified ${visitedTargets.size} unique internal targets (<400) & external rel="noopener noreferrer"`, status: 'PASS' });
 
     // Non-existent API route returns clean JSON 404 without stack trace
     const nfRes = await page.evaluate(async () => {

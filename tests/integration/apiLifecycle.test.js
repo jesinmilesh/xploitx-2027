@@ -203,102 +203,23 @@ test('Full Security, Registration, Portal, OD Lifecycle, RBAC/MFA & Attendance I
         assert.equal(chk.teamName, undefined);
     });
 
-    await t.test('Admin MFA, RBAC authorization, Payment Verification & Protected Upload retrieval', async () => {
-        // Attendance manager blocked from admin endpoints
-        const attLogin = await (await fetch(`${baseUrl}/api/attendance/login`, {
+    await t.test('Separated Admin & Attendance routes return 404 while security guards remain active', async () => {
+        const adminAttempt = await fetch(`${baseUrl}/api/admin/data`);
+        assert.equal(adminAttempt.status, 404);
+
+        const attAttempt = await fetch(`${baseUrl}/api/attendance/login`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ username: 'test_attendance', password: 'TestAttend!Pass#2027' })
-        })).json();
-        assert.ok(attLogin.token);
-        const attAdminAttempt = await fetch(`${baseUrl}/api/admin/data`, {
-            headers: { Authorization: `Bearer ${attLogin.token}` }
         });
-        assert.equal(attAdminAttempt.status, 403);
+        assert.equal(attAttempt.status, 404);
 
-        // Super admin login requires MFA challenge -> TOTP verify
-        const step1 = await fetch(`${baseUrl}/api/admin/login`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ username: 'test_super_admin', password: 'TestAdmin!Pass#2027' })
-        });
-        assert.equal(step1.status, 202);
-        const challenge = await step1.json();
-        assert.equal(challenge.mfaRequired, true);
-        assert.ok(challenge.challengeToken);
-
-        const totpCode = generateTotpCode(mfaSecret);
-        const step2 = await fetch(`${baseUrl}/api/admin/mfa/verify`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ challengeToken: challenge.challengeToken, code: totpCode })
-        });
-        assert.equal(step2.status, 200);
-        const adminData = await step2.json();
-        superAdminToken = adminData.token;
-        assert.ok(superAdminToken);
-
-        // Fetch team details & check Same-as-Leader sync + protected proof fetch
-        const dataRes = await fetch(`${baseUrl}/api/admin/data?search[$ne]=hack`, {
-            headers: { Authorization: `Bearer ${superAdminToken}` }
-        });
-        assert.equal(dataRes.status, 200);
-        const dash = await dataRes.json();
-        const team = dash.teams.find((x) => x.team_id === registeredTeamId);
-        assert.ok(team);
-        assert.equal(team.members.length, 2);
-        assert.equal(team.members[1].college, 'Prathyusha Engineering College');
-        firstMemberId = team.members[0].id;
-        registeredProofPath = team.payment_proof;
-        assert.ok(registeredProofPath.startsWith('/uploads/'));
-
-        // Unauthenticated upload download rejected
-        const unauthProof = await fetch(`${baseUrl}${registeredProofPath}`);
-        assert.equal(unauthProof.status, 401);
-
-        // Query-string token attempt rejected (strict header/cookie auth only)
-        const queryTokenProof = await fetch(`${baseUrl}${registeredProofPath}?token=${encodeURIComponent(superAdminToken)}`);
-        assert.equal(queryTokenProof.status, 401);
-
-        // Authenticated admin fetches valid PNG proof via /uploads/:filename
-        const authProof = await fetch(`${baseUrl}${registeredProofPath}`, {
-            headers: { Authorization: `Bearer ${superAdminToken}` }
-        });
-        assert.equal(authProof.status, 200);
-        assert.equal(authProof.headers.get('content-type'), 'image/png');
-
-        // Ported /api/admin/payment-proof/:teamId endpoint works for Admin & rejects unauth
-        const unauthTeamProof = await fetch(`${baseUrl}/api/admin/payment-proof/${encodeURIComponent(registeredTeamId)}`);
-        assert.equal(unauthTeamProof.status, 401);
-        const authTeamProof = await fetch(`${baseUrl}/api/admin/payment-proof/${encodeURIComponent(registeredTeamId)}`, {
-            headers: { Authorization: `Bearer ${superAdminToken}` }
-        });
-        assert.equal(authTeamProof.status, 200);
-        assert.equal(authTeamProof.headers.get('content-type'), 'image/png');
-
-        // Unauthenticated raw .log file access blocked at security guard (403) while /api/admin/activity-log enforces Admin auth
+        // Unauthenticated raw .log file access blocked at security guard (403)
         const probeRawLog = await fetch(`${baseUrl}/admin_activity.log`);
         assert.equal(probeRawLog.status, 403);
-        const authLog = await fetch(`${baseUrl}/api/admin/activity-log`, {
-            headers: { Authorization: `Bearer ${superAdminToken}` }
-        });
-        assert.equal(authLog.status, 200);
-
-        // Verify payment
-        const verRes = await fetch(`${baseUrl}/api/admin/verify_payment`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                Authorization: `Bearer ${superAdminToken}`
-            },
-            body: JSON.stringify({ teamId: registeredTeamId })
-        });
-        assert.equal(verRes.status, 200);
-        const verData = await verRes.json();
-        assert.equal(verData.paymentVerified, true);
     });
 
-    await t.test('Team Portal OTP Login, Encrypted Comms, OD Approval, QR Verification & Auto-Revoke on Roster Edit', async () => {
+    await t.test('Team Portal OTP Login, Encrypted Comms, Change Request & Logout Token Revocation', async () => {
         const leaderEmail = 'leader.squad01@xploitx.test';
 
         // Passwordless login without OTP rejected
@@ -345,38 +266,7 @@ test('Full Security, Registration, Portal, OD Lifecycle, RBAC/MFA & Attendance I
         assert.equal(msgList.messages.length, 1);
         assert.equal(msgList.messages[0].message_text, 'Need arrival pass timing confirmation.');
 
-        // Request OD letter
-        const odReq = await fetch(`${baseUrl}/api/portal/od-letter/request`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${portalToken}` },
-            body: JSON.stringify({})
-        });
-        assert.equal(odReq.status, 201);
-        const odReqData = await odReq.json();
-        approvedOdRefId = odReqData.referenceId;
-
-        // Admin approves OD letter
-        const odApprove = await fetch(`${baseUrl}/api/admin/od-letters/${odReqData.requestId}/approve`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${superAdminToken}` },
-            body: JSON.stringify({})
-        });
-        assert.equal(odApprove.status, 200);
-
-        // Participant downloads real PDF binary
-        const pdfRes = await fetch(`${baseUrl}/api/portal/od-letter/download`, {
-            headers: { Authorization: `Bearer ${portalToken}` }
-        });
-        assert.equal(pdfRes.status, 200);
-        const pdfBytes = Buffer.from(await pdfRes.arrayBuffer());
-        assert.equal(pdfBytes.subarray(0, 5).toString('ascii'), '%PDF-');
-
-        // Public OD verification endpoint passes
-        const verOdRes = await (await fetch(`${baseUrl}/api/verify/od/${encodeURIComponent(approvedOdRefId)}`)).json();
-        assert.equal(verOdRes.valid, true);
-        assert.equal(verOdRes.status, 'APPROVED');
-
-        // Submit & approve ADD_MEMBER change request -> auto-revokes OD letter!
+        // Submit ADD_MEMBER change request
         const crRes = await fetch(`${baseUrl}/api/portal/change-requests`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${portalToken}` },
@@ -394,63 +284,8 @@ test('Full Security, Registration, Portal, OD Lifecycle, RBAC/MFA & Attendance I
             })
         });
         assert.equal(crRes.status, 201);
-        const crData = await crRes.json();
 
-        const crAppRes = await fetch(`${baseUrl}/api/admin/change-requests/${crData.requestId}/approve`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${superAdminToken}` },
-            body: JSON.stringify({})
-        });
-        assert.equal(crAppRes.status, 200);
-
-        // Verify OD letter is now automatically REVOKED and download blocked!
-        const postRevokeVerify = await (await fetch(`${baseUrl}/api/verify/od/${encodeURIComponent(approvedOdRefId)}`)).json();
-        assert.equal(postRevokeVerify.valid, false);
-        assert.equal(postRevokeVerify.status, 'REVOKED');
-
-        const postRevokeDownload = await fetch(`${baseUrl}/api/portal/od-letter/download`, {
-            headers: { Authorization: `Bearer ${portalToken}` }
-        });
-        assert.equal(postRevokeDownload.status, 403);
-    });
-
-    await t.test('Attendance Check-in, IDOR Prevention & Logout Token Revocation', async () => {
-        const attRes = await fetch(`${baseUrl}/api/attendance/login`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ username: 'test_attendance', password: 'TestAttend!Pass#2027' })
-        });
-        const attData = await attRes.json();
-        const attToken = attData.token;
-
-        // Cross-team IDOR toggle rejected cleanly
-        const idorRes = await fetch(`${baseUrl}/api/attendance/toggle_member`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${attToken}` },
-            body: JSON.stringify({ teamId: 'XCTF-26-9999', memberId: firstMemberId })
-        });
-        assert.equal(idorRes.status, 404);
-
-        // Valid check-in marks team leader present
-        const checkIn = await fetch(`${baseUrl}/api/attendance/toggle_member`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${attToken}` },
-            body: JSON.stringify({ teamId: registeredTeamId, memberId: firstMemberId, status: 'PRESENT' })
-        });
-        assert.equal(checkIn.status, 200);
-        const checkInData = await checkIn.json();
-        assert.equal(checkInData.memberStatus, 'PRESENT');
-
-        // Logout revokes tokens immediately across admin, portal, attendance
-        await fetch(`${baseUrl}/api/attendance/logout`, {
-            method: 'POST',
-            headers: { Authorization: `Bearer ${attToken}` }
-        });
-        const attAfterLogout = await fetch(`${baseUrl}/api/attendance/all`, {
-            headers: { Authorization: `Bearer ${attToken}` }
-        });
-        assert.equal(attAfterLogout.status, 401);
-
+        // Logout revokes portal token immediately
         await fetch(`${baseUrl}/api/portal/logout`, {
             method: 'POST',
             headers: { Authorization: `Bearer ${portalToken}` }
@@ -459,15 +294,6 @@ test('Full Security, Registration, Portal, OD Lifecycle, RBAC/MFA & Attendance I
             headers: { Authorization: `Bearer ${portalToken}` }
         });
         assert.equal(portalAfterLogout.status, 401);
-
-        await fetch(`${baseUrl}/api/admin/logout`, {
-            method: 'POST',
-            headers: { Authorization: `Bearer ${superAdminToken}` }
-        });
-        const adminAfterLogout = await fetch(`${baseUrl}/api/admin/data`, {
-            headers: { Authorization: `Bearer ${superAdminToken}` }
-        });
-        assert.equal(adminAfterLogout.status, 401);
     });
 
     await t.test('International Interest submission persists and enforces uniqueness', async () => {
