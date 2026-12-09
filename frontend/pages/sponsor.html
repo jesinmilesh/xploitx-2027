@@ -360,10 +360,15 @@
             <p class="hidden text-xs text-red-600 font-medium mt-1" data-error-for="sponsor-consent"></p>
           </div>
 
-          <button id="sponsor-submit-btn" type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-xGreen hover:bg-xGreenDark text-slate-950 font-extrabold text-sm shadow-md transition inline-flex items-center justify-center gap-2">
-            <i class="fas fa-paper-plane"></i>
-            <span>SUBMIT SPONSORSHIP INQUIRY</span>
-          </button>
+          <div class="space-y-2">
+            <button id="sponsor-submit-btn" type="submit" disabled aria-disabled="true" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-slate-200 text-slate-500 font-extrabold text-sm shadow-sm transition inline-flex items-center justify-center gap-2 cursor-not-allowed opacity-80">
+              <i class="fas fa-lock" id="sponsor-submit-icon"></i>
+              <span id="sponsor-submit-label">COMPLETE ALL REQUIRED FIELDS TO UNLOCK</span>
+            </button>
+            <p id="sponsor-lock-hint" class="text-[11px] font-mono text-slate-500">
+              Button unlocks automatically once all required details, security CAPTCHA, and consent are completed.
+            </p>
+          </div>
         </form>
 
         <div id="sponsor-success-box" class="hidden p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">

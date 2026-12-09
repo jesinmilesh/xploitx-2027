@@ -73,99 +73,94 @@
             if (captchaTokenEl) captchaTokenEl.value = data.token;
             if (captchaPromptEl) captchaPromptEl.textContent = data.question;
             if (captchaAnswerEl) captchaAnswerEl.value = '';
+            updateSubmitButtonState();
         } catch {
             if (captchaPromptEl) captchaPromptEl.textContent = 'Connection error. Click refresh to retry.';
+            updateSubmitButtonState();
         }
     }
 
-    function validateField(fieldId) {
+    function validateField(fieldId, { silent = false } = {}) {
         const el = document.getElementById(fieldId);
         if (!el) return true;
         const val = String(el.value || '').trim();
+        let errorMsg = '';
 
         switch (fieldId) {
             case 'sponsor-company':
                 if (val.length < 2 || val.length > 120) {
-                    setFieldError(fieldId, 'Please enter a valid company or organization name (2–120 characters).');
-                    return false;
+                    errorMsg = 'Please enter a valid company or organization name (2–120 characters).';
                 }
                 break;
             case 'sponsor-website':
                 if (val && !URL_RX.test(val)) {
-                    setFieldError(fieldId, 'Website must be a valid URL starting with http:// or https://.');
-                    return false;
+                    errorMsg = 'Website must be a valid URL starting with http:// or https://.';
                 }
                 break;
             case 'sponsor-contact':
                 if (val.length < 2 || val.length > 100 || !/^[a-zA-Z\s.'-]+$/.test(val)) {
-                    setFieldError(fieldId, 'Please enter a valid contact person name (letters, spaces, dots, hyphens).');
-                    return false;
+                    errorMsg = 'Please enter a valid contact person name (letters, spaces, dots, hyphens).';
                 }
                 break;
             case 'sponsor-designation':
                 if (val.length < 2 || val.length > 100) {
-                    setFieldError(fieldId, 'Please enter your designation or role.');
-                    return false;
+                    errorMsg = 'Please enter your designation or role.';
                 }
                 break;
             case 'sponsor-email':
                 if (!EMAIL_RX.test(val)) {
-                    setFieldError(fieldId, 'Please enter a valid official email address.');
-                    return false;
+                    errorMsg = 'Please enter a valid official email address.';
                 }
                 break;
             case 'sponsor-phone': {
                 const digits = val.replace(/\D/g, '');
                 if (!PHONE_RX.test(val) || digits.length < 7) {
-                    setFieldError(fieldId, 'Please enter a valid phone / WhatsApp number (at least 7 digits).');
-                    return false;
+                    errorMsg = 'Please enter a valid phone / WhatsApp number (at least 7 digits).';
                 }
                 break;
             }
             case 'sponsor-industry':
                 if (!val) {
-                    setFieldError(fieldId, 'Please select your industry or sector.');
-                    return false;
+                    errorMsg = 'Please select your industry or sector.';
                 }
                 break;
             case 'sponsor-tier':
                 if (!val) {
-                    setFieldError(fieldId, 'Please select a preferred sponsorship tier.');
-                    return false;
+                    errorMsg = 'Please select a preferred sponsorship tier.';
                 }
                 break;
             case 'sponsor-amount':
                 if (val !== '' && (Number.isNaN(Number(val)) || Number(val) < 0)) {
-                    setFieldError(fieldId, 'Estimated sponsorship amount cannot be negative.');
-                    return false;
+                    errorMsg = 'Estimated sponsorship amount cannot be negative.';
                 }
                 break;
             case 'sponsor-location':
                 if (val.length < 2 || val.length > 120) {
-                    setFieldError(fieldId, 'Please enter your city and country.');
-                    return false;
+                    errorMsg = 'Please enter your city and country.';
                 }
                 break;
             case 'sponsor-notes':
                 if (val.length > 1500) {
-                    setFieldError(fieldId, 'Notes cannot exceed 1500 characters.');
-                    return false;
+                    errorMsg = 'Notes cannot exceed 1500 characters.';
                 }
                 break;
             case 'sponsor-captcha-answer':
                 if (!/^-?\d{1,4}$/.test(val)) {
-                    setFieldError(fieldId, 'Please enter the numeric answer to the security verification.');
-                    return false;
+                    errorMsg = 'Please enter the numeric answer to the security verification.';
                 }
                 break;
             case 'sponsor-consent':
                 if (!el.checked) {
-                    setFieldError(fieldId, 'Please confirm that our sponsorship team may contact you.');
-                    return false;
+                    errorMsg = 'Please confirm that our sponsorship team may contact you.';
                 }
                 break;
             default:
                 break;
+        }
+
+        if (errorMsg) {
+            if (!silent) setFieldError(fieldId, errorMsg);
+            return false;
         }
         setFieldError(fieldId, '');
         return true;
@@ -187,11 +182,53 @@
         'sponsor-consent'
     ];
 
+    const lockHintEl = document.getElementById('sponsor-lock-hint');
+
+    function isFormReady() {
+        if (!captchaTokenEl || !captchaTokenEl.value) return false;
+        return fieldIds.every((fid) => validateField(fid, { silent: true }));
+    }
+
+    function updateSubmitButtonState() {
+        if (!submitBtn) return;
+        const ready = isFormReady();
+        submitBtn.disabled = !ready;
+        if (ready) {
+            submitBtn.removeAttribute('aria-disabled');
+            submitBtn.className = 'w-full sm:w-auto px-8 py-3.5 rounded-xl bg-xGreen hover:bg-xGreenDark text-slate-950 font-extrabold text-sm shadow-md transition inline-flex items-center justify-center gap-2 cursor-pointer';
+            submitBtn.innerHTML = '<i class="fas fa-paper-plane" id="sponsor-submit-icon"></i><span id="sponsor-submit-label">SUBMIT SPONSORSHIP INQUIRY</span>';
+            if (lockHintEl) {
+                lockHintEl.textContent = 'All required fields verified — ready to submit.';
+                lockHintEl.className = 'text-[11px] font-mono text-emerald-700 font-semibold';
+            }
+        } else {
+            submitBtn.setAttribute('aria-disabled', 'true');
+            submitBtn.className = 'w-full sm:w-auto px-8 py-3.5 rounded-xl bg-slate-200 text-slate-500 font-extrabold text-sm shadow-sm transition inline-flex items-center justify-center gap-2 cursor-not-allowed opacity-80';
+            submitBtn.innerHTML = '<i class="fas fa-lock" id="sponsor-submit-icon"></i><span id="sponsor-submit-label">COMPLETE ALL REQUIRED FIELDS TO UNLOCK</span>';
+            if (lockHintEl) {
+                lockHintEl.textContent = 'Button unlocks automatically once all required details, security CAPTCHA, and consent are completed.';
+                lockHintEl.className = 'text-[11px] font-mono text-slate-500';
+            }
+        }
+    }
+
     fieldIds.forEach((fid) => {
         const el = document.getElementById(fid);
         if (!el) return;
-        const evt = el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'blur';
-        el.addEventListener(evt, () => validateField(fid));
+        if (el.type === 'checkbox' || el.tagName === 'SELECT') {
+            el.addEventListener('change', () => {
+                validateField(fid);
+                updateSubmitButtonState();
+            });
+        } else {
+            el.addEventListener('blur', () => {
+                validateField(fid);
+                updateSubmitButtonState();
+            });
+            el.addEventListener('input', () => {
+                updateSubmitButtonState();
+            });
+        }
     });
 
     // Quick-select buttons on tier cards
@@ -202,6 +239,7 @@
             if (selectEl && tier) {
                 selectEl.value = tier;
                 setFieldError('sponsor-tier', '');
+                updateSubmitButtonState();
             }
             form.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
@@ -275,10 +313,7 @@
         } catch {
             showGlobalError('Network error while submitting sponsorship inquiry. Please try again.');
         } finally {
-            if (submitBtn) {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalBtnHtml;
-            }
+            updateSubmitButtonState();
         }
     });
 
