@@ -19,7 +19,7 @@
 
     const EMAIL_RX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     const URL_RX = /^https?:\/\/[a-z0-9.-]+\.[a-z]{2,}(?:\/.*)?$/i;
-    const PHONE_RX = /^\+?[0-9\s\-()]{7,20}$/;
+    const PHONE_RX = /^\d{10}$/;
 
     function setFieldError(fieldId, msg) {
         const input = document.getElementById(fieldId);
@@ -113,9 +113,8 @@
                 }
                 break;
             case 'sponsor-phone': {
-                const digits = val.replace(/\D/g, '');
-                if (!PHONE_RX.test(val) || digits.length < 7) {
-                    errorMsg = 'Please enter a valid phone / WhatsApp number (at least 7 digits).';
+                if (!PHONE_RX.test(val)) {
+                    errorMsg = 'Please enter a valid 10-digit phone / WhatsApp number.';
                 }
                 break;
             }
@@ -226,6 +225,10 @@
                 updateSubmitButtonState();
             });
             el.addEventListener('input', () => {
+                if (fid === 'sponsor-phone') {
+                    const digitsOnly = el.value.replace(/\D/g, '').slice(0, 10);
+                    if (el.value !== digitsOnly) el.value = digitsOnly;
+                }
                 updateSubmitButtonState();
             });
         }

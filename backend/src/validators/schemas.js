@@ -188,9 +188,9 @@ const sponsorInquirySchema = z.object({
     email: z.string().transform((v) => normalizeWhitespace(v).toLowerCase()).refine(isValidEmail, {
         message: 'Valid official email address is required.'
     }),
-    phone: z.string().transform((v) => normalizeWhitespace(v)).refine(
-        (v) => /^\+?[0-9\s\-()]{7,20}$/.test(v) && v.replace(/\D/g, '').length >= 7,
-        { message: 'Valid phone / WhatsApp number is required.' }
+    phone: z.string().transform((v) => normalizeWhitespace(v).replace(/\D/g, '')).refine(
+        (v) => /^\d{10}$/.test(v),
+        { message: 'Valid 10-digit phone / WhatsApp number is required.' }
     ),
     industryCategory: cleanNonEmptyString(2, 80, 'Industry / sector'),
     sponsorshipTier: z.enum([
