@@ -1,6 +1,6 @@
 # XPLOITX INTERNATIONAL 2027 — Cybersecurity CTF & Hackathon Platform
 
-> **Official Event Platform for XPLOITX INTERNATIONAL 2027** (`15 - 16 February 2027`)  
+> **Official Event Platform for XPLOITX INTERNATIONAL 2027** (`10 - 11 February 2027`)  
 > Hosted by the **Department of Cyber Security**, **Prathyusha Engineering College (Autonomous)**, Tiruvallur, Tamil Nadu, India.
 
 ---

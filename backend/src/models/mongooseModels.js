@@ -254,6 +254,25 @@ const internationalInterestSchema = new mongoose.Schema({
     created_at: { type: Date, default: Date.now }
 });
 
+const sponsorInquirySchema = new mongoose.Schema({
+    inquiry_id: { type: String, unique: true, required: true, index: true },
+    company_name: { type: String, required: true },
+    company_name_lower: { type: String, required: true, index: true },
+    website: { type: String, default: '' },
+    contact_person: { type: String, required: true },
+    designation: { type: String, required: true },
+    email: { type: String, required: true },
+    email_lower: { type: String, unique: true, required: true, index: true },
+    phone: { type: String, required: true },
+    industry_category: { type: String, required: true },
+    sponsorship_tier: { type: String, required: true },
+    estimated_amount: { type: Number, default: 0 },
+    location: { type: String, required: true },
+    notes: { type: String, default: '' },
+    status: { type: String, default: 'NEW', index: true },
+    created_at: { type: Date, default: Date.now, index: true }
+});
+
 const Team = mongoose.models.Team || mongoose.model('Team', teamSchema);
 const Member = mongoose.models.Member || mongoose.model('Member', memberSchema);
 const Attendance = mongoose.models.Attendance || mongoose.model('Attendance', attendanceSchema);
@@ -274,6 +293,7 @@ const AdminUser = mongoose.models.AdminUser || mongoose.model('AdminUser', admin
 const PaymentProofBlob = mongoose.models.PaymentProofBlob || mongoose.model('PaymentProofBlob', paymentProofBlobSchema);
 const UsedCaptcha = mongoose.models.UsedCaptcha || mongoose.model('UsedCaptcha', usedCaptchaSchema);
 const InternationalInterest = mongoose.models.InternationalInterest || mongoose.model('InternationalInterest', internationalInterestSchema);
+const SponsorInquiry = mongoose.models.SponsorInquiry || mongoose.model('SponsorInquiry', sponsorInquirySchema);
 
 module.exports = {
     Team,
@@ -295,5 +315,6 @@ module.exports = {
     AdminUser,
     PaymentProofBlob,
     UsedCaptcha,
-    InternationalInterest
+    InternationalInterest,
+    SponsorInquiry
 };

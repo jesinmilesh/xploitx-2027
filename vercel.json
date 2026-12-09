@@ -103,6 +103,10 @@
     { "source": "/prizes.html", "destination": "/pages/prizes.html" },
     { "source": "/faq", "destination": "/pages/faq.html" },
     { "source": "/faq.html", "destination": "/pages/faq.html" },
+    { "source": "/sponsor", "destination": "/pages/sponsor.html" },
+    { "source": "/sponsor.html", "destination": "/pages/sponsor.html" },
+    { "source": "/sponsors", "destination": "/pages/sponsor.html" },
+    { "source": "/sponsors.html", "destination": "/pages/sponsor.html" },
     { "source": "/tracks/(.*)", "destination": "/assets/tracks/$1" },
     { "source": "/gallery/(.*)", "destination": "/assets/gallery/$1" }
   ]

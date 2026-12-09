@@ -292,6 +292,75 @@
       }
     }
 
+    /* Mobile Infinite Scrolling Marquee for Challenge Tracks & Five Phases (matches Community Partners) */
+    .mobile-marquee-dup {
+      display: none;
+    }
+    @media (max-width: 639px) {
+      .mobile-marquee-wrap {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        padding: 8px 0 12px;
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      }
+      .mobile-marquee-track {
+        display: flex;
+        width: max-content;
+        animation: communityPartnerScroll 30s linear infinite;
+        will-change: transform;
+      }
+      .mobile-marquee-phases .mobile-marquee-track {
+        animation-duration: 24s;
+      }
+      .mobile-marquee-wrap:hover .mobile-marquee-track,
+      .mobile-marquee-wrap:active .mobile-marquee-track {
+        animation-play-state: paused;
+      }
+      .mobile-marquee-group,
+      .mobile-marquee-dup {
+        display: flex !important;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: 16px;
+        padding-right: 16px;
+        flex-shrink: 0;
+      }
+      .mobile-marquee-tracks .tilt-card {
+        width: 248px;
+        min-height: 176px;
+        flex-shrink: 0;
+      }
+      .mobile-marquee-phases .tilt-card {
+        width: 210px;
+        min-height: 148px;
+        flex-shrink: 0;
+      }
+    }
+    @media (max-width: 639px) and (prefers-reduced-motion: reduce) {
+      .mobile-marquee-wrap {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .mobile-marquee-track {
+        animation: none;
+        width: 100%;
+      }
+      .mobile-marquee-group {
+        display: grid !important;
+        width: 100%;
+        padding-right: 0;
+      }
+      .mobile-marquee-tracks .tilt-card,
+      .mobile-marquee-phases .tilt-card {
+        width: auto;
+      }
+      .mobile-marquee-dup {
+        display: none !important;
+      }
+    }
+
     /* Angled Cyber Window on Right Side of Challenge Track Cards */
     .cyber-window-clip {
       clip-path: polygon(28% 0%, 100% 0%, 100% 100%, 0% 100%);
@@ -969,8 +1038,10 @@
       </a>
     </div>
 
-    <!-- 8 Challenge Cards Grid (2 Rows of 4) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <!-- 8 Challenge Cards Grid (2 Rows of 4 on Desktop/Tablet, Marquee on Mobile) -->
+    <div class="mobile-marquee-wrap mobile-marquee-tracks" data-mobile-marquee>
+      <div class="mobile-marquee-track">
+        <div class="mobile-marquee-group grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       
       <!-- 1. WEB -->
       <div onclick="openTrackModal('Web Exploitation')" data-tilt class="tilt-card cursor-pointer group relative bg-white rounded-2xl border border-slate-200/90 shadow-[0_8px_25px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_38px_rgba(0,230,118,0.16)] hover:border-emerald-400/70 overflow-hidden min-h-[184px] h-full p-5 flex flex-col justify-between">
@@ -1155,6 +1226,8 @@
         </div>
       </div>
 
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1173,8 +1246,10 @@
       Progress through five carefully designed phases with increasing difficulty, culminating in the final release before the event closes.
     </p>
 
-    <!-- 5 Horizontal Phase Cards with Chevron Connectors -->
-    <div class="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-5 gap-4 relative items-stretch">
+    <!-- 5 Horizontal Phase Cards with Chevron Connectors (Marquee on Mobile) -->
+    <div class="mobile-marquee-wrap mobile-marquee-phases" data-mobile-marquee>
+      <div class="mobile-marquee-track">
+        <div class="mobile-marquee-group grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-5 gap-4 relative items-stretch">
       
       <!-- Phase 01 -->
       <div data-tilt class="tilt-card relative bg-white rounded-2xl border border-slate-200/90 phase-bracket-green shadow-[0_8px_24px_rgba(15,23,42,0.04)] p-5 flex flex-col justify-between">
@@ -1271,6 +1346,8 @@
         </div>
       </div>
 
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1348,10 +1425,16 @@
           Cybersecurity communities powering outreach and collaboration for XPLOITX 2027.
         </p>
       </div>
-      <a href="/about.html#community-partners" class="inline-flex items-center gap-1.5 font-semibold text-sm text-blue-700 hover:text-blue-900 transition group shrink-0">
-        <span>View Partners</span>
-        <span class="group-hover:translate-x-1 transition-transform">→</span>
-      </a>
+      <div class="flex items-center gap-4 shrink-0">
+        <a href="/sponsor.html" class="inline-flex items-center gap-1.5 font-semibold text-sm text-emerald-700 hover:text-emerald-900 transition group">
+          <span>Become a Sponsor</span>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </a>
+        <a href="/about.html#community-partners" class="inline-flex items-center gap-1.5 font-semibold text-sm text-blue-700 hover:text-blue-900 transition group">
+          <span>View Partners</span>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </a>
+      </div>
     </div>
 
     <div class="community-marquee-wrap" aria-label="Community Partners">
@@ -1442,6 +1525,7 @@
             <li><a href="/challenges.html">Challenges</a></li>
             <li><a href="/schedule.html">Schedule</a></li>
             <li><a href="/rules.html">Rulebook</a></li>
+            <li><a href="/sponsor.html">Become a Sponsor</a></li>
           </ul>
         </div>
 

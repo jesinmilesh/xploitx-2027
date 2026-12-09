@@ -177,6 +177,40 @@ const internationalInterestSchema = z.object({
     roleType: z.enum(['Student', 'Researcher', 'Professional', 'Other']).optional().default('Student')
 });
 
+const sponsorInquirySchema = z.object({
+    companyName: cleanNonEmptyString(2, 120, 'Company / Organization name'),
+    website: z.string().optional().transform((v) => normalizeWhitespace(v || '')).refine(
+        (v) => !v || /^https?:\/\/[a-z0-9.-]+\.[a-z]{2,}(?:\/.*)?$/i.test(v),
+        { message: 'Company website must start with http:// or https://.' }
+    ),
+    contactPerson: safeHumanName('Contact person name'),
+    designation: cleanNonEmptyString(2, 100, 'Designation'),
+    email: z.string().transform((v) => normalizeWhitespace(v).toLowerCase()).refine(isValidEmail, {
+        message: 'Valid official email address is required.'
+    }),
+    phone: z.string().transform((v) => normalizeWhitespace(v)).refine(
+        (v) => /^\+?[0-9\s\-()]{7,20}$/.test(v) && v.replace(/\D/g, '').length >= 7,
+        { message: 'Valid phone / WhatsApp number is required.' }
+    ),
+    industryCategory: cleanNonEmptyString(2, 80, 'Industry / sector'),
+    sponsorshipTier: z.enum([
+        'Title Sponsor',
+        'Platinum Sponsor',
+        'Gold Sponsor',
+        'Silver Sponsor',
+        'Track Partner',
+        'Community Partner',
+        'In-Kind / Swag Partner'
+    ]),
+    estimatedAmount: z.coerce.number().min(0).max(100000000).optional().default(0),
+    location: cleanNonEmptyString(2, 120, 'City & Country'),
+    notes: z.string().max(1500, 'Notes cannot exceed 1500 characters.').optional().transform((v) => (v ? v.trim() : '')),
+    captchaToken: cleanNonEmptyString(10, 2000, 'CAPTCHA token'),
+    captchaAnswer: z.string().transform((v) => normalizeWhitespace(v)).refine((v) => /^-?\d{1,4}$/.test(v), {
+        message: 'Valid security CAPTCHA answer is required.'
+    })
+});
+
 const createOperatorSchema = z.object({
     username: cleanNonEmptyString(3, 48, 'Username').refine((v) => /^[a-zA-Z0-9 _.-]+$/.test(v), {
         message: 'Username contains invalid characters.'
@@ -214,6 +248,7 @@ module.exports = {
     teamMessageSchema,
     announcementSchema,
     internationalInterestSchema,
+    sponsorInquirySchema,
     createOperatorSchema,
     validateUtrFormat
 };

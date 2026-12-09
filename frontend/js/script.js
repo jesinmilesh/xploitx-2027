@@ -30,6 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initSwissCrosshairs();
     init3DTiltCards();
     initLogoIntroTriggers();
+    initMobileSectionMarquees();
     initVisitorCounter();
 });
 
@@ -2003,6 +2004,22 @@ function initXploitxMotionSuite() {
     initThreeMotionBackdrop();
     init3DProfileCards();
     initScrollMotionGraphics();
+}
+
+function initMobileSectionMarquees() {
+    if (typeof document === 'undefined') return;
+    document.querySelectorAll('[data-mobile-marquee]').forEach((wrap) => {
+        const track = wrap.querySelector('.mobile-marquee-track');
+        const group = wrap.querySelector('.mobile-marquee-group');
+        if (!track || !group || wrap.querySelector('.mobile-marquee-dup')) return;
+        const dup = group.cloneNode(true);
+        dup.classList.remove('mobile-marquee-group', 'grid');
+        dup.classList.add('mobile-marquee-dup');
+        dup.setAttribute('aria-hidden', 'true');
+        dup.querySelectorAll('[data-tilt]').forEach((el) => el.removeAttribute('data-tilt'));
+        dup.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+        track.appendChild(dup);
+    });
 }
 
 async function initVisitorCounter() {

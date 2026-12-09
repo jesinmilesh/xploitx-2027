@@ -27,6 +27,7 @@ const { ROLES } = require('../../../shared/constants');
 const healthController = require('../controllers/healthController');
 const otpController = require('../controllers/otpController');
 const registrationController = require('../controllers/registrationController');
+const sponsorController = require('../controllers/sponsorController');
 const portalController = require('../controllers/portalController');
 const odController = require('../controllers/odController');
 const adminController = require('../controllers/adminController');
@@ -69,6 +70,7 @@ function createRouter() {
         [['/gallery', '/gallery.html'], 'pages/gallery.html'],
         [['/prizes', '/prizes.html'], 'pages/prizes.html'],
         [['/faq', '/faq.html'], 'pages/faq.html'],
+        [['/sponsor', '/sponsor.html', '/sponsors', '/sponsors.html'], 'pages/sponsor.html'],
         [['/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d', '/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d.html'], 'pages/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d.html']
     ];
     for (const [routes, relPath] of pageMappings) {
@@ -103,6 +105,7 @@ function createRouter() {
     router.delete('/api/registration/draft/:token', registrationController.deleteDraftHandler);
 
     router.post('/api/international/interest', registrationLimiter, registrationController.registerInternationalInterest);
+    router.post('/api/sponsors/inquiry', registrationLimiter, sponsorController.submitSponsorInquiry);
 
     // ==========================================
     // OTP, CAPTCHA & REGISTRATION WIZARD
