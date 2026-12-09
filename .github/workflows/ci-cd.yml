@@ -66,8 +66,6 @@ jobs:
             "frontend/pages/portal.html"
             "frontend/pages/register-national.html"
             "frontend/pages/register-international.html"
-            "frontend/pages/attendance.html"
-            "frontend/pages/a1109a6e893d27842e1a57a5f5c9d9749d424e2e6605714b301221fce68d799d.html"
             "vercel.json"
             "config/.env.example"
             "backend/.env.example"

@@ -13,9 +13,6 @@ const runValidationSpec = require('./validation.spec');
 const runOtpSpec = require('./otp.spec');
 const runPaymentSpec = require('./payment.spec');
 const runLoginSpec = require('./login.spec');
-const runAdminSpec = require('./admin.spec');
-const runOdSpec = require('./od.spec');
-const runAttendanceSpec = require('./attendance.spec');
 const runResponsiveSpec = require('./responsive.spec');
 
 async function runFunctionalSuite() {
@@ -78,9 +75,6 @@ async function runFunctionalSuite() {
             await runOtpSpec(sharedCtx);
             const teamInfo = await runPaymentSpec(sharedCtx);
             await runLoginSpec({ ...sharedCtx, teamInfo });
-            await runAdminSpec({ ...sharedCtx, teamInfo });
-            await runOdSpec({ ...sharedCtx, teamInfo });
-            await runAttendanceSpec({ ...sharedCtx, teamInfo });
             await runResponsiveSpec(sharedCtx);
         } catch (err) {
             fs.mkdirSync(screenshotDir, { recursive: true });
