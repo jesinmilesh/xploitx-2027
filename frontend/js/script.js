@@ -14,7 +14,7 @@ const EVENT_CONFIG = {
     registrationLink: "/register.html",
     teamSize: "1 - 4 Members",
     prizePool: "TBA Upon Formal Sponsor Ratification",
-    registrationFee: "Free Proposed (Pending Administrative Approval)"
+    registrationFee: "₹150 / Participant (National Offline)"
 };
 
 document.addEventListener('DOMContentLoaded', () => {

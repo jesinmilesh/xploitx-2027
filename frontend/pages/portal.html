@@ -857,11 +857,15 @@
                     <span id="stat-reg-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Complete</span>
                   </div>
 
-                  <div class="space-y-1">
+                  <div class="space-y-1.5">
                     <div id="stat-reg-title" class="text-lg font-bold text-slate-900">Registration Complete</div>
                     <p id="stat-reg-desc" class="text-xs text-slate-500 leading-relaxed">
                       Your team registration is verified for XPLOITX 2027.
                     </p>
+                    <div class="pt-1 flex items-center gap-2 text-xs font-mono">
+                      <span class="text-slate-500">Registration Fee:</span>
+                      <span id="stat-reg-fee" class="font-bold text-slate-900">₹150</span>
+                    </div>
                   </div>
                 </div>
 
@@ -1394,11 +1398,11 @@
         </button>
       </div>
 
-      <!-- Free Member Addition Card -->
+      <!-- Squad Addition Fee Summary Card -->
       <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2.5">
         <div class="flex items-center justify-between text-xs font-bold text-slate-800 uppercase tracking-wider pb-1.5 border-b border-slate-200">
           <span class="flex items-center gap-1.5"><i class="fas fa-users-gear text-emerald-600"></i> Squad Expansion</span>
-          <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded text-[10px] font-bold">100% Free</span>
+          <span class="text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded text-[10px] font-bold" id="add-summary-fee-rate">₹150 / Member</span>
         </div>
 
         <div class="grid grid-cols-3 gap-2 text-xs">
@@ -1407,17 +1411,17 @@
             <div class="font-bold text-slate-900 mt-0.5" id="add-summary-current-size">1 member</div>
           </div>
           <div class="bg-white p-2 rounded-lg border border-slate-200/80">
-            <div class="text-[10px] text-slate-500 uppercase">Adding</div>
-            <div class="font-bold text-slate-900 mt-0.5">+1 member</div>
+            <div class="text-[10px] text-slate-500 uppercase">Remaining</div>
+            <div class="font-bold text-slate-900 mt-0.5" id="add-summary-remaining-slots">2 slots left</div>
           </div>
           <div class="bg-white p-2 rounded-lg border border-slate-200/80">
             <div class="text-[10px] text-slate-500 uppercase">Registration Fee</div>
-            <div class="font-bold text-emerald-700 mt-0.5">Free (₹0)</div>
+            <div class="font-bold text-emerald-700 mt-0.5" id="add-summary-total-payable">₹150</div>
           </div>
         </div>
 
-        <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
-          <i class="fas fa-check-circle text-emerald-600 mr-1"></i> Registration and squad member additions are direct and free.
+        <div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
+          <i class="fas fa-indian-rupee-sign text-amber-700 mr-1"></i> Standard National registration fee is <strong>₹150 per additional member</strong>, subject to organizer verification.
         </div>
       </div>
 
@@ -1478,7 +1482,11 @@
           </div>
         </div>
 
-        <input type="hidden" id="add-mem-utr" value="DIRECT_FREE_MEMBER" />
+        <div>
+          <label class="block text-[11px] font-bold uppercase text-slate-700 mb-1">UPI Transaction / Payment Reference ID (if paid)</label>
+          <input aria-label="Payment UTR Reference" type="text" id="add-mem-utr" maxlength="64" placeholder="e.g. 12-digit UPI Ref / UTR (optional if settling with organizers)"
+            class="w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 font-mono" />
+        </div>
 
         <!-- National Offline Technical Readiness Confirmation for Newly Added Participant -->
         <div id="add-mem-tech-readiness-box" class="p-3.5 rounded-xl bg-slate-50 border border-slate-300 space-y-2.5 hidden">
@@ -2521,7 +2529,7 @@
       submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-1"></i> Submitting...';
 
       const utrEl = document.getElementById('add-mem-utr');
-      const utr = (utrEl && utrEl.value ? utrEl.value.trim() : '') || 'DIRECT_FREE_MEMBER';
+      const utr = (utrEl && utrEl.value ? utrEl.value.trim() : '') || 'PENDING_VERIFICATION';
 
       const isTeamOffline = state.team && (
         (state.team.participation_type || '').toLowerCase() === 'offline' ||
@@ -3332,17 +3340,29 @@
       const regBadge = document.getElementById('stat-reg-badge');
       const regTitle = document.getElementById('stat-reg-title');
       const regDesc = document.getElementById('stat-reg-desc');
+      const regFeeEl = document.getElementById('stat-reg-fee');
+      const totalFeeInr = Number(team.amount_inr || (memberCount * (state.feePerMember || 150)));
+      if (regFeeEl) {
+        regFeeEl.textContent = `₹${totalFeeInr.toLocaleString('en-IN')} (${memberCount} × ₹${state.feePerMember || 150})`;
+      }
       if (regBadge && regTitle && regDesc) {
         if (isVerified) {
           regBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
           regBadge.textContent = 'Complete';
           regTitle.textContent = 'Registration Complete';
-          regDesc.textContent = 'Your team registration is verified for XPLOITX 2027.';
+          regDesc.textContent = 'Your team registration and fee payment are verified for XPLOITX 2027.';
+        } else if (team.payment_verified === -1) {
+          regBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200';
+          regBadge.textContent = 'Rejected';
+          regTitle.textContent = 'Payment Rejected';
+          regDesc.textContent = team.rejection_reason
+            ? `Payment verification rejected: ${team.rejection_reason}`
+            : 'Your payment claim was rejected. Please contact the organizers.';
         } else {
           regBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200';
           regBadge.textContent = 'Verification Pending';
           regTitle.textContent = 'Verification Pending';
-          regDesc.textContent = 'Your team registration is awaiting verification by the organizers.';
+          regDesc.textContent = 'Your team registration is awaiting payment verification by the organizers.';
         }
       }
 

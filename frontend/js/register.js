@@ -36,7 +36,9 @@
         ? window.crypto.randomUUID()
         : `reg_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
 
-    const API_BASE_URL = window.location.origin;
+    const API_BASE_URL = (window.XPLOITX_CONFIG && window.XPLOITX_CONFIG.API_BASE_URL)
+        ? String(window.XPLOITX_CONFIG.API_BASE_URL).replace(/\/+$/, '')
+        : window.location.origin;
 
     // Authoritative Package Pricing (Matches server-side authority)
     const NATIONAL_PACKAGE_PRICING = {
@@ -1365,7 +1367,7 @@
                 if (document.getElementById('conf-team-name')) document.getElementById('conf-team-name').textContent = data.teamName || document.getElementById('teamName')?.value.trim();
                 if (document.getElementById('conf-team-members')) document.getElementById('conf-team-members').textContent = `${data.memberCount || membersPayload.length} Operative${membersPayload.length > 1 ? 's' : ''}`;
                 if (document.getElementById('conf-amount-paid')) document.getElementById('conf-amount-paid').textContent = `₹${data.amountInr !== undefined ? data.amountInr : totalFee}`;
-                if (document.getElementById('conf-portal-link')) document.getElementById('conf-portal-link').href = `portal.html?teamId=${encodeURIComponent(data.teamId)}`;
+                if (document.getElementById('conf-portal-link')) document.getElementById('conf-portal-link').href = `/portal.html?teamId=${encodeURIComponent(data.teamId)}`;
 
                 if (document.getElementById('stage4-captcha-box')) {
                     document.getElementById('stage4-captcha-box').classList.add('hidden');

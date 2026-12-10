@@ -582,6 +582,12 @@
               </div>
 
               <!-- Terms Scrollable Container -->
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-mono text-slate-500">Scroll to the bottom of the terms to unlock the acceptance checkbox:</span>
+                <button type="button" onclick="const box=document.getElementById('terms-scroll-box'); if(box){ box.scrollTop=box.scrollHeight; handleTermsScroll(box); }" class="text-[11px] font-mono font-bold text-blue-700 hover:text-blue-900 underline cursor-pointer shrink-0">
+                  Jump to Bottom ↓
+                </button>
+              </div>
               <div class="terms-scroll-wrapper">
                 <div class="terms-scroll-box" id="terms-scroll-box" onscroll="handleTermsScroll(this)">
                   <div class="mb-3 pb-2 border-b border-slate-200">
@@ -981,7 +987,7 @@
                     </div>
                     <div class="text-right">
                       <span class="text-2xl sm:text-3xl font-black text-emerald-600 font-mono tracking-tight" id="rev-total-fee">₹300</span>
-                      <span class="text-[10px] text-emerald-700 block uppercase font-bold tracking-wider">Includes Meals &amp; OD</span>
+                      <span class="text-[10px] text-emerald-700 block uppercase font-bold tracking-wider">Includes Arena Access &amp; OD</span>
                     </div>
                   </div>
 

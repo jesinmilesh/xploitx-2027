@@ -36,7 +36,7 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      - name: Verify Syntax, Vercel Routes, Assets, Secret Scan & App Entry
+      - name: Verify Syntax, Docker Config, Assets, Secret Scan & App Entry
         run: npm run build
 
       - name: Security Vulnerability Audit (High/Critical Gate)
@@ -66,7 +66,9 @@ jobs:
             "frontend/pages/portal.html"
             "frontend/pages/register-national.html"
             "frontend/pages/register-international.html"
-            "vercel.json"
+            "Dockerfile"
+            ".dockerignore"
+            "docker-compose.yml"
             "config/.env.example"
             "backend/.env.example"
           )
@@ -121,73 +123,14 @@ jobs:
           path: test-results/
           if-no-files-found: ignore
 
-  vercel-preview:
-    name: Vercel Preview Deployment (PR)
+  docker-build-verify:
+    name: Docker Image Build Verification
     needs: [build-and-security, unit-integration-and-e2e]
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js 22.x
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22.x
-          cache: 'npm'
-
-      - name: Build & Deploy Preview to Vercel
-        shell: bash
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-        run: |
-          set -euo pipefail
-          if [ -z "${VERCEL_TOKEN:-}" ] || [ -z "${VERCEL_ORG_ID:-}" ] || [ -z "${VERCEL_PROJECT_ID:-}" ]; then
-            echo "GitHub Actions Vercel secrets (VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID) are not set."
-            echo "If your repository is linked in Vercel Dashboard, Vercel Git Integration deploys PR previews automatically."
-            exit 0
-          fi
-          npx --yes vercel@latest pull --yes --environment=preview --token="$VERCEL_TOKEN"
-          npx --yes vercel@latest build --token="$VERCEL_TOKEN"
-          PREVIEW_URL=$(npx --yes vercel@latest deploy --prebuilt --token="$VERCEL_TOKEN" | grep -Eo 'https://[^[:space:]]+' | tail -n 1)
-          echo "Deployed Vercel Preview: $PREVIEW_URL"
-          curl --retry 5 --retry-delay 2 --retry-all-errors -fsSL "$PREVIEW_URL/api/health"
-
-  vercel-production:
-    name: Vercel Production Auto-Deploy
-    needs: [build-and-security, unit-integration-and-e2e]
-    if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js 22.x
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22.x
-          cache: 'npm'
-
-      - name: Pull Production Env, Build Prebuilt Bundle & Deploy to Vercel
-        shell: bash
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-        run: |
-          set -euo pipefail
-          if [ -z "${VERCEL_TOKEN:-}" ] || [ -z "${VERCEL_ORG_ID:-}" ] || [ -z "${VERCEL_PROJECT_ID:-}" ]; then
-            echo "GitHub Actions Vercel secrets (VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID) are not configured."
-            echo "Vercel Git Integration handles auto-deploy when the GitHub repo is linked in Vercel."
-            echo "Add VERCEL_TOKEN, VERCEL_ORG_ID, and VERCEL_PROJECT_ID in GitHub Settings -> Secrets and variables -> Actions to enable CI-gated Vercel CLI deployments + live /api/health checks."
-            exit 0
-          fi
-          npx --yes vercel@latest pull --yes --environment=production --token="$VERCEL_TOKEN"
-          npx --yes vercel@latest build --prod --token="$VERCEL_TOKEN"
-          DEPLOY_URL=$(npx --yes vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN" | grep -Eo 'https://[^[:space:]]+' | tail -n 1)
-          echo "Deployed Vercel Production URL: $DEPLOY_URL"
-          curl --retry 5 --retry-delay 2 --retry-all-errors -fsSL "$DEPLOY_URL/api/health"
+      - name: Build Docker Image
+        run: docker build -t xploitx-2027:ci .

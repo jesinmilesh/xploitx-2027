@@ -9,38 +9,22 @@ const ROOT = path.resolve(__dirname, '..');
 // 1. Validate JS syntax
 execFileSync(process.execPath, [path.join(__dirname, 'verify-syntax.js')], { stdio: 'inherit' });
 
-// 2. Validate JSON manifests & Vercel routing integrity
+// 2. Validate JSON manifests & Docker deployment configuration
 const manifests = {};
-for (const rel of ['package.json', 'vercel.json']) {
+for (const rel of ['package.json']) {
     const raw = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     manifests[rel] = JSON.parse(raw);
 }
 
 const frontendDir = path.join(ROOT, 'frontend');
-const vercelConfig = manifests['vercel.json'];
-if (vercelConfig.outputDirectory) {
-    const outDir = path.join(ROOT, vercelConfig.outputDirectory);
-    if (!fs.existsSync(outDir)) {
-        throw new Error(`vercel.json outputDirectory does not exist: ${vercelConfig.outputDirectory}`);
+for (const dockerFile of ['Dockerfile', '.dockerignore', 'docker-compose.yml']) {
+    const target = path.join(ROOT, dockerFile);
+    if (!fs.existsSync(target)) {
+        throw new Error(`Missing required Docker deployment file: ${dockerFile}`);
     }
 }
-for (const rule of (vercelConfig.rewrites || [])) {
-    const dest = String(rule.destination || '').split('?')[0];
-    if (!dest.startsWith('/')) continue;
-    const cleanDest = dest.replace(/^\/+/, '');
-    if (cleanDest === 'api/index.js') {
-        if (!fs.existsSync(path.join(ROOT, 'api/index.js'))) {
-            throw new Error(`vercel.json rewrite target missing: ${dest}`);
-        }
-        continue;
-    }
-    const baseStaticDir = vercelConfig.outputDirectory ? path.join(ROOT, vercelConfig.outputDirectory) : frontendDir;
-    const targetPath = cleanDest.includes('$1')
-        ? path.join(baseStaticDir, cleanDest.split('$1')[0].replace(/\/+$/, ''))
-        : path.join(baseStaticDir, cleanDest);
-    if (!fs.existsSync(targetPath)) {
-        throw new Error(`vercel.json rewrite destination missing (${rule.source} -> ${dest}): ${targetPath}`);
-    }
+if (!fs.existsSync(path.join(ROOT, 'backend/server.js'))) {
+    throw new Error('Missing backend/server.js entry required by Dockerfile.');
 }
 
 // 3. Verify frontend assets & HTML integrity
