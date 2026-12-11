@@ -150,11 +150,14 @@ jobs:
           VM_USER: ${{ secrets.VM_USER }}
           VM_SSH_KEY: ${{ secrets.VM_SSH_KEY }}
         run: |
+          [ -n "${VM_HOST:-}" ] && echo "VM_HOST: configured" || echo "VM_HOST: MISSING"
+          [ -n "${VM_USER:-}" ] && echo "VM_USER: configured" || echo "VM_USER: MISSING"
+          [ -n "${VM_SSH_KEY:-}" ] && echo "VM_SSH_KEY: configured" || echo "VM_SSH_KEY: MISSING"
           if [ -n "${VM_HOST:-}" ] && [ -n "${VM_USER:-}" ] && [ -n "${VM_SSH_KEY:-}" ]; then
             echo "configured=true" >> "$GITHUB_OUTPUT"
           else
             echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "Skipping GCP SSH deploy: configure VM_HOST, VM_USER, and VM_SSH_KEY in GitHub Actions Secrets to enable automatic VM deployment."
+            echo "Add missing secrets under GitHub Repo Settings -> Secrets and variables -> Actions -> Repository secrets."
           fi
 
       - name: Deploy via SSH & Docker Compose
