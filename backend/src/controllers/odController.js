@@ -430,10 +430,10 @@ async function approveAdminOdLetter(req, res) {
             text: `Your On-Duty letter (${record.reference_id}) for Team ${team.name} (${team.team_id}) has been approved. Sign in to Team Portal to download.`,
             html: wrapEmailHtml(`
                 ${getEmailHeaderHtml('ON-DUTY LETTER APPROVED')}
-                <div style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:24px;color:#e2e8f0;">
-                    <h2 style="color:#00ff66;margin-top:0;">Official OD Letter Ready</h2>
-                    <p>Team <strong>${escapeHtml(team.name)}</strong> (<code>${team.team_id}</code>) On-Duty Letter request <code>${record.reference_id}</code> has been approved.</p>
-                    <p>You can download your QR-verified PDF from the Team Portal.</p>
+                <div class="email-inner-card" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:22px;color:#0f172a;">
+                    <h2 style="color:#047857;margin-top:0;">Official OD Letter Ready</h2>
+                    <p style="color:#334155;">Team <strong>${escapeHtml(team.name)}</strong> (<code style="background:#ecfdf5;color:#047857;padding:2px 6px;border-radius:4px;">${team.team_id}</code>) On-Duty Letter request <code style="background:#ecfdf5;color:#047857;padding:2px 6px;border-radius:4px;">${record.reference_id}</code> has been approved.</p>
+                    <p style="color:#334155;">You can download your QR-verified PDF from the Team Portal.</p>
                 </div>
                 ${getEmailFooterHtml(true)}
             `, `XPLOITX 2027 - OD Approved (${record.reference_id})`)

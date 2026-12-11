@@ -16,70 +16,70 @@ function extractTeamSequence(teamId, expectedPrefix = null) {
 }
 
 /**
- * Generates an atomic monotonically increasing Team ID (XCTF-27-XXXX) across MongoDB and SQLite,
- * immune to concurrent registration race conditions.
+ * Generates the lowest unused continuous Team ID (XCTF-27-XXXX) across MongoDB and SQLite.
+ * If a team (e.g. XCTF-27-0013) is deleted, the next registered team reclaims XCTF-27-0013
+ * so Team IDs remain continuous without gaps.
  */
 async function getNextTeamId() {
     const prefix = (process.env.TEAM_ID_PREFIX || 'XCTF-27').trim();
     const counterKey = `team_id_seq_${prefix.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`;
 
     if (isDbMongo()) {
-        let counterDoc = await Counter.findById(counterKey).lean();
-        if (!counterDoc) {
-            const teams = await Team.find({}, { team_id: 1 }).lean();
-            let maxSeq = 0;
-            for (const t of teams) {
-                const n = extractTeamSequence(t.team_id, prefix);
+        const teams = await Team.find({}, { team_id: 1 }).lean();
+        const usedSeqs = new Set();
+        let maxSeq = 0;
+        for (const t of teams) {
+            const n = extractTeamSequence(t.team_id, prefix);
+            if (n > 0) {
+                usedSeqs.add(n);
                 if (n > maxSeq) maxSeq = n;
             }
-            try {
-                await Counter.create({ _id: counterKey, seq: maxSeq });
-            } catch {
-                // Concurrent init ignored
-            }
         }
 
-        const updated = await Counter.findOneAndUpdate(
-            { _id: counterKey },
-            { $inc: { seq: 1 } },
-            { upsert: true, returnDocument: 'after' }
-        );
-        let candidateSeq = updated.seq;
-
-        // Extra defensive collision loop against out-of-band records
+        let candidateSeq = 1;
+        while (usedSeqs.has(candidateSeq)) {
+            candidateSeq += 1;
+        }
         while (await Team.exists({ team_id: `${prefix}-${String(candidateSeq).padStart(4, '0')}` })) {
-            const bumped = await Counter.findOneAndUpdate(
-                { _id: counterKey },
-                { $inc: { seq: 1 } },
-                { returnDocument: 'after' }
-            );
-            candidateSeq = bumped.seq;
+            candidateSeq += 1;
         }
+
+        await Counter.findOneAndUpdate(
+            { _id: counterKey },
+            { $set: { seq: Math.max(candidateSeq, maxSeq) } },
+            { upsert: true }
+        ).catch(() => {});
+
         return `${prefix}-${String(candidateSeq).padStart(4, '0')}`;
     }
 
     const db = getSqliteDb();
     if (db) {
-        const existingCounter = await db.get('SELECT seq FROM counters WHERE name = ?', [counterKey]);
-        if (!existingCounter) {
-            const rows = await db.all('SELECT team_id FROM teams');
-            let maxSeq = 0;
-            for (const r of rows) {
-                const n = extractTeamSequence(r.team_id, prefix);
+        const rows = await db.all('SELECT team_id FROM teams');
+        const usedSeqs = new Set();
+        let maxSeq = 0;
+        for (const r of rows) {
+            const n = extractTeamSequence(r.team_id, prefix);
+            if (n > 0) {
+                usedSeqs.add(n);
                 if (n > maxSeq) maxSeq = n;
             }
-            await db.run('INSERT OR IGNORE INTO counters (name, seq) VALUES (?, ?)', [counterKey, maxSeq]);
         }
 
-        await db.run('UPDATE counters SET seq = seq + 1 WHERE name = ?', [counterKey]);
-        const row = await db.get('SELECT seq FROM counters WHERE name = ?', [counterKey]);
-        let candidateSeq = row ? row.seq : 1;
-
+        let candidateSeq = 1;
+        while (usedSeqs.has(candidateSeq)) {
+            candidateSeq += 1;
+        }
         while (await db.get('SELECT 1 FROM teams WHERE team_id = ?', [`${prefix}-${String(candidateSeq).padStart(4, '0')}`])) {
-            await db.run('UPDATE counters SET seq = seq + 1 WHERE name = ?', [counterKey]);
-            const nextRow = await db.get('SELECT seq FROM counters WHERE name = ?', [counterKey]);
-            candidateSeq = nextRow.seq;
+            candidateSeq += 1;
         }
+
+        await db.run(
+            `INSERT INTO counters (name, seq) VALUES (?, ?)
+             ON CONFLICT(name) DO UPDATE SET seq = excluded.seq`,
+            [counterKey, Math.max(candidateSeq, maxSeq)]
+        ).catch(() => {});
+
         return `${prefix}-${String(candidateSeq).padStart(4, '0')}`;
     }
 

@@ -8,43 +8,44 @@ function getEmailHeaderHtml(subtitle = 'DEPARTMENT OF CYBER SECURITY', appUrl = 
     const baseUrl = (appUrl || getAppUrl()).replace(/\/+$/, '');
     const deptText = subtitle && !subtitle.includes('PRATHYUSHA') ? subtitle : 'DEPARTMENT OF CYBER SECURITY';
     return `
-        <table role="presentation" class="desktop-header" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; width: 100%; margin-bottom: 20px;">
+        <table role="presentation" class="email-header-table" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse: collapse; width: 100%; margin-bottom: 16px;">
             <tr>
-                <td align="left" valign="middle" style="width: 75px; min-width: 70px; padding-right: 8px;">
-                    <img src="${baseUrl}/assets/brand/PEC%20Logo.png" alt="Prathyusha Engineering College Logo" width="75" style="width: 75px; max-width: 75px; height: auto; display: block; border: 0; outline: none;" />
+                <td class="email-header-logo-left" align="left" valign="middle" style="width: 68px; padding-right: 10px;">
+                    <img src="${baseUrl}/assets/brand/PEC%20Logo.png" alt="Prathyusha Engineering College Logo" width="64" style="width: 64px; max-width: 100%; height: auto; display: block; border: 0; outline: none;" />
                 </td>
-                <td align="center" valign="middle" style="padding: 0 6px; text-align: center;">
-                    <div style="color: #ffffff; font-size: 15px; font-weight: bold; letter-spacing: 0.8px; line-height: 1.3; text-transform: uppercase; margin: 0;">PRATHYUSHA ENGINEERING COLLEGE</div>
-                    <div style="color: #ffffff; font-size: 9.5px; letter-spacing: 0.5px; text-transform: uppercase; margin: 2px 0 3px 0; opacity: 0.85;">(AN AUTONOMOUS INSTITUTION)</div>
-                    <div style="color: #ffffff; font-size: 12.5px; font-weight: bold; letter-spacing: 0.8px; text-transform: uppercase; margin: 0 0 4px 0;">${deptText}</div>
-                    <div style="color: #00ff66; font-size: 18px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin: 4px 0 0 0;">XPLOITX 2027</div>
+                <td class="email-header-title" align="center" valign="middle" style="padding: 4px 6px; text-align: center;">
+                    <div style="color: #0f172a; font-size: 14px; font-weight: 800; letter-spacing: 0.6px; line-height: 1.3; text-transform: uppercase; margin: 0;">PRATHYUSHA ENGINEERING COLLEGE</div>
+                    <div style="color: #64748b; font-size: 9.5px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin: 2px 0;">(AN AUTONOMOUS INSTITUTION)</div>
+                    <div style="color: #334155; font-size: 11.5px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; margin: 0 0 4px 0;">${deptText}</div>
+                    <div style="display: inline-block; background-color: #ecfdf5; border: 1px solid #a7f3d0; color: #047857; font-size: 15px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 12px; border-radius: 999px; margin-top: 2px;">XPLOITX 2027</div>
                 </td>
-                <td align="right" valign="middle" style="width: 150px; min-width: 135px; padding-left: 8px;">
-                    <img src="${baseUrl}/assets/brand/xploitx_logo.png" alt="XPLOITX 2027 Logo" width="150" style="width: 150px; max-width: 155px; height: auto; display: block; border: 0; outline: none;" />
+                <td class="email-header-logo-right" align="right" valign="middle" style="width: 120px; padding-left: 10px;">
+                    <img src="${baseUrl}/assets/brand/xploitx_logo.png" alt="XPLOITX 2027 Logo" width="118" style="width: 118px; max-width: 100%; height: auto; display: block; border: 0; outline: none; margin-left: auto;" />
                 </td>
             </tr>
         </table>
-        <div style="height: 1px; background: linear-gradient(90deg, transparent, #00ff66, transparent); margin-bottom: 20px;"></div>
+        <div style="height: 2px; background: linear-gradient(90deg, #e2e8f0, #00d979, #e2e8f0); margin-bottom: 20px;"></div>
     `;
 }
 
 function getEmailFooterHtml(includeWhatsApp = true) {
     const whatsappIcon = includeWhatsApp ? `
-        <a href="https://chat.whatsapp.com/LDDhYBN90bJEJWyAxEBLFR" target="_blank" class="footer-icon" style="text-decoration: none; margin: 0 12px; display: inline-block;">
-            <img src="https://img.icons8.com/color/96/whatsapp.png" alt="WhatsApp Group" width="32" height="32" style="vertical-align: middle; border: 0;">
+        <a href="https://chat.whatsapp.com/LDDhYBN90bJEJWyAxEBLFR" target="_blank" rel="noopener noreferrer" class="footer-icon" style="text-decoration: none; margin: 0 10px; display: inline-block;">
+            <img src="https://img.icons8.com/color/96/whatsapp.png" alt="WhatsApp Group" width="30" height="30" style="vertical-align: middle; border: 0;">
         </a>` : '';
 
     return `
-        <div style="margin-top: 20px; text-align: center; padding-top: 15px;">
-            <p style="font-weight: bold; font-size: 12px; margin-bottom: 12px; color: #8b9bb4; letter-spacing: 1px;">CONNECT WITH US & FIND VENUE LOCATION</p>
+        <div style="margin-top: 22px; text-align: center; padding-top: 16px; border-top: 1px solid #e2e8f0;">
+            <p style="font-weight: 700; font-size: 11px; margin: 0 0 12px 0; color: #475569; letter-spacing: 0.8px; text-transform: uppercase;">CONNECT WITH US &amp; VENUE LOCATION</p>
             <div style="text-align: center;">
-                <a href="https://instagram.com/xploitxctf.2k26" target="_blank" style="text-decoration: none; margin: 0 12px; display: inline-block;">
-                    <img src="https://img.icons8.com/color/96/instagram-new.png" alt="Instagram" width="32" height="32" style="vertical-align: middle; border: 0;">
+                <a href="https://www.instagram.com/xploitxctf" target="_blank" rel="noopener noreferrer" style="text-decoration: none; margin: 0 10px; display: inline-block;">
+                    <img src="https://img.icons8.com/color/96/instagram-new.png" alt="Instagram" width="30" height="30" style="vertical-align: middle; border: 0;">
                 </a>${whatsappIcon}
-                <a href="https://maps.app.goo.gl/fEMAzGYaPhuvDfi86" target="_blank" style="text-decoration: none; margin: 0 12px; display: inline-block;">
-                    <img src="https://img.icons8.com/color/96/google-maps.png" alt="Location Map" width="32" height="32" style="vertical-align: middle; border: 0;">
+                <a href="https://maps.app.goo.gl/fEMAzGYaPhuvDfi86" target="_blank" rel="noopener noreferrer" style="text-decoration: none; margin: 0 10px; display: inline-block;">
+                    <img src="https://img.icons8.com/color/96/google-maps.png" alt="Location Map" width="30" height="30" style="vertical-align: middle; border: 0;">
                 </a>
             </div>
+            <p style="margin: 12px 0 0 0; font-size: 11px; color: #64748b;">&copy; 2027 XPLOITX International CTF • Prathyusha Engineering College</p>
         </div>
     `;
 }
@@ -57,10 +58,22 @@ function wrapEmailHtml(innerContent, subjectTitle = 'XPLOITX 2027 CTF') {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${cleanTitle}</title>
+    <style>
+        @media only screen and (max-width: 600px) {
+            .email-outer-wrap { padding: 10px !important; }
+            .email-container-card { padding: 16px !important; border-radius: 10px !important; }
+            .email-header-table, .email-header-table tr, .email-header-table td { display: block !important; width: 100% !important; text-align: center !important; padding: 4px 0 !important; }
+            .email-header-logo-left img, .email-header-logo-right img { margin: 0 auto !important; }
+            .email-inner-card { padding: 16px !important; }
+            .email-otp-code { font-size: 24px !important; letter-spacing: 5px !important; padding: 12px !important; }
+        }
+    </style>
 </head>
-<body style="margin:0; padding:0; background-color:#02040a; font-family: Arial, Helvetica, sans-serif; color:#e2e8f0;">
-    <div style="max-width:650px; margin:20px auto; padding:24px; background-color:#0b1120; border:1px solid #1e293b; border-radius:12px;">
-        ${innerContent}
+<body style="margin:0; padding:0; background-color:#f8fafc; font-family: Arial, Helvetica, sans-serif; color:#0f172a; -webkit-text-size-adjust:100%;">
+    <div class="email-outer-wrap" style="padding: 18px 12px; background-color:#f8fafc;">
+        <div class="email-container-card" style="max-width:620px; width:100%; box-sizing:border-box; margin:0 auto; padding:24px; background-color:#ffffff; border:1px solid #e2e8f0; border-top:4px solid #00d979; border-radius:14px;">
+            ${innerContent}
+        </div>
     </div>
 </body>
 </html>`;

@@ -540,37 +540,61 @@ async function registerWithPayment(req, res) {
         { actor: leader.email, actorRole: 'participant', ip: extractClientIp(req) }
     );
 
-    // Best-effort confirmation email (do not fail database-backed registration if SMTP fails, report status honestly)
+    // Best-effort confirmation email to ALL unique squad members (do not fail database-backed registration if SMTP fails)
     let emailDelivered = false;
     if (isEmailConfigured()) {
         const safeTeam = escapeHtml(validData.teamName);
         const safeUtr = escapeHtml(utr || 'N/A');
-        const mailHtml = wrapEmailHtml(`
-            ${getEmailHeaderHtml('REGISTRATION SUBMITTED')}
-            <div style="background:#0f172a; border:1px solid #1e293b; border-radius:10px; padding:24px; color:#e2e8f0;">
-                <h2 style="color:#00ff66; margin-top:0;">Registration Received (Pending Payment Verification)</h2>
-                <p>Dear <strong>${escapeHtml(leader.name)}</strong>,</p>
-                <p>Your registration for <strong>XPLOITX 2027</strong> has been saved in our registry.</p>
-                <div style="background:#020617; border:1px solid #334155; border-radius:8px; padding:16px; margin:16px 0;">
-                    <p style="margin:4px 0;"><strong>Team ID:</strong> <span style="color:#00ff66; font-family:monospace;">${teamId}</span></p>
-                    <p style="margin:4px 0;"><strong>Team Name:</strong> ${safeTeam}</p>
-                    <p style="margin:4px 0;"><strong>Squad Size:</strong> ${normalizedMembers.length}</p>
-                    <p style="margin:4px 0;"><strong>Fee Expected:</strong> INR ${expectedFee}</p>
-                    <p style="margin:4px 0;"><strong>Submitted UTR:</strong> ${safeUtr}</p>
-                    <p style="margin:4px 0;"><strong>Status:</strong> PENDING MANUAL PAYMENT VERIFICATION</p>
-                </div>
-                <p style="font-size:13px; color:#94a3b8;">Once an administrator verifies your payment proof, you will receive your final confirmation and can access Team Portal services using your Team ID and OTP.</p>
-            </div>
-            ${getEmailFooterHtml(true)}
-        `, `XPLOITX 2027 - Registration Received (${teamId})`);
+        const rosterHtml = normalizedMembers
+            .map((m, idx) => `<li style="margin:3px 0; color:#334155;"><strong>${idx + 1}. ${escapeHtml(m.name)}</strong> (${escapeHtml(m.role)}) — ${escapeHtml(m.email)}</li>`)
+            .join('');
 
-        const emailRes = await sendEmail({
-            to: leader.email,
-            subject: `XPLOITX 2027 - Registration Submitted [${teamId}]`,
-            text: `Team ${validData.teamName} (${teamId}) registered cleanly. Fee: INR ${expectedFee}. Status: Pending administrator payment verification.`,
-            html: mailHtml
-        }).catch(() => ({ success: false }));
-        emailDelivered = Boolean(emailRes && emailRes.success);
+        const uniqueRecipients = [];
+        const seenEmails = new Set();
+        for (const m of normalizedMembers) {
+            const addr = String(m.email || '').trim().toLowerCase();
+            if (addr && !seenEmails.has(addr)) {
+                seenEmails.add(addr);
+                uniqueRecipients.push({ email: addr, name: m.name || validData.teamName });
+            }
+        }
+
+        const results = await Promise.allSettled(
+            uniqueRecipients.map((rec) => {
+                const mailHtml = wrapEmailHtml(`
+                    ${getEmailHeaderHtml('REGISTRATION SUBMITTED')}
+                    <div class="email-inner-card" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:22px; color:#0f172a;">
+                        <h2 style="color:#047857; margin-top:0; font-size:20px;">Registration Received (Pending Payment Verification)</h2>
+                        <p style="color:#334155;">Dear <strong>${escapeHtml(rec.name)}</strong>,</p>
+                        <p style="color:#334155;">Your squad registration for <strong>XPLOITX 2027 (10 &amp; 11 February 2027)</strong> has been saved in our registry.</p>
+                        <div style="background:#ffffff; border:1px solid #cbd5e1; border-left:4px solid #00d979; border-radius:8px; padding:14px 16px; margin:16px 0;">
+                            <p style="margin:4px 0; color:#0f172a;"><strong>Team ID:</strong> <span style="color:#047857; font-family:monospace; font-weight:800;">${teamId}</span></p>
+                            <p style="margin:4px 0; color:#334155;"><strong>Team Name:</strong> ${safeTeam}</p>
+                            <p style="margin:4px 0; color:#334155;"><strong>Squad Size:</strong> ${normalizedMembers.length}</p>
+                            <p style="margin:4px 0; color:#334155;"><strong>Fee Expected:</strong> INR ${expectedFee}</p>
+                            <p style="margin:4px 0; color:#334155;"><strong>Submitted UTR:</strong> ${safeUtr}</p>
+                            <p style="margin:4px 0; color:#b45309;"><strong>Status:</strong> PENDING MANUAL PAYMENT VERIFICATION</p>
+                        </div>
+                        <div style="margin:14px 0 0 0;">
+                            <strong style="font-size:12px; text-transform:uppercase; color:#475569; letter-spacing:0.5px;">Registered Squad Roster</strong>
+                            <ul style="padding-left:18px; margin:6px 0 0 0; font-size:13px;">
+                                ${rosterHtml}
+                            </ul>
+                        </div>
+                        <p style="font-size:13px; color:#475569; margin-top:16px;">Once an administrator verifies your payment proof, you can access the Team Portal using your Team ID and registered email OTP.</p>
+                    </div>
+                    ${getEmailFooterHtml(true)}
+                `, `XPLOITX 2027 - Registration Received (${teamId})`);
+
+                return sendEmail({
+                    to: rec.email,
+                    subject: `XPLOITX 2027 - Registration Submitted [${teamId}]`,
+                    text: `Team ${validData.teamName} (${teamId}) registered cleanly for XPLOITX 2027. Fee: INR ${expectedFee}. Status: Pending administrator payment verification.`,
+                    html: mailHtml
+                });
+            })
+        );
+        emailDelivered = results.some((r) => r.status === 'fulfilled' && r.value && r.value.success);
     }
 
     const responseBody = {

@@ -179,13 +179,13 @@ async function sendEmailOtpChallenge({ email, purpose = 'registration', title = 
 
     const htmlBody = wrapEmailHtml(`
         ${getEmailHeaderHtml('IDENTITY VERIFICATION')}
-        <div style="background:#0f172a; border:1px solid #1e293b; border-radius:10px; padding:24px; color:#e2e8f0;">
-            <h2 style="margin:0 0 12px 0; color:#00ff66; font-size:20px;">${title}</h2>
-            <p style="margin:0 0 16px 0; line-height:1.6;">Use the following single-use verification code to verify your email address for XPLOITX 2027. This code expires in ${OTP_DURATION_MINUTES} minutes.</p>
-            <div style="background:#020617; border:1px solid #00ff66; border-radius:8px; padding:16px; text-align:center; font-size:30px; font-weight:800; letter-spacing:8px; color:#00ff66; font-family:monospace;">
+        <div class="email-inner-card" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:22px; color:#0f172a;">
+            <h2 style="margin:0 0 12px 0; color:#047857; font-size:20px;">${title}</h2>
+            <p style="margin:0 0 16px 0; line-height:1.6; color:#334155;">Use the following single-use verification code to verify your email address for XPLOITX 2027. This code expires in ${OTP_DURATION_MINUTES} minutes.</p>
+            <div class="email-otp-code" style="background:#ffffff; border:2px solid #00d979; border-radius:10px; padding:16px; text-align:center; font-size:30px; font-weight:800; letter-spacing:8px; color:#047857; font-family:monospace;">
                 ${otp}
             </div>
-            <p style="margin:16px 0 0 0; font-size:12px; color:#94a3b8;">If you did not initiate this request, you may safely ignore this email.</p>
+            <p style="margin:16px 0 0 0; font-size:12px; color:#64748b;">If you did not initiate this request, you may safely ignore this email.</p>
         </div>
         ${getEmailFooterHtml(false)}
     `, `XPLOITX 2027 - ${title}`);
