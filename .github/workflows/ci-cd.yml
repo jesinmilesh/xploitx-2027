@@ -142,7 +142,23 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Check GCP SSH Secrets
+        id: ssh_secrets
+        shell: bash
+        env:
+          VM_HOST: ${{ secrets.VM_HOST }}
+          VM_USER: ${{ secrets.VM_USER }}
+          VM_SSH_KEY: ${{ secrets.VM_SSH_KEY }}
+        run: |
+          if [ -n "${VM_HOST:-}" ] && [ -n "${VM_USER:-}" ] && [ -n "${VM_SSH_KEY:-}" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping GCP SSH deploy: configure VM_HOST, VM_USER, and VM_SSH_KEY in GitHub Actions Secrets to enable automatic VM deployment."
+          fi
+
       - name: Deploy via SSH & Docker Compose
+        if: steps.ssh_secrets.outputs.configured == 'true'
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.VM_HOST }}
