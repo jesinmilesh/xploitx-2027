@@ -134,3 +134,23 @@ jobs:
 
       - name: Build Docker Image
         run: docker build -t xploitx-2027:ci .
+
+  deploy-to-gcp:
+    name: Deploy to Google Cloud VM
+    needs: [docker-build-verify]
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy via SSH & Docker Compose
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_KEY }}
+          script: |
+            set -e
+            cd ~/app
+            git pull origin "${{ github.ref_name }}"
+            docker compose up -d --build
+            docker image prune -f
