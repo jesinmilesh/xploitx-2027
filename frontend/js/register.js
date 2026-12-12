@@ -1170,7 +1170,7 @@
             tr: dynamicRef
         });
         const upiUri = `upi://pay?${upiParams.toString()}`;
-        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&ecc=H&data=${encodeURIComponent(upiUri)}`;
+        const qrUrl = `${API_BASE_URL}/api/qr?data=${encodeURIComponent(upiUri)}`;
 
         const qrImg = document.getElementById('qr-code-img');
         const qrLink = document.getElementById('qr-code-link');

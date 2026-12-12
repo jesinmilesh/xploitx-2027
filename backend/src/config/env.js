@@ -39,7 +39,9 @@ function getAppUrl(req = null) {
 }
 
 function getMongoUri() {
-    return (process.env.MONGODB_URI || '').trim();
+    const raw = (process.env.MONGODB_URI || '').trim();
+    // Guard against copy-paste angle brackets in the database path (e.g. /xploitx_2027>? -> /xploitx_2027?)
+    return raw.replace(/(mongodb(?:\+srv)?:\/\/[^/?]+\/[^/?<>]+)[<>]+(\?|$)/i, '$1$2');
 }
 
 function getSqlitePath() {
