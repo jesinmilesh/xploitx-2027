@@ -6,6 +6,10 @@ module.exports = async function runOtpSpec({ page, baseUrl, smtp, results }) {
     await page.goto(`${baseUrl}/register-national.html`, { waitUntil: 'domcontentloaded' });
 
     // 1. CAPTCHA generation & Refresh button updates challenge token & question
+    await page.waitForFunction(() => {
+        const el = document.getElementById('captcha-question-display');
+        return el && /\d+\s*\+\s*\d+/.test(el.textContent || '');
+    }, { timeout: 5000 });
     const q1 = await page.locator('#captcha-question-display').textContent();
     const t1 = await page.inputValue('#captchaToken');
     assert.match(q1, /\d+\s*\+\s*\d+/);
