@@ -1474,7 +1474,6 @@ body.reg-page-body {
     line-height: 1.65;
     color: #334155;
     margin-bottom: 14px;
-    scroll-behavior: smooth;
 }
 
 .terms-scroll-box::-webkit-scrollbar {
@@ -1761,4 +1760,188 @@ body.reg-page-body {
     color: #0F172A;
     font-weight: 700;
 }
+
+/* Email OTP Action & Confirm Buttons */
+.btn-otp-action {
+    height: 46px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 10px;
+    background: #0F172A;
+    color: #FFFFFF;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    border: 1px solid #0F172A;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-otp-action:hover:not(:disabled) {
+    background: #00C853;
+    border-color: #00C853;
+    color: #FFFFFF;
+}
+
+.btn-otp-action:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-otp-verify {
+    height: 46px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 10px;
+    background: #00C853;
+    color: #FFFFFF;
+    font-size: 0.82rem;
+    font-weight: 700;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-otp-verify:hover:not(:disabled) {
+    background: #00B34A;
+}
+
+.btn-otp-verify:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+    .btn-otp-action,
+    .btn-otp-verify {
+        width: 100%;
+    }
+
+    .reg-draft-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 14px;
+    }
+
+    .reg-draft-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .captcha-container-box {
+        padding: 14px;
+    }
+
+    .captcha-content-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .captcha-challenge-badge {
+        text-align: center;
+        font-size: 0.86rem;
+        padding: 10px 12px;
+    }
+
+    .captcha-input-wrap {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .pricing-package-grid {
+        display: none;
+    }
+
+    .reg-consent-box {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .confirmation-row {
+        flex-direction: column;
+        gap: 2px;
+        padding: 10px 12px;
+    }
+
+    .team-id-display-box {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    #terms-modal .terms-scroll-box,
+    #tech-readiness-modal .terms-scroll-box {
+        max-height: 45vh;
+    }
+
+    .reg-hero {
+        padding: 22px 12px 18px;
+    }
+
+    .reg-pill-tag {
+        font-size: 10px;
+        letter-spacing: 0.7px;
+        padding: 5px 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .reg-main-container {
+        padding: 0 10px 48px;
+    }
+
+    .reg-card {
+        padding: 16px 14px;
+        border-radius: 16px;
+    }
+
+    .reg-input,
+    .reg-select {
+        font-size: 16px;
+    }
+
+    .reg-actions-row {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .reg-actions-row .btn-reg-primary,
+    .reg-actions-row .btn-reg-back {
+        width: 100%;
+    }
+
+    .review-card-item {
+        padding: 14px 12px;
+    }
+
+    .review-data-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .review-data-val {
+        word-break: break-word;
+    }
+
+    .squad-member-card {
+        padding: 14px 12px;
+    }
+
+    .squad-member-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
 

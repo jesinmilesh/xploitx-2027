@@ -32,28 +32,44 @@ module.exports = async function runPaymentSpec({ page, baseUrl, smtp, tmpDir, re
     await page.click('#btn-verify-email-otp');
     await page.waitForSelector('#email-otp-verified-badge', { state: 'visible', timeout: 5000 });
 
-    const cap = await page.locator('#captcha-question-display').innerText();
-    const cm = cap.match(/(\d+)\s*\+\s*(\d+)/);
-    await page.fill('#captchaAnswer', String(Number(cm[1]) + Number(cm[2])));
-    await page.click('#btn-stage1-next');
-    await page.waitForSelector('#step-2-content', { state: 'visible', timeout: 5000 });
+    // Step 1 -> Step 2 (Squad Members)
+    await page.click('#btn-step1-next');
+    await page.waitForSelector('#step-3-content', { state: 'visible', timeout: 3000 });
 
+    // Select 1 member (solo = INR 150) & confirm Technical Readiness modal
+    await page.click('#pkg-card-1');
+    await page.click('#btn-open-tech-modal');
+    await page.waitForSelector('#tech-readiness-modal:not(.hidden)', { timeout: 3000 });
+    await page.evaluate(() => {
+        const b = document.getElementById('tech-readiness-scroll-box');
+        b.scrollTop = b.scrollHeight;
+        window.handleTechReadinessScroll?.(b);
+    });
+    await page.evaluate(() => window.closeTechReadinessModal());
+    await page.waitForFunction(() => !document.getElementById('techReadinessConsent').disabled);
+    await page.check('#techReadinessConsent');
+
+    // Step 2 -> Step 3 (Review & Pay)
+    await page.click('#btn-step2-next');
+    await page.waitForSelector('#step-4-content', { state: 'visible', timeout: 3000 });
+
+    await page.click('#btn-open-terms-modal');
+    await page.waitForSelector('#terms-modal:not(.hidden)', { timeout: 3000 });
     await page.evaluate(() => {
         const b = document.getElementById('terms-scroll-box');
         b.scrollTop = b.scrollHeight;
         window.handleTermsScroll?.(b);
     });
+    await page.evaluate(() => window.closeTermsModal());
+    await page.waitForFunction(() => !document.getElementById('termsConsent').disabled);
     await page.check('#termsConsent');
-    await page.click('#btn-stage2-next');
-    await page.waitForSelector('#step-3-content', { state: 'visible', timeout: 5000 });
 
-    // Select 1 member (solo = INR 150)
-    await page.click('#pkg-card-1');
-    await page.check('#leader_tech_laptop');
-    await page.check('#leader_tech_internet');
-    await page.click('#btn-stage3-next');
-    await page.waitForSelector('#step-4-content', { state: 'visible', timeout: 5000 });
+    const cap = await page.locator('#captcha-question-display').innerText();
+    const cm = cap.match(/(\d+)\s*\+\s*(\d+)/);
+    await page.fill('#captchaAnswer', String(Number(cm[1]) + Number(cm[2])));
+
     assert.equal((await page.locator('#rev-total-fee').innerText()).trim(), '₹150');
+    assert.equal(await page.isDisabled('#submit-btn'), true);
 
     // Create test files
     const zeroPath = path.join(tmpDir, 'empty.png');
@@ -103,21 +119,13 @@ module.exports = async function runPaymentSpec({ page, baseUrl, smtp, tmpDir, re
         const el = document.getElementById('captchaToken');
         return el && el.value && el.value !== oldTok;
     }, consumedToken, { timeout: 5000 });
-    await page.waitForSelector('#stage4-captcha-box:not(.hidden)', { timeout: 5000 });
+    assert.equal(await page.isDisabled('#submit-btn'), true);
     results.push({ id: 'PAY-02', page: 'register-national.html', element: '#submit-btn', scenario: 'Backend rejects SVG spoofed as PNG (400) & frontend refreshes single-use CAPTCHA', status: 'PASS' });
 
-    // CAPTCHA was consumed on attempt above — verify fresh CAPTCHA message/refresh & valid PNG double-click idempotency
-    await page.click('#btn-stage4-back');
-    await page.click('#btn-stage3-back');
-    await page.click('#btn-stage2-back');
-    await page.waitForSelector('#step-1-content', { state: 'visible', timeout: 5000 });
+    // CAPTCHA was consumed on attempt above — solve fresh CAPTCHA directly on single page & verify valid PNG double-click idempotency
     const freshCap = await page.locator('#captcha-question-display').innerText();
     const fcm = freshCap.match(/(\d+)\s*\+\s*(\d+)/);
     await page.fill('#captchaAnswer', String(Number(fcm[1]) + Number(fcm[2])));
-    await page.click('#btn-stage1-next');
-    await page.click('#btn-stage2-next');
-    await page.click('#btn-stage3-next');
-    await page.waitForSelector('#step-4-content', { state: 'visible', timeout: 5000 });
 
     await page.setInputFiles('#paymentProof', pngPath);
     await page.fill('#utrNumber', 'PAYVALID998877');

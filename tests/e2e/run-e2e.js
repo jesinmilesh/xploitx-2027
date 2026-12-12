@@ -147,31 +147,11 @@ async function runE2E() {
         await page.click('#btn-verify-email-otp');
         await page.waitForSelector('#email-otp-verified-badge', { state: 'visible', timeout: 5000 });
 
-        const captchaPrompt = await page.locator('#captcha-question-display').innerText();
-        const capMatch = captchaPrompt.match(/(\d+)\s*\+\s*(\d+)/);
-        assert.ok(capMatch, `Could not parse CAPTCHA prompt: ${captchaPrompt}`);
-        await page.fill('#captchaAnswer', String(Number(capMatch[1]) + Number(capMatch[2])));
+        // Step 1 -> Step 2 (Squad Members)
+        await page.click('#btn-step1-next');
+        await page.waitForSelector('#step-3-content', { state: 'visible', timeout: 3000 });
 
-        await page.click('#btn-stage1-next');
-        await page.waitForSelector('#step-2-content', { state: 'visible', timeout: 5000 });
-
-        // Stage 2: Scroll Terms box & Accept
-        await page.evaluate(() => {
-            const box = document.getElementById('terms-scroll-box');
-            if (box) {
-                box.scrollTop = box.scrollHeight;
-                box.dispatchEvent(new Event('scroll'));
-            }
-            if (typeof window.handleTermsScroll === 'function' && box) {
-                window.handleTermsScroll(box);
-            }
-        });
-        await page.waitForFunction(() => !document.getElementById('termsConsent').disabled);
-        await page.check('#termsConsent');
-        await page.click('#btn-stage2-next');
-        await page.waitForSelector('#step-3-content', { state: 'visible', timeout: 5000 });
-
-        // Stage 3: Same as Leader toggle & independent member fields + declarations
+        // Section 3: Same as Leader toggle & independent member fields + declarations
         await page.fill('#member_2_name', 'Divya Bharathi');
         await page.fill('#member_2_age', '20');
         await page.fill('#member_2_email', 'e2e.member2@xploitx.test');
@@ -189,20 +169,56 @@ async function runE2E() {
         // Re-check for synchronized squad test
         await page.check('#member_2_same_as_leader');
 
-        // Individual technical readiness checkboxes
-        await page.check('#leader_tech_laptop');
-        await page.check('#leader_tech_internet');
-        await page.check('#member_2_tech_laptop');
-        await page.check('#member_2_tech_internet');
+        // Mandatory Technical Readiness modal scroll & confirmation checkbox
+        await page.click('#btn-open-tech-modal');
+        await page.waitForSelector('#tech-readiness-modal:not(.hidden)', { timeout: 3000 });
+        await page.evaluate(() => {
+            const box = document.getElementById('tech-readiness-scroll-box');
+            if (box) {
+                box.scrollTop = box.scrollHeight;
+                box.dispatchEvent(new Event('scroll'));
+            }
+            if (typeof window.handleTechReadinessScroll === 'function' && box) {
+                window.handleTechReadinessScroll(box);
+            }
+        });
+        await page.evaluate(() => window.closeTechReadinessModal());
+        await page.waitForFunction(() => !document.getElementById('techReadinessConsent').disabled);
+        await page.check('#techReadinessConsent');
 
-        await page.click('#btn-stage3-next');
-        await page.waitForSelector('#step-4-content', { state: 'visible', timeout: 5000 });
+        // Step 2 -> Step 3 (Review & Pay)
+        await page.click('#btn-step2-next');
+        await page.waitForSelector('#step-4-content', { state: 'visible', timeout: 3000 });
 
-        // Stage 4: UTR + PNG proof upload -> Stage 5 confirmation
+        // Section 3: UTR + PNG proof upload + Terms modal + CAPTCHA -> Confirmation
+        assert.equal(await page.isDisabled('#submit-btn'), true);
         const pngFilePath = path.join(tmpDir, 'synthetic_upi_proof.png');
         fs.writeFileSync(pngFilePath, createValidPngBuffer());
         await page.fill('#utrNumber', 'E2EUTR4081929901');
         await page.setInputFiles('#paymentProof', pngFilePath);
+
+        await page.click('#btn-open-terms-modal');
+        await page.waitForSelector('#terms-modal:not(.hidden)', { timeout: 3000 });
+        await page.evaluate(() => {
+            const box = document.getElementById('terms-scroll-box');
+            if (box) {
+                box.scrollTop = box.scrollHeight;
+                box.dispatchEvent(new Event('scroll'));
+            }
+            if (typeof window.handleTermsScroll === 'function' && box) {
+                window.handleTermsScroll(box);
+            }
+        });
+        await page.evaluate(() => window.closeTermsModal());
+        await page.waitForFunction(() => !document.getElementById('termsConsent').disabled);
+        await page.check('#termsConsent');
+
+        const captchaPrompt = await page.locator('#captcha-question-display').innerText();
+        const capMatch = captchaPrompt.match(/(\d+)\s*\+\s*(\d+)/);
+        assert.ok(capMatch, `Could not parse CAPTCHA prompt: ${captchaPrompt}`);
+        await page.fill('#captchaAnswer', String(Number(capMatch[1]) + Number(capMatch[2])));
+
+        await page.waitForFunction(() => !document.getElementById('submit-btn').disabled, { timeout: 3000 });
         const [regHttpRes] = await Promise.all([
             page.waitForResponse((r) => r.url().includes('/api/auth/register-with-payment'), { timeout: 10000 }).catch(() => null),
             page.click('#submit-btn')

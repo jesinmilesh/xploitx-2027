@@ -110,7 +110,7 @@ async function sendEmail({ to, subject, text, html = null, attachments = [] }) {
 
             const response = await fetch('https://api.brevo.com/v3/smtp/email', {
                 method: 'POST',
-                signal: AbortSignal.timeout(10000),
+                signal: AbortSignal.timeout(20000),
                 headers: {
                     'api-key': brevoApiKey,
                     'Content-Type': 'application/json',
@@ -136,7 +136,7 @@ async function sendEmail({ to, subject, text, html = null, attachments = [] }) {
             }));
             const response = await fetch('https://api.resend.com/emails', {
                 method: 'POST',
-                signal: AbortSignal.timeout(10000),
+                signal: AbortSignal.timeout(20000),
                 headers: {
                     'Authorization': `Bearer ${resendApiKey}`,
                     'Content-Type': 'application/json'
@@ -163,7 +163,7 @@ async function sendEmail({ to, subject, text, html = null, attachments = [] }) {
         try {
             const response = await fetch('https://api.sendgrid.com/v3/mail/send', {
                 method: 'POST',
-                signal: AbortSignal.timeout(10000),
+                signal: AbortSignal.timeout(20000),
                 headers: {
                     'Authorization': `Bearer ${sendgridApiKey}`,
                     'Content-Type': 'application/json'

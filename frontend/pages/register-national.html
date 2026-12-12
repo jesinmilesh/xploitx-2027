@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <link rel="stylesheet" href="/css/styles.css?v=4.2">
-    <link rel="stylesheet" href="/css/register.css?v=3.2">
+    <link rel="stylesheet" href="/css/register.css?v=3.3">
     <link rel="icon" type="image/jpeg" href="/assets/brand/Favicon.jpeg">
     <link rel="apple-touch-icon" href="/assets/brand/Favicon.jpeg">
     <script src="/js/tailwind.min.js"></script>
@@ -105,7 +105,7 @@
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
       <!-- Left: XPLOITX Logo -->
       <a href="/index.html" class="flex items-center group focus:outline-none flex-shrink-0" aria-label="XPLOITX Home">
-        <img src="/assets/brand/xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" />
+        <img src="/assets/brand/xploitx_logo.png" alt="XPLOITX 3rd Edition Logo" class="h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" />
       </a>
 
       <!-- Center: Navigation Links to Separate Pages (Desktop) -->
@@ -145,7 +145,7 @@
       <div>
         <div class="flex items-center justify-between pb-4 border-b border-slate-100">
           <div class="flex items-center">
-            <img src="/assets/brand/xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="h-10 sm:h-12 w-auto object-contain" />
+            <img src="/assets/brand/xploitx_logo.png" alt="XPLOITX 3rd Edition Logo" class="h-10 sm:h-12 w-auto object-contain" />
           </div>
           <button id="mobile-nav-close" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition">✕</button>
         </div>
@@ -191,7 +191,7 @@
         <span class="title-black">NATIONAL</span> <span class="title-green">REGISTRATION</span>
       </h1>
       <p class="reg-hero-subtitle">
-        Compete on-campus at Prathyusha Engineering College, Chennai. Complete the guided 5-stage registration below to reserve your squad's slot.
+        Compete on-campus at Prathyusha Engineering College, Chennai. Complete the single-page registration form below to reserve your squad's slot.
       </p>
     </div>
   </section>
@@ -199,15 +199,26 @@
   <!-- ==================== MAIN REGISTRATION LAYOUT ==================== -->
   <main class="reg-main-container">
 
-    <!-- RESUMABLE DRAFT BANNER (Shows dynamically if a saved draft is detected) -->
-    <div id="reg-draft-banner" class="reg-draft-banner" style="display: none;">
-      <div class="flex items-center gap-2.5">
-        <i class="fas fa-clock-rotate-left text-emerald-600 text-base"></i>
-        <span>We found an unfinished registration draft for team <strong id="draft-banner-team-name">-</strong>.</span>
+    <!-- 3-SECTION WIZARD STEPPER -->
+    <div class="reg-stepper-wrap" role="navigation" aria-label="Registration Steps">
+      <div class="reg-stepper-mobile-summary" id="reg-stepper-mobile-summary">
+        Step 1 of 3 — Leader Info
       </div>
-      <div class="reg-draft-actions">
-        <button type="button" class="btn-draft-resume" onclick="handleResumeDraft()">Resume Draft</button>
-        <button type="button" class="btn-draft-dismiss" onclick="handleDismissDraft()">Start Over</button>
+      <div class="reg-stepper-track">
+        <button type="button" class="reg-step-node active" id="step-node-1" onclick="navigateToStep(1)">
+          <span class="reg-step-circle">1</span>
+          <span class="reg-step-label">Leader Info</span>
+        </button>
+        <div class="reg-step-line" id="step-line-1"></div>
+        <button type="button" class="reg-step-node" id="step-node-2" onclick="navigateToStep(2)">
+          <span class="reg-step-circle">2</span>
+          <span class="reg-step-label">Squad Members</span>
+        </button>
+        <div class="reg-step-line" id="step-line-2"></div>
+        <button type="button" class="reg-step-node" id="step-node-3" onclick="navigateToStep(3)">
+          <span class="reg-step-circle">3</span>
+          <span class="reg-step-label">Review &amp; Pay</span>
+        </button>
       </div>
     </div>
 
@@ -217,60 +228,7 @@
       <span id="reg-alert-text"></span>
     </div>
 
-    <!-- 5-STAGE PROGRESS INDICATOR (INTERACTIVE & RESPONSIVE ACROSS ALL DEVICES) -->
-    <div class="reg-stepper-wrap" aria-label="National Registration 5-Stage Wizard">
-      <!-- Mobile Adaptive Step Summary (Visible on screens < 640px) -->
-      <div class="reg-stepper-mobile-summary">
-        <div class="flex items-center justify-between text-xs font-mono mb-2">
-          <span class="flex items-center gap-1.5 font-bold text-blue-700">
-            <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
-            <span>STAGE <span id="mobile-step-num">1</span> OF 5</span>
-          </span>
-          <span id="mobile-step-title" class="font-sans font-bold text-slate-900 uppercase text-[11px] tracking-wider">LEADER INFO</span>
-        </div>
-        <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
-          <div id="mobile-step-progress-bar" class="bg-gradient-to-r from-blue-600 to-emerald-500 h-1.5 rounded-full transition-all duration-300" style="width: 20%;"></div>
-        </div>
-      </div>
-
-      <div class="reg-stepper-track">
-        <!-- Stage 1 -->
-        <button type="button" class="reg-step-node active" id="step-node-1" onclick="navigateToStep(1)" title="Go to Stage 1: Leader Info" aria-label="Stage 1: Leader Info">
-          <div class="reg-step-circle" id="step-circle-1">1</div>
-          <span class="reg-step-label">Leader Info</span>
-        </button>
-        <div class="reg-step-line" id="step-line-1"></div>
-
-        <!-- Stage 2 -->
-        <button type="button" class="reg-step-node" id="step-node-2" onclick="navigateToStep(2)" title="Go to Stage 2: Terms & Rules" aria-label="Stage 2: Terms & Rules">
-          <div class="reg-step-circle" id="step-circle-2">2</div>
-          <span class="reg-step-label">Terms &amp; Rules</span>
-        </button>
-        <div class="reg-step-line" id="step-line-2"></div>
-
-        <!-- Stage 3 -->
-        <button type="button" class="reg-step-node" id="step-node-3" onclick="navigateToStep(3)" title="Go to Stage 3: Squad Members" aria-label="Stage 3: Squad Members">
-          <div class="reg-step-circle" id="step-circle-3">3</div>
-          <span class="reg-step-label">Squad Members</span>
-        </button>
-        <div class="reg-step-line" id="step-line-3"></div>
-
-        <!-- Stage 4 -->
-        <button type="button" class="reg-step-node" id="step-node-4" onclick="navigateToStep(4)" title="Go to Stage 4: Review & Pay" aria-label="Stage 4: Review & Pay">
-          <div class="reg-step-circle" id="step-circle-4">4</div>
-          <span class="reg-step-label">Review &amp; Pay</span>
-        </button>
-        <div class="reg-step-line" id="step-line-4"></div>
-
-        <!-- Stage 5 -->
-        <button type="button" class="reg-step-node" id="step-node-5" title="Stage 5: Confirmation" aria-label="Stage 5: Confirmation" disabled>
-          <div class="reg-step-circle" id="step-circle-5">5</div>
-          <span class="reg-step-label">Confirmation</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- TWO-COLUMN GRID: LEFT = WIZARD (70%), RIGHT = INTEL (30%) -->
+    <!-- TWO-COLUMN GRID: LEFT = SINGLE-PAGE REGISTRATION FORM (70%), RIGHT = INTEL (30%) -->
     <div class="reg-grid-layout">
 
       <!-- LEFT COLUMN: REGISTRATION FORM WIZARD -->
@@ -299,7 +257,7 @@
             <div id="step-1-content" class="reg-step-pane">
               <div class="reg-card-header">
                 <div>
-                  <div class="text-[11px] font-mono font-bold tracking-wider text-emerald-700 uppercase mb-1">Stage 1 of 5 • Team Leader Details</div>
+                  <div class="text-[11px] font-mono font-bold tracking-wider text-emerald-700 uppercase mb-1">Section 1 of 3 • Team Leader Details</div>
                   <h2 class="reg-card-title">
                     <i class="fas fa-user-astronaut text-emerald-600"></i> TEAM LEADER &amp; IDENTITY
                   </h2>
@@ -428,35 +386,32 @@
                 <label for="leaderEmail" class="reg-label">
                   <span>Leader Email Address</span> <span class="req">*</span>
                 </label>
-                <div class="reg-input-wrap">
-                  <i class="fas fa-envelope reg-input-icon"></i>
-                  <input type="email" id="leaderEmail" name="leaderEmail" class="reg-input" placeholder="leader@college.edu or gmail.com" required autocomplete="off" />
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                  <div class="reg-input-wrap flex-1">
+                    <i class="fas fa-envelope reg-input-icon"></i>
+                    <input type="email" id="leaderEmail" name="leaderEmail" class="reg-input" placeholder="leader@college.edu or gmail.com" required autocomplete="off" />
+                  </div>
+                  <button type="button" id="btn-send-email-otp" class="btn-otp-action bg-slate-900 hover:bg-emerald-600 text-white font-bold text-xs px-4 py-3 rounded-xl border border-slate-900 inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap cursor-pointer transition-colors shadow-xs" onclick="handleSendEmailOTP()">
+                    <i class="fas fa-paper-plane text-xs"></i>
+                    <span>Send Verification Code</span>
+                  </button>
                 </div>
                 <span class="reg-error-msg" id="err-leaderEmail">Valid email address is required</span>
 
                 <!-- Email OTP Action Container -->
                 <div class="otp-verification-box mt-2" id="email-otp-box">
-                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                      <div class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                        <i class="fas fa-shield-halved text-emerald-600"></i>
-                        <span>Email Security Verification</span>
-                      </div>
-                      <p class="text-[11px] text-slate-500 mt-0.5">We will transmit a 6-digit verification code to verify your address</p>
-                    </div>
-                    <button type="button" id="btn-send-email-otp" class="btn-otp-action" onclick="handleSendEmailOTP()">
-                      <i class="fas fa-paper-plane text-xs"></i>
-                      <span>Send Verification Code</span>
-                    </button>
+                  <div id="email-otp-status-msg" class="text-[11px] text-slate-600 flex items-center gap-1.5">
+                    <i class="fas fa-shield-halved text-emerald-600"></i>
+                    <span>Click <strong>Send Verification Code</strong> to receive a 6-digit OTP at your email address.</span>
                   </div>
 
-                  <div id="email-otp-input-row" style="display: none; margin-top: 12px; padding-top: 10px; border-top: 1px dashed #CBD5E1;">
+                  <div id="email-otp-input-row" style="display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #CBD5E1;">
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                       <div class="reg-input-wrap flex-1">
                         <i class="fas fa-key reg-input-icon"></i>
                         <input type="text" id="emailOtpCode" aria-label="Enter 6-digit email verification OTP" class="reg-input font-mono tracking-widest uppercase text-center" placeholder="ENTER 6-DIGIT EMAIL CODE" maxlength="6" autocomplete="off" />
                       </div>
-                      <button type="button" id="btn-verify-email-otp" class="btn-otp-verify" onclick="handleVerifyEmailOTP()">
+                      <button type="button" id="btn-verify-email-otp" class="btn-otp-verify bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-4 py-3 rounded-xl inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap cursor-pointer transition-colors shadow-xs" onclick="handleVerifyEmailOTP()">
                         <i class="fas fa-check-circle"></i>
                         <span>Confirm Code</span>
                       </button>
@@ -478,14 +433,9 @@
                 </label>
                 <div class="reg-input-wrap">
                   <i class="fas fa-phone reg-input-icon"></i>
-                  <input type="tel" id="leaderPhone" name="leaderPhone" class="reg-input" placeholder="10-digit Indian Mobile (e.g. 9876543210)" maxlength="10" required autocomplete="off" />
+                  <input type="tel" id="leaderPhone" name="leaderPhone" class="reg-input" placeholder="10-digit mobile number" maxlength="10" required autocomplete="off" />
                 </div>
                 <span class="reg-error-msg" id="err-leaderPhone">Valid 10-digit mobile number is required</span>
-
-                <div id="phone-sms-unavailable-note" style="display: none;" class="mt-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 items-center gap-2">
-                  <i class="fas fa-circle-info text-blue-600"></i>
-                  <span>SMS OTP gateway is currently unconfigured; phone number format &amp; uniqueness are validated server-side while Email OTP remains mandatory.</span>
-                </div>
 
                 <!-- Phone OTP Verification Box (Activated automatically when SMS provider is configured) -->
                 <div class="otp-verification-box mt-2" id="phone-otp-box" style="display: none;">
@@ -522,214 +472,21 @@
                 </div>
               </div>
 
-              <!-- Anti-Bot CAPTCHA Challenge Container -->
-              <div class="captcha-container-box">
-                <div class="captcha-header">
-                  <span class="captcha-title">
-                    <i class="fas fa-robot text-blue-600"></i> Anti-Bot Security Verification
-                  </span>
-                  <button type="button" class="captcha-refresh-btn" onclick="fetchCaptchaChallenge()">
-                    <i class="fas fa-rotate"></i>
-                    <span>Refresh Question</span>
-                  </button>
-                </div>
-
-                <div class="captcha-content-row">
-                  <div class="captcha-challenge-badge" id="captcha-question-display">
-                    Loading challenge...
-                  </div>
-                  <div class="captcha-input-wrap">
-                    <div class="reg-input-wrap">
-                      <i class="fas fa-calculator reg-input-icon"></i>
-                      <input type="text" id="captchaAnswer" aria-label="Anti-bot math challenge answer" class="reg-input" placeholder="Your Answer (e.g. 24)" autocomplete="off" />
-                    </div>
-                  </div>
-                  <input type="hidden" id="captchaToken" value="" />
-                </div>
-                <span class="reg-error-msg" id="err-captchaAnswer">Please solve the math challenge to proceed</span>
-              </div>
-
-              <!-- Stage 1 Actions -->
-              <div class="reg-actions-row">
-                <button type="button" id="btn-stage1-next" class="btn-reg-primary" onclick="goToStep(2)">
-                  <span>CONTINUE TO TERMS &amp; RULES</span>
+              <!-- Step 1 Next Action -->
+              <div class="reg-actions-row justify-end mt-6 pt-5 border-t border-slate-200">
+                <button type="button" class="btn-reg-primary w-full sm:w-auto" id="btn-step1-next" onclick="goToStep(2)">
+                  <span>Continue to Squad Members</span>
                   <i class="fas fa-arrow-right"></i>
                 </button>
               </div>
+
             </div>
 
-            <!-- ==================== STAGE 2: TERMS AND CONDITIONS ==================== -->
-            <div id="step-2-content" class="reg-step-pane" style="display: none;">
-              <div class="reg-card-header">
-                <div>
-                  <div class="text-[11px] font-mono font-bold tracking-wider text-emerald-700 uppercase mb-1">Stage 2 of 5 • Rules &amp; Operational Terms</div>
-                  <h2 class="reg-card-title">
-                    <i class="fas fa-file-contract text-emerald-600"></i> OFFICIAL RULES &amp; COMPETITION TERMS
-                  </h2>
-                  <p class="reg-card-subtitle">Review the competition rules, on-campus conduct guidelines, and OD attendance policy</p>
-                </div>
-                <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-700 font-mono text-xs font-bold border border-slate-200">
-                  v2027.1
-                </span>
-              </div>
-
-              <!-- Official Notice Card -->
-              <div class="p-3.5 mb-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed flex items-start gap-2.5">
-                <i class="fas fa-circle-exclamation text-amber-600 mt-0.5 flex-shrink-0"></i>
-                <div>
-                  <strong>OFFICIAL NOTICE:</strong> Final formal legal terms and conditions will be provided by the organizing committee prior to competition commencement. The terms below represent the authoritative operational guidelines for XPLOITX 2027.
-                </div>
-              </div>
-
-              <!-- Terms Scrollable Container -->
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-[11px] font-mono text-slate-500">Scroll to the bottom of the terms to unlock the acceptance checkbox:</span>
-                <button type="button" onclick="const box=document.getElementById('terms-scroll-box'); if(box){ box.scrollTop=box.scrollHeight; handleTermsScroll(box); }" class="text-[11px] font-mono font-bold text-blue-700 hover:text-blue-900 underline cursor-pointer shrink-0">
-                  Jump to Bottom ↓
-                </button>
-              </div>
-              <div class="terms-scroll-wrapper">
-                <div class="terms-scroll-box" id="terms-scroll-box" onscroll="handleTermsScroll(this)">
-                  <div class="mb-3 pb-2 border-b border-slate-200">
-                    <div class="text-xs font-extrabold tracking-wider text-slate-900 uppercase">XPLOITX 2027 – NATIONAL TRACK</div>
-                    <div class="text-[11px] font-semibold text-emerald-700">Terms &amp; Conditions</div>
-                  </div>
-
-                  <h4 class="terms-section-title"><i class="fas fa-users text-emerald-600 text-xs"></i> 1. Eligibility &amp; Team Composition</h4>
-                  <p>XPLOITX 2027 National Track is an in-person, on-campus cybersecurity competition held at Prathyusha Engineering College, Chennai. Participation is strictly open to bona fide college and university students across India pursuing undergraduate or postgraduate programs.</p>
-                  <ul class="list-disc pl-5 mt-1.5 space-y-1">
-                    <li>Teams may consist of 1 to 4 members (1 Team Leader and up to 3 Squad Members).</li>
-                    <li>Each participant may register with only one team.</li>
-                    <li>All participants must provide valid institutional details during registration.</li>
-                  </ul>
-
-                  <h4 class="terms-section-title"><i class="fas fa-shield text-emerald-600 text-xs"></i> 2. On-Campus Code of Conduct &amp; Ethics</h4>
-                  <p>All participants must abide by Prathyusha Engineering College campus safety regulations, academic honesty, and ethical hacking principles.</p>
-                  <p class="mt-1.5 font-semibold text-slate-800">The following activities are strictly prohibited:</p>
-                  <ul class="list-disc pl-5 mt-1 space-y-1">
-                    <li>Denial-of-Service (DoS/DDoS) attacks against competition infrastructure or the college network.</li>
-                    <li>Physical tampering with networking hardware or event infrastructure.</li>
-                    <li>Unauthorized interference with fellow teams or their systems.</li>
-                    <li>Any activity that disrupts the competition or compromises its integrity.</li>
-                  </ul>
-
-                  <h4 class="terms-section-title"><i class="fas fa-file-invoice text-emerald-600 text-xs"></i> 3. Physical Attendance &amp; OD Letter Policy</h4>
-                  <p>Every registered team member must report physically to Prathyusha Engineering College, Chennai, on <strong>10 February 2027 by 08:00 AM IST</strong>, carrying a valid institutional identity card.</p>
-                  <ul class="list-disc pl-5 mt-1.5 space-y-1">
-                    <li>Physical on-campus entry check-in is mandatory.</li>
-                    <li>Official Anna University / Prathyusha Engineering College On-Duty (OD) letters are issued exclusively to participants who complete physical attendance check-in.</li>
-                    <li>Participants must follow the prescribed campus entry and verification procedures.</li>
-                  </ul>
-
-                  <h4 class="terms-section-title"><i class="fas fa-indian-rupee-sign text-emerald-600 text-xs"></i> 4. Fixed Package Pricing &amp; Modifications</h4>
-                  <p>The National Track operates under a fixed registration fee of <strong>₹150 per participant</strong>, structured as follows:</p>
-                  <div class="my-2.5 overflow-x-auto">
-                    <table class="w-full text-xs border border-slate-200 rounded-lg overflow-hidden bg-white">
-                      <thead class="bg-slate-100 text-slate-800 font-bold">
-                        <tr>
-                          <th class="text-left px-3 py-1.5 border-b border-slate-200">Team Composition</th>
-                          <th class="text-right px-3 py-1.5 border-b border-slate-200">Registration Fee</th>
-                        </tr>
-                      </thead>
-                      <tbody class="divide-y divide-slate-200">
-                        <tr>
-                          <td class="px-3 py-1.5">1 Member (Solo Leader)</td>
-                          <td class="px-3 py-1.5 text-right font-semibold">₹150</td>
-                        </tr>
-                        <tr>
-                          <td class="px-3 py-1.5">2 Members</td>
-                          <td class="px-3 py-1.5 text-right font-semibold">₹300</td>
-                        </tr>
-                        <tr>
-                          <td class="px-3 py-1.5">3 Members</td>
-                          <td class="px-3 py-1.5 text-right font-semibold">₹450</td>
-                        </tr>
-                        <tr>
-                          <td class="px-3 py-1.5">4 Members</td>
-                          <td class="px-3 py-1.5 text-right font-semibold">₹600</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <p class="mt-2 font-semibold text-slate-800">Registration Package Includes:</p>
-                  <ul class="list-disc pl-5 mt-1 space-y-1">
-                    <li>Full 24-hour event participation and competition access.</li>
-                    <li>Official On-Duty (OD) certificates, subject to attendance and verification requirements.</li>
-                  </ul>
-                  <p class="mt-2 font-semibold text-slate-800">Food &amp; Refreshments:</p>
-                  <p class="mt-0.5">Food and refreshments are not included in the registration fee. Food stalls and mess facilities will be available at the venue, allowing participants to purchase meals and refreshments as required. Food tokens will be provided at the venue for convenient food purchases.</p>
-                  <p class="mt-2 font-semibold text-slate-800">Additional Pricing Conditions:</p>
-                  <ul class="list-disc pl-5 mt-1 space-y-1">
-                    <li>₹0 hidden charges on the registration package.</li>
-                    <li>₹0 additional taxes on the stated registration fee.</li>
-                    <li>The registration fee covers only the specified event participation benefits and does not include food or refreshment expenses.</li>
-                    <li>Any post-registration squad composition changes must receive formal approval through the official Team Portal.</li>
-                  </ul>
-
-                  <h4 class="terms-section-title"><i class="fas fa-network-wired text-emerald-600 text-xs"></i> 5. Equipment &amp; Network Environment</h4>
-                  <p>Participants are expected to bring their own laptops and chargers.</p>
-                  <p class="mt-1.5 font-semibold text-slate-800">The organizers will provide:</p>
-                  <ul class="list-disc pl-5 mt-1 space-y-1">
-                    <li>Isolated gigabit LAN connections.</li>
-                    <li>Wi-Fi connectivity as a fallback.</li>
-                    <li>UPS power backup for network infrastructure.</li>
-                  </ul>
-                  <p class="mt-1.5">Organizers will not be liable for personal hardware damage incurred through improper power usage, faulty equipment, or external devices.</p>
-
-                  <h4 class="terms-section-title"><i class="fas fa-scale-balanced text-emerald-600 text-xs"></i> 6. Organizer Authority &amp; Disqualification</h4>
-                  <p>The XPLOITX 2027 Technical Committee and jury reserve the authority to make final decisions regarding challenge scoring, flag validations, rule violations, and competition disputes.</p>
-                  <p class="mt-1.5 font-semibold text-slate-800">The following activities may result in immediate disqualification:</p>
-                  <ul class="list-disc pl-5 mt-1 space-y-1">
-                    <li>Flag sharing between teams.</li>
-                    <li>Credential trading or unauthorized sharing of access credentials.</li>
-                    <li>Malicious activities targeting competition infrastructure.</li>
-                    <li>Any attempt to manipulate scores or compromise competition fairness.</li>
-                  </ul>
-                  <p class="mt-1.5">The Technical Committee's decisions regarding disqualification and competition disputes shall be final.</p>
-
-                  <h4 class="terms-section-title"><i class="fas fa-ban text-emerald-600 text-xs"></i> 7. Registration, Withdrawal &amp; Refund Policy</h4>
-                  <ul class="list-disc pl-5 mt-1 space-y-1">
-                    <li>All registration fees are strictly non-refundable once registration has been completed, regardless of the reason for cancellation or withdrawal.</li>
-                    <li>Participants who voluntarily leave or withdraw from the event while the competition is in progress will not be eligible to receive event participation certificates.</li>
-                    <li>No refund will be provided to participants who leave the event before its official conclusion.</li>
-                    <li>All participants are expected to remain present and comply with the event schedule and participation requirements.</li>
-                  </ul>
-                </div>
-
-                <!-- Scroll to bottom prompt -->
-                <div class="terms-scroll-prompt" id="terms-scroll-prompt">
-                  <i class="fas fa-arrow-down" id="terms-prompt-icon"></i>
-                  <span id="terms-prompt-text">Please scroll to the bottom of the terms to unlock the agreement checkbox.</span>
-                </div>
-
-                <!-- Terms Consent Checkbox (disabled until scrolled) -->
-                <div class="reg-consent-box">
-                  <input type="checkbox" id="termsConsent" class="reg-consent-checkbox" disabled onchange="handleTermsCheckboxChange(this)" />
-                  <label for="termsConsent" class="reg-consent-label cursor-pointer">
-                    I have read, understood, and agree to the <strong>XPLOITX 2027 Competition Rules, On-Campus Code of Conduct, and Operational Terms (v2027.1)</strong>. <span class="req">*</span>
-                  </label>
-                </div>
-                <span class="reg-error-msg" id="err-termsConsent" style="margin-left: 32px;">You must agree to the terms after scrolling to proceed</span>
-              </div>
-
-              <!-- Stage 2 Actions -->
-              <div class="reg-actions-row">
-                <button type="button" id="btn-stage2-back" class="btn-reg-back" onclick="goToStep(1)">
-                  <i class="fas fa-arrow-left"></i>
-                  <span>BACK</span>
-                </button>
-                <button type="button" id="btn-stage2-next" class="btn-reg-primary" onclick="goToStep(3)">
-                  <span>CONTINUE TO SQUAD MEMBERS</span>
-                  <i class="fas fa-arrow-right"></i>
-                </button>
-              </div>
-            </div>
-
-            <!-- ==================== STAGE 3: TEAM SIZE & SQUAD MEMBERS ==================== -->
+            <!-- ==================== SECTION 2: TEAM SIZE & SQUAD MEMBERS ==================== -->
             <div id="step-3-content" class="reg-step-pane" style="display: none;">
               <div class="reg-card-header">
                 <div>
-                  <div class="text-[11px] font-mono font-bold tracking-wider text-emerald-700 uppercase mb-1">Stage 3 of 5 • Team Size &amp; Member Details</div>
+                  <div class="text-[11px] font-mono font-bold tracking-wider text-emerald-700 uppercase mb-1">Section 2 of 3 • Team Size &amp; Member Details</div>
                   <h2 class="reg-card-title">
                     <i class="fas fa-users-gear text-emerald-600"></i> CHOOSE SQUAD SIZE &amp; ROSTER
                   </h2>
@@ -739,9 +496,23 @@
 
               <!-- Squad Size Selector Cards -->
               <div class="mb-6">
-                <label class="reg-label mb-2 block">
+                <label for="teamSizeSelect" class="reg-label mb-2 block">
                   <span>Select Total Team Size</span> <span class="req">*</span>
                 </label>
+
+                <!-- Mobile Compact Team Size Dropdown (< 640px) -->
+                <div class="sm:hidden mb-4" id="mobile-team-size-wrap">
+                  <div class="reg-input-wrap">
+                    <i class="fas fa-users reg-input-icon"></i>
+                    <select id="teamSizeSelect" class="reg-select" aria-label="Select Total Team Size" onchange="selectTeamSize(this.value)">
+                      <option value="1">1 Member (Solo Operative) — ₹150 Total</option>
+                      <option value="2" selected>2 Members (Leader + 1) — ₹300 Total</option>
+                      <option value="3">3 Members (Leader + 2) — ₹450 Total</option>
+                      <option value="4">4 Members (Full Squad) — ₹600 Total</option>
+                    </select>
+                  </div>
+                </div>
+
                 <div class="pricing-package-grid">
                   <div class="pricing-pkg-card" id="pkg-card-1" role="button" tabindex="0" onclick="selectTeamSize(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTeamSize(1);}">
                     <div class="pricing-pkg-header">
@@ -806,98 +577,42 @@
               </div>
 
               <!-- ==================== MANDATORY TECHNICAL READINESS CONFIRMATION ==================== -->
-              <section id="tech-readiness-section" class="mt-6 p-5 sm:p-6 bg-slate-50 border border-slate-200 rounded-2xl shadow-xs">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-200">
-                  <div>
-                    <div class="text-[11px] font-mono font-bold tracking-wider text-rose-700 uppercase mb-0.5">Mandatory Offline Requirement • All Participants</div>
-                    <h3 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
-                      <i class="fas fa-laptop-code text-emerald-600"></i>
-                      <span>MANDATORY TECHNICAL READINESS CONFIRMATION</span>
-                    </h3>
-                  </div>
-                  <span class="px-2.5 py-1 rounded bg-slate-200/70 text-slate-700 font-mono text-[11px] font-bold self-start sm:self-auto">
-                    v2027.1-TECH
-                  </span>
+              <section id="tech-readiness-section" class="mt-6 p-4 sm:p-5 bg-slate-50 border border-slate-200 rounded-2xl shadow-xs">
+                <div class="reg-consent-box" style="margin-top: 0;">
+                  <input type="checkbox" id="techReadinessConsent" class="reg-consent-checkbox" disabled onchange="handleTechReadinessCheckboxChange(this)" />
+                  <label for="techReadinessConsent" class="reg-consent-label cursor-pointer">
+                    I agree with the
+                    <button type="button" id="btn-open-tech-modal" onclick="openTechReadinessModal()" class="text-emerald-700 hover:text-emerald-900 font-bold underline cursor-pointer bg-transparent border-0 p-0 inline">
+                      Mandatory Technical Readiness Confirmation
+                    </button>
+                    (personal laptop &amp; own internet for all participants). <span class="req">*</span>
+                  </label>
                 </div>
-
-                <!-- Primary Official Notice -->
-                <div class="p-3.5 mb-4 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 leading-relaxed">
-                  XPLOITX 2027 National Offline CTF participants must bring their own laptops and arrange their own reliable internet connectivity. The college network is not suitable or guaranteed for the technical requirements of the CTF. Participants are strongly advised to bring a personal mobile hotspot with sufficient data.
-                </div>
-
-                <!-- Visual Separation Grid: 4 Key Pillars -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
-                  <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-start gap-2.5">
-                    <div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <i class="fas fa-laptop text-xs"></i>
-                    </div>
-                    <div>
-                      <div class="text-xs font-bold text-emerald-950">Mandatory Personal Laptop</div>
-                      <p class="text-[11px] text-emerald-800 mt-0.5 leading-snug">Bring your own functional laptop and power charger. Systems are not provided on-site.</p>
-                    </div>
-                  </div>
-
-                  <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200 flex items-start gap-2.5">
-                    <div class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <i class="fas fa-globe text-xs"></i>
-                    </div>
-                    <div>
-                      <div class="text-xs font-bold text-blue-950">Mandatory Own Internet</div>
-                      <p class="text-[11px] text-blue-800 mt-0.5 leading-snug">Every participant must arrange independent, reliable internet connectivity for the 24-hour CTF.</p>
-                    </div>
-                  </div>
-
-                  <div class="p-3 rounded-xl bg-rose-50/80 border border-rose-200 flex items-start gap-2.5">
-                    <div class="w-7 h-7 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <i class="fas fa-triangle-exclamation text-xs"></i>
-                    </div>
-                    <div>
-                      <div class="text-xs font-bold text-rose-950">College Network Warning</div>
-                      <p class="text-[11px] text-rose-800 mt-0.5 leading-snug">The college network is NOT suitable or guaranteed for CTF tooling, VPNs, or external targets.</p>
-                    </div>
-                  </div>
-
-                  <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 flex items-start gap-2.5">
-                    <div class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0 mt-0.5">
-                      <i class="fas fa-wifi text-xs"></i>
-                    </div>
-                    <div>
-                      <div class="text-xs font-bold text-amber-950">Recommended Mobile Hotspot</div>
-                      <p class="text-[11px] text-amber-800 mt-0.5 leading-snug">Strongly advised: Bring a personal 4G/5G mobile hotspot or dongle with sufficient data balance.</p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Individual Participant Acknowledgements Rule Banner -->
-                <div class="p-2.5 mb-4 rounded-lg bg-slate-100 border border-slate-200 text-[11px] font-semibold text-slate-700 flex items-center gap-2">
-                  <i class="fas fa-user-check text-emerald-600"></i>
-                  <span>Every participant (1–4 members) must individually confirm both declarations below. The team leader cannot accept on behalf of other participants.</span>
-                </div>
-
-                <!-- Dynamic Per-Participant Declaration Checkboxes -->
-                <div id="tech-readiness-participants-container" class="space-y-3">
-                  <!-- Dynamically rendered by register.js for Participant 1 (Leader) through teamSize -->
-                </div>
+                <p class="text-[11px] font-mono text-slate-500 mt-1.5 ml-8" id="tech-readiness-inline-hint">
+                  Click the link above and scroll to the bottom to unlock this checkbox.
+                </p>
+                <span class="reg-error-msg" id="err-techReadinessConsent" style="margin-left: 32px;">Please read and confirm the Mandatory Technical Readiness Confirmation</span>
               </section>
 
-              <!-- Stage 3 Actions -->
-              <div class="reg-actions-row">
-                <button type="button" id="btn-stage3-back" class="btn-reg-back" onclick="goToStep(2)">
+              <!-- Step 2 Navigation Actions -->
+              <div class="reg-actions-row justify-between mt-6 pt-5 border-t border-slate-200 gap-3">
+                <button type="button" class="btn-reg-back w-full sm:w-auto" onclick="goToStep(1)">
                   <i class="fas fa-arrow-left"></i>
-                  <span>BACK</span>
+                  <span>Back to Leader Info</span>
                 </button>
-                <button type="button" id="btn-stage3-next" class="btn-reg-primary" onclick="goToStep(4)">
-                  <span>CONTINUE TO REVIEW &amp; CONFIRM</span>
+                <button type="button" class="btn-reg-primary w-full sm:w-auto" id="btn-step2-next" onclick="goToStep(3)">
+                  <span>Continue to Review &amp; Payment</span>
                   <i class="fas fa-arrow-right"></i>
                 </button>
               </div>
+
             </div>
 
-            <!-- ==================== STAGE 4: REVIEW & CONFIRMATION ==================== -->
+            <!-- ==================== SECTION 3: REVIEW & PAYMENT ==================== -->
             <div id="step-4-content" class="reg-step-pane" style="display: none;">
               <div class="reg-card-header">
                 <div>
-                  <div class="text-[11px] font-mono font-bold tracking-wider text-emerald-700 uppercase mb-1">Stage 4 of 5 • Review &amp; Payment</div>
+                  <div class="text-[11px] font-mono font-bold tracking-wider text-emerald-700 uppercase mb-1">Section 3 of 3 • Review &amp; Payment</div>
                   <h2 class="reg-card-title">
                     <i class="fas fa-clipboard-check text-emerald-600"></i> REVIEW SQUAD &amp; COMPLETE PAYMENT
                   </h2>
@@ -952,93 +667,53 @@
                 <div class="review-card-item">
                   <div class="review-card-header">
                     <span class="review-card-title"><i class="fas fa-users text-emerald-600"></i> Squad Operatives Roster</span>
-                    <button type="button" class="review-edit-link" onclick="goToStep(3)">Edit</button>
+                    <button type="button" class="review-edit-link" onclick="goToStep(2)">Edit</button>
                   </div>
                   <div id="rev-squad-roster" class="space-y-2 text-xs text-slate-700">
                     <!-- Populated dynamically -->
                   </div>
                 </div>
 
-                <!-- Summary 3: Payment Verification & Dynamic NPCI Gateway -->
+                <!-- Summary 3: Payment Verification & UPI QR -->
                 <div class="payment-review-card bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-sm text-slate-800">
-                  <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3.5 mb-4 border-b border-slate-200 gap-2">
-                    <div>
-                      <div class="flex items-center gap-2">
-                        <span class="px-2.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-mono text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5">
-                          <i class="fas fa-shield-halved text-emerald-600"></i>
-                          <span>NPCI UPI INTENT GATEWAY</span>
-                        </span>
-                        <span class="text-slate-300 text-xs">•</span>
-                        <span class="text-slate-500 text-xs font-mono">XPLOITX 2027</span>
+                  <!-- Unified Single Payment Card (Beneficiary + QR + Amount + Mobile UPI Button) -->
+                  <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 sm:p-6 mb-5 shadow-xs">
+                    <div class="flex flex-col items-center text-center">
+                      <div class="flex flex-wrap items-center justify-center gap-2 mb-1">
+                        <strong class="text-slate-900 text-base sm:text-lg tracking-wide font-sans">PEC Cyber Security / XploitX</strong>
+                        <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-100 text-emerald-800 border border-emerald-200 font-mono uppercase">Verified</span>
                       </div>
-                      <h4 class="text-slate-900 text-lg font-extrabold mt-1 tracking-tight">Dynamic UPI Payment Gateway</h4>
-                      <p class="text-[11px] text-slate-500 font-normal mt-0.5">Encrypted, server-controlled NPCI payment with pre-filled exact token package fee.</p>
-                    </div>
-                    <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 self-start sm:self-auto">
-                      ₹0 HIDDEN FEES • ₹0 TAXES
-                    </span>
-                  </div>
+                      <span class="text-xs text-slate-500 mb-4">Dept. of Cyber Security, Prathyusha Engineering College</span>
 
-                  <!-- Fee summary strip -->
-                  <div class="p-3.5 mb-5 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between">
-                    <div>
-                      <span class="text-xs font-semibold text-slate-600 block font-mono">Calculated Package Fee:</span>
-                      <span class="text-[11px] text-slate-500 font-mono" id="rev-fee-breakdown">₹150 × 2 Members = ₹300 Total</span>
-                    </div>
-                    <div class="text-right">
-                      <span class="text-2xl sm:text-3xl font-black text-emerald-600 font-mono tracking-tight" id="rev-total-fee">₹300</span>
-                      <span class="text-[10px] text-emerald-700 block uppercase font-bold tracking-wider">Includes Arena Access &amp; OD</span>
-                    </div>
-                  </div>
-
-                  <!-- Beneficiary & QR Showcase Grid -->
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-stretch mb-5">
-                    <!-- Left: Beneficiary & VPA Specs -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
-                      <div>
-                        <span class="font-mono text-[10px] text-slate-500 uppercase tracking-widest block font-medium">OFFICIAL BENEFICIARY NAME</span>
-                        <div class="flex items-center gap-2 mt-1">
-                          <strong class="text-slate-900 text-base sm:text-lg tracking-wide font-sans">PEC Cyber Security / XploitX</strong>
-                          <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-100 text-emerald-800 border border-emerald-200 font-mono uppercase">Verified</span>
-                        </div>
-                        <span class="text-xs text-slate-500 block mt-0.5">Dept. of Cyber Security, Prathyusha Engineering College</span>
-                      </div>
-
-                      <div class="pt-3 border-t border-slate-200">
-                        <span class="font-mono text-[10px] text-slate-500 uppercase tracking-widest block font-medium mb-1.5">OFFICIAL UPI ID / VPA</span>
-                        <div class="flex items-center gap-2">
-                          <code id="display-upi-id" class="bg-white border border-slate-300 rounded-lg px-3 py-2 text-emerald-700 font-mono text-xs sm:text-sm font-bold flex-1 select-all tracking-wide truncate">8122079494@pthdfc</code>
-                          <button type="button" onclick="copyUpiId()" id="btn-copy-upi" class="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-100 text-slate-800 font-mono text-xs font-semibold inline-flex items-center gap-1.5 transition-colors border border-slate-300 shadow-xs" title="Copy UPI ID">
-                            <i class="fas fa-copy text-xs text-slate-500" id="copy-upi-icon"></i>
-                            <span id="copy-upi-text">COPY</span>
-                          </button>
-                        </div>
-                      </div>
-
-                      <div class="pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-mono">
-                        <span class="text-slate-500">Transaction Reference:</span>
-                        <span class="text-blue-600 font-bold tracking-wider" id="dynamic-tx-ref">XP-2027-INIT</span>
-                      </div>
-                    </div>
-
-                    <!-- Right: Dynamic QR Code Box -->
-                    <div class="flex flex-col items-center justify-center bg-slate-50 border border-slate-200 rounded-xl p-5 text-center shadow-xs">
                       <div class="font-mono text-[11px] font-bold text-emerald-700 uppercase tracking-widest mb-1.5 flex items-center gap-1.5">
                         <i class="fas fa-qrcode text-emerald-600"></i>
-                        <span id="dynamic-qr-title">DYNAMIC NPCI QR (₹300)</span>
+                        <span id="dynamic-qr-title">UPI QR (₹300)</span>
                       </div>
                       <p class="text-[11px] text-slate-500 mb-3 font-normal">Pre-configured with official payee and exact package amount.</p>
-                      
+
                       <div class="bg-white p-3 rounded-xl shadow-md border border-slate-200 inline-block">
                         <a id="qr-code-link" href="upi://pay?pa=8122079494@pthdfc&pn=XploitX%202027%20CTF%20Registration&am=300&cu=INR" title="Scan or Click to Pay via UPI" rel="noopener noreferrer">
                           <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&ecc=H&data=upi%3A%2F%2Fpay%3Fpa%3D8122079494%40pthdfc%26pn%3DXploitX%25202027%2520CTF%2520Registration%26am%3D300%26cu%3DINR" id="qr-code-img" alt="Scan to pay" class="w-40 h-40 object-contain mx-auto" />
                         </a>
                       </div>
 
-                      <div class="mt-3 text-[11px] text-slate-600 space-y-1">
-                        <span class="block text-slate-900 font-mono text-xs font-semibold">SCAN WITH ANY UPI APP</span>
-                        <span class="text-slate-500 font-mono text-[10px] block">Google Pay • PhonePe • Paytm • BHIM • Cred • Banking Apps</span>
+                      <!-- Amount Display Below QR Code -->
+                      <div class="mt-4 pt-3 border-t border-slate-200/80 w-full max-w-xs text-center">
+                        <span class="text-2xl sm:text-3xl font-black text-emerald-600 font-mono tracking-tight block" id="rev-total-fee">₹300</span>
+                        <span class="text-[11px] text-slate-500 font-mono block mt-0.5" id="rev-fee-breakdown">₹150 × 2 Members = ₹300 Total</span>
+                        <span class="text-[10px] text-emerald-700 block uppercase font-bold tracking-wider mt-1">Includes Arena Access &amp; OD</span>
                       </div>
+
+                      <div class="mt-3 text-[11px] text-slate-600">
+                        <span class="block text-slate-900 font-mono text-xs font-semibold">SCAN WITH ANY UPI APP</span>
+                      </div>
+
+                      <!-- Mobile 1-Tap Pay via UPI App Chooser -->
+                      <a id="btn-pay-via-upi" href="upi://pay?pa=8122079494@pthdfc&pn=XploitX%202027%20CTF&am=300.00&cu=INR" onclick="handleMobileUpiClick()" class="mt-4 w-full max-w-xs mx-auto inline-flex md:hidden items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs tracking-wide shadow-sm transition-colors">
+                        <i class="fas fa-mobile-screen-button text-sm"></i>
+                        <span id="pay-upi-amount-label">Pay ₹300 via UPI App</span>
+                      </a>
+                      <span class="mt-1.5 text-[10px] text-slate-500 md:hidden block">Opens your installed UPI apps and returns you here after payment.</span>
                     </div>
                   </div>
 
@@ -1093,33 +768,61 @@
                       <strong>Official Security Notice:</strong> Never share your UPI PIN. Payments are direct and verifiable by UTR against bank records.
                     </p>
                   </div>
-                  <!-- Stage 4 Re-Verification CAPTCHA (Only revealed if a 4xx submission refreshed the single-use challenge) -->
-                  <div id="stage4-captcha-box" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="text-xs font-bold text-amber-900 uppercase tracking-wider">
-                        <i class="fas fa-shield-halved text-amber-600"></i> Security Check Refreshed — Solve to Retry
+
+                  <!-- Official Rules & Competition Terms Consent (After Payment Proof) -->
+                  <div class="p-4 sm:p-5 bg-slate-50 border border-slate-200 rounded-2xl">
+                    <div class="reg-consent-box" style="margin-top: 0;">
+                      <input type="checkbox" id="termsConsent" class="reg-consent-checkbox" disabled onchange="handleTermsCheckboxChange(this)" />
+                      <label for="termsConsent" class="reg-consent-label cursor-pointer">
+                        I agree with
+                        <button type="button" id="btn-open-terms-modal" onclick="openTermsModal()" class="text-emerald-700 hover:text-emerald-900 font-bold underline cursor-pointer bg-transparent border-0 p-0 inline">
+                          Terms and Conditions
+                        </button>
+                        (Official Rules &amp; Competition Terms v2027.1). <span class="req">*</span>
+                      </label>
+                    </div>
+                    <p class="text-[11px] font-mono text-slate-500 mt-1.5 ml-8" id="terms-inline-hint">
+                      Click "Terms and Conditions" above and scroll to the bottom to unlock this checkbox.
+                    </p>
+                    <span class="reg-error-msg" id="err-termsConsent" style="margin-left: 32px;">You must read and agree to the Terms and Conditions to proceed</span>
+                  </div>
+
+                  <!-- Anti-Bot CAPTCHA Challenge Container (Right before Submit) -->
+                  <div class="captcha-container-box">
+                    <div class="captcha-header">
+                      <span class="captcha-title">
+                        <i class="fas fa-robot text-blue-600"></i> Anti-Bot Security Verification
                       </span>
-                      <button type="button" class="text-xs font-semibold text-amber-800 hover:text-amber-950 underline cursor-pointer" onclick="fetchCaptchaChallenge()">
-                        <i class="fas fa-rotate"></i> New Question
+                      <button type="button" class="captcha-refresh-btn" onclick="fetchCaptchaChallenge()">
+                        <i class="fas fa-rotate"></i>
+                        <span>Refresh Question</span>
                       </button>
                     </div>
-                    <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-                      <div class="captcha-challenge-badge text-xs font-bold" id="stage4-captcha-question-display">
-                        Loading security challenge...
+
+                    <div class="captcha-content-row">
+                      <div class="captcha-challenge-badge" id="captcha-question-display">
+                        Loading challenge...
                       </div>
-                      <input type="text" id="stage4CaptchaAnswer" aria-label="Refreshed anti-bot math challenge answer" class="reg-input sm:max-w-[200px]" placeholder="Enter Answer" autocomplete="off" oninput="syncStage4CaptchaAnswer(this.value)" />
+                      <div class="captcha-input-wrap">
+                        <div class="reg-input-wrap">
+                          <i class="fas fa-calculator reg-input-icon"></i>
+                          <input type="text" id="captchaAnswer" aria-label="Anti-bot math challenge answer" class="reg-input" placeholder="Your Answer (e.g. 24)" autocomplete="off" />
+                        </div>
+                      </div>
+                      <input type="hidden" id="captchaToken" value="" />
                     </div>
+                    <span class="reg-error-msg" id="err-captchaAnswer">Please solve the math challenge to proceed</span>
                   </div>
                 </div>
               </div>
 
-              <!-- Stage 4 Actions -->
-              <div class="reg-actions-row">
-                <button type="button" id="btn-stage4-back" class="btn-reg-back" onclick="goToStep(3)">
+              <!-- Final Submit Action -->
+              <div class="reg-actions-row justify-between mt-6 pt-5 border-t border-slate-200 gap-3">
+                <button type="button" class="btn-reg-back w-full sm:w-auto" onclick="goToStep(2)">
                   <i class="fas fa-arrow-left"></i>
-                  <span>EDIT DETAILS</span>
+                  <span>Back to Squad Members</span>
                 </button>
-                <button type="button" class="btn-reg-primary" id="submit-btn" onclick="handleFinalSubmit()">
+                <button type="button" class="btn-reg-primary w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed" id="submit-btn" disabled onclick="handleFinalSubmit()">
                   <i class="fas fa-shield-halved"></i>
                   <span>CONFIRM &amp; COMPLETE REGISTRATION</span>
                 </button>
@@ -1333,7 +1036,7 @@
       <div class="swiss-footer-grid">
         <!-- Brand Column -->
         <div class="swiss-footer-brand">
-          <img src="/assets/brand/xploitx_logo.png" alt="XPLOITX 2.0 Logo" class="swiss-footer-logo">
+          <img src="/assets/brand/xploitx_logo.png" alt="XPLOITX 3rd Edition Logo" class="swiss-footer-logo">
           <p class="swiss-footer-tagline">
             A global platform for the next generation of cybersecurity talent. Think. Exploit. Defend.
           </p>
@@ -1395,10 +1098,233 @@
     </div>
   </footer>
 
+  <!-- ==================== TERMS & CONDITIONS MODAL ==================== -->
+  <div id="terms-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="terms-modal-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-200 bg-slate-50">
+        <div>
+          <div class="text-[11px] font-mono font-bold tracking-wider text-emerald-700 uppercase">Rules &amp; Operational Terms • v2027.1</div>
+          <h3 id="terms-modal-title" class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <i class="fas fa-file-contract text-emerald-600"></i> OFFICIAL RULES &amp; COMPETITION TERMS
+          </h3>
+        </div>
+        <button type="button" onclick="closeTermsModal()" aria-label="Close Terms and Conditions" class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center cursor-pointer">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-hidden flex flex-col gap-3 flex-1">
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed flex items-start gap-2.5">
+          <i class="fas fa-circle-exclamation text-amber-600 mt-0.5 flex-shrink-0"></i>
+          <div>
+            <strong>OFFICIAL NOTICE:</strong> Final formal legal terms and conditions will be provided by the organizing committee prior to competition commencement. The terms below represent the authoritative operational guidelines for XPLOITX 2027.
+          </div>
+        </div>
+        <div class="terms-scroll-box flex-1" id="terms-scroll-box" onscroll="handleTermsScroll(this)">
+          <div class="mb-3 pb-2 border-b border-slate-200">
+            <div class="text-xs font-extrabold tracking-wider text-slate-900 uppercase">XPLOITX 2027 – NATIONAL TRACK</div>
+            <div class="text-[11px] font-semibold text-emerald-700">Terms &amp; Conditions</div>
+          </div>
+
+          <h4 class="terms-section-title"><i class="fas fa-users text-emerald-600 text-xs"></i> 1. Eligibility &amp; Team Composition</h4>
+          <p>XPLOITX 2027 National Track is an in-person, on-campus cybersecurity competition held at Prathyusha Engineering College, Chennai. Participation is strictly open to bona fide college and university students across India pursuing undergraduate or postgraduate programs.</p>
+          <ul class="list-disc pl-5 mt-1.5 space-y-1">
+            <li>Teams may consist of 1 to 4 members (1 Team Leader and up to 3 Squad Members).</li>
+            <li>Each participant may register with only one team.</li>
+            <li>All participants must provide valid institutional details during registration.</li>
+          </ul>
+
+          <h4 class="terms-section-title"><i class="fas fa-shield text-emerald-600 text-xs"></i> 2. On-Campus Code of Conduct &amp; Ethics</h4>
+          <p>All participants must abide by Prathyusha Engineering College campus safety regulations, academic honesty, and ethical hacking principles.</p>
+          <p class="mt-1.5 font-semibold text-slate-800">The following activities are strictly prohibited:</p>
+          <ul class="list-disc pl-5 mt-1 space-y-1">
+            <li>Denial-of-Service (DoS/DDoS) attacks against competition infrastructure or the college network.</li>
+            <li>Physical tampering with networking hardware or event infrastructure.</li>
+            <li>Unauthorized interference with fellow teams or their systems.</li>
+            <li>Any activity that disrupts the competition or compromises its integrity.</li>
+          </ul>
+
+          <h4 class="terms-section-title"><i class="fas fa-file-invoice text-emerald-600 text-xs"></i> 3. Physical Attendance &amp; OD Letter Policy</h4>
+          <p>Every registered team member must report physically to Prathyusha Engineering College, Chennai, on <strong>10 February 2027 by 08:00 AM IST</strong>, carrying a valid institutional identity card.</p>
+          <ul class="list-disc pl-5 mt-1.5 space-y-1">
+            <li>Physical on-campus entry check-in is mandatory.</li>
+            <li>Official Anna University / Prathyusha Engineering College On-Duty (OD) letters are issued exclusively to participants who complete physical attendance check-in.</li>
+            <li>Participants must follow the prescribed campus entry and verification procedures.</li>
+          </ul>
+
+          <h4 class="terms-section-title"><i class="fas fa-indian-rupee-sign text-emerald-600 text-xs"></i> 4. Fixed Package Pricing &amp; Modifications</h4>
+          <p>The National Track operates under a fixed registration fee of <strong>₹150 per participant</strong>, structured as follows:</p>
+          <div class="my-2.5 overflow-x-auto">
+            <table class="w-full text-xs border border-slate-200 rounded-lg overflow-hidden bg-white">
+              <thead class="bg-slate-100 text-slate-800 font-bold">
+                <tr>
+                  <th class="text-left px-3 py-1.5 border-b border-slate-200">Team Composition</th>
+                  <th class="text-right px-3 py-1.5 border-b border-slate-200">Registration Fee</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="px-3 py-1.5">1 Member (Solo Leader)</td>
+                  <td class="px-3 py-1.5 text-right font-semibold">₹150</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-1.5">2 Members</td>
+                  <td class="px-3 py-1.5 text-right font-semibold">₹300</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-1.5">3 Members</td>
+                  <td class="px-3 py-1.5 text-right font-semibold">₹450</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-1.5">4 Members</td>
+                  <td class="px-3 py-1.5 text-right font-semibold">₹600</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-2 font-semibold text-slate-800">Registration Package Includes:</p>
+          <ul class="list-disc pl-5 mt-1 space-y-1">
+            <li>Full 24-hour event participation and competition access.</li>
+            <li>Official On-Duty (OD) certificates, subject to attendance and verification requirements.</li>
+          </ul>
+          <p class="mt-2 font-semibold text-slate-800">Food &amp; Refreshments:</p>
+          <p class="mt-0.5">Food and refreshments are not included in the registration fee. Food stalls and mess facilities will be available at the venue, allowing participants to purchase meals and refreshments as required. Food tokens will be provided at the venue for convenient food purchases.</p>
+          <p class="mt-2 font-semibold text-slate-800">Additional Pricing Conditions:</p>
+          <ul class="list-disc pl-5 mt-1 space-y-1">
+            <li>₹0 hidden charges on the registration package.</li>
+            <li>₹0 additional taxes on the stated registration fee.</li>
+            <li>The registration fee covers only the specified event participation benefits and does not include food or refreshment expenses.</li>
+            <li>Any post-registration squad composition changes must receive formal approval through the official Team Portal.</li>
+          </ul>
+
+          <h4 class="terms-section-title"><i class="fas fa-network-wired text-emerald-600 text-xs"></i> 5. Equipment &amp; Network Environment</h4>
+          <p>Participants are expected to bring their own laptops and chargers.</p>
+          <p class="mt-1.5 font-semibold text-slate-800">The organizers will provide:</p>
+          <ul class="list-disc pl-5 mt-1 space-y-1">
+            <li>Isolated gigabit LAN connections.</li>
+            <li>Wi-Fi connectivity as a fallback.</li>
+            <li>UPS power backup for network infrastructure.</li>
+          </ul>
+          <p class="mt-1.5">Organizers will not be liable for personal hardware damage incurred through improper power usage, faulty equipment, or external devices.</p>
+
+          <h4 class="terms-section-title"><i class="fas fa-scale-balanced text-emerald-600 text-xs"></i> 6. Organizer Authority &amp; Disqualification</h4>
+          <p>The XPLOITX 2027 Technical Committee and jury reserve the authority to make final decisions regarding challenge scoring, flag validations, rule violations, and competition disputes.</p>
+          <p class="mt-1.5 font-semibold text-slate-800">The following activities may result in immediate disqualification:</p>
+          <ul class="list-disc pl-5 mt-1 space-y-1">
+            <li>Flag sharing between teams.</li>
+            <li>Credential trading or unauthorized sharing of access credentials.</li>
+            <li>Malicious activities targeting competition infrastructure.</li>
+            <li>Any attempt to manipulate scores or compromise competition fairness.</li>
+          </ul>
+          <p class="mt-1.5">The Technical Committee's decisions regarding disqualification and competition disputes shall be final.</p>
+
+          <h4 class="terms-section-title"><i class="fas fa-ban text-emerald-600 text-xs"></i> 7. Registration, Withdrawal &amp; Refund Policy</h4>
+          <ul class="list-disc pl-5 mt-1 space-y-1">
+            <li>All registration fees are strictly non-refundable once registration has been completed, regardless of the reason for cancellation or withdrawal.</li>
+            <li>Participants who voluntarily leave or withdraw from the event while the competition is in progress will not be eligible to receive event participation certificates.</li>
+            <li>No refund will be provided to participants who leave the event before its official conclusion.</li>
+            <li>All participants are expected to remain present and comply with the event schedule and participation requirements.</li>
+          </ul>
+        </div>
+        <div class="terms-scroll-prompt" id="terms-scroll-prompt">
+          <i class="fas fa-arrow-down" id="terms-prompt-icon"></i>
+          <span id="terms-prompt-text">Please scroll to the bottom of the terms to unlock the agreement checkbox.</span>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-2">
+        <button type="button" onclick="closeTermsModal()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
+          Close &amp; Return to Form
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TECHNICAL READINESS MODAL ==================== -->
+  <div id="tech-readiness-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="tech-modal-title">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-200 bg-slate-50">
+        <div>
+          <div class="text-[11px] font-mono font-bold tracking-wider text-rose-700 uppercase">Mandatory Offline Requirement • v2027.1-TECH</div>
+          <h3 id="tech-modal-title" class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <i class="fas fa-laptop-code text-emerald-600"></i> MANDATORY TECHNICAL READINESS CONFIRMATION
+          </h3>
+        </div>
+        <button type="button" onclick="closeTechReadinessModal()" aria-label="Close Technical Readiness Confirmation" class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center cursor-pointer">
+          <i class="fas fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-hidden flex flex-col gap-3 flex-1">
+        <div class="terms-scroll-box flex-1" id="tech-readiness-scroll-box" onscroll="handleTechReadinessScroll(this)">
+          <div class="p-3.5 mb-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+            XPLOITX 2027 National Offline CTF participants must bring their own laptops and arrange their own reliable internet connectivity. The college network is not suitable or guaranteed for the technical requirements of the CTF. Participants are strongly advised to bring a personal mobile hotspot with sufficient data.
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-start gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i class="fas fa-laptop text-xs"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-emerald-950">Mandatory Personal Laptop</div>
+                <p class="text-[11px] text-emerald-800 mt-0.5 leading-snug">Bring your own functional laptop and power charger. Systems are not provided on-site.</p>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200 flex items-start gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i class="fas fa-globe text-xs"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-blue-950">Mandatory Own Internet</div>
+                <p class="text-[11px] text-blue-800 mt-0.5 leading-snug">Every participant must arrange independent, reliable internet connectivity for the 24-hour CTF.</p>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-rose-50/80 border border-rose-200 flex items-start gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i class="fas fa-triangle-exclamation text-xs"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-rose-950">College Network Warning</div>
+                <p class="text-[11px] text-rose-800 mt-0.5 leading-snug">The college network is NOT suitable or guaranteed for CTF tooling, VPNs, or external targets.</p>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200 flex items-start gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i class="fas fa-wifi text-xs"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-amber-950">Recommended Mobile Hotspot</div>
+                <p class="text-[11px] text-amber-800 mt-0.5 leading-snug">Strongly advised: Bring a personal 4G/5G mobile hotspot or dongle with sufficient data balance.</p>
+              </div>
+            </div>
+          </div>
+
+          <h4 class="terms-section-title"><i class="fas fa-user-check text-emerald-600 text-xs"></i> Participant Technical Declaration</h4>
+          <p>By confirming this Mandatory Technical Readiness declaration on behalf of yourself and every member of your registered squad (1–4 participants):</p>
+          <ul class="list-disc pl-5 mt-1.5 space-y-1">
+            <li>Each participant confirms they will bring their own functional personal laptop and charger for the full duration of the 24-hour offline CTF.</li>
+            <li>Each participant confirms they will arrange their own independent, reliable internet connectivity (such as a personal 4G/5G mobile hotspot or dongle with sufficient data).</li>
+            <li>Participants acknowledge that the college campus network is not guaranteed or suitable for CTF tooling, VPNs, or external challenge targets, and the organizers bear no liability for personal internet or hardware unavailability.</li>
+          </ul>
+        </div>
+        <div class="terms-scroll-prompt" id="tech-scroll-prompt">
+          <i class="fas fa-arrow-down" id="tech-prompt-icon"></i>
+          <span id="tech-prompt-text">Please scroll to the bottom of this notice to unlock the confirmation checkbox.</span>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-2">
+        <button type="button" onclick="closeTechReadinessModal()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer">
+          Close &amp; Return to Form
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Scripts -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="/js/script.js?v=4.2"></script>
-  <script src="/js/register.js?v=4.3"></script>
+  <script src="/js/register.js?v=4.4"></script>
 </body>
 </html>

@@ -186,6 +186,7 @@ test('Full Security, Registration, Portal, OD Lifecycle, RBAC/MFA & Attendance I
         okFd.append('members', JSON.stringify(baseMembers));
         okFd.append('paymentProof', new Blob([createValidPngBuffer()], { type: 'image/png' }), 'receipt.png');
 
+        const beforeConfirmEmails = smtp.capturedEmails.length;
         const regRes = await fetch(`${baseUrl}/api/auth/register-with-payment`, { method: 'POST', body: okFd });
         const regData = await regRes.json();
         assert.equal(regRes.status, 201);
@@ -194,6 +195,14 @@ test('Full Security, Registration, Portal, OD Lifecycle, RBAC/MFA & Attendance I
         assert.equal(regData.status, 'PENDING_PAYMENT_VERIFICATION');
         assert.equal(regData.amountInr, 300);
         assert.equal(regData.teamId, 'XCTF-27-0001');
+        assert.equal(regData.emailDelivered, true);
+        const confirmMailRecipients = smtp.capturedEmails
+            .slice(beforeConfirmEmails)
+            .filter((m) => String(m.raw || '').includes(regData.teamId))
+            .flatMap((m) => (m.to || []).map((addr) => String(addr).replace(/[<>]/g, '').trim().toLowerCase()));
+        for (const member of baseMembers) {
+            assert.ok(confirmMailRecipients.includes(member.email.toLowerCase()), `Confirmation email must be sent to ${member.email}`);
+        }
         registeredTeamId = regData.teamId;
 
         // 4. Anti-enumeration check on public check-email endpoint

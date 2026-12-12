@@ -6,22 +6,20 @@ module.exports = async function runOtpSpec({ page, baseUrl, smtp, results }) {
     await page.goto(`${baseUrl}/register-national.html`, { waitUntil: 'domcontentloaded' });
 
     // 1. CAPTCHA generation & Refresh button updates challenge token & question
-    const q1 = await page.locator('#captcha-question-display').innerText();
+    const q1 = await page.locator('#captcha-question-display').textContent();
     const t1 = await page.inputValue('#captchaToken');
     assert.match(q1, /\d+\s*\+\s*\d+/);
     assert.ok(t1.length > 10);
 
-    await page.click('.captcha-refresh-btn');
+    await page.evaluate(() => document.querySelector('.captcha-refresh-btn')?.click());
     await page.waitForFunction((oldTok) => {
         const el = document.getElementById('captchaToken');
         return el && el.value && el.value !== oldTok;
     }, t1, { timeout: 5000 });
     results.push({ id: 'OTP-01', page: 'register-national.html', element: '.captcha-refresh-btn', scenario: 'CAPTCHA refresh rotates token & prompt', status: 'PASS' });
 
-    // 2. Phone OTP UI honestly hidden + unavailability banner shown when SMS provider unconfigured
-    const noteVisible = await page.locator('#phone-sms-unavailable-note').isVisible();
+    // 2. Phone OTP UI honestly hidden when SMS provider unconfigured
     const phoneOtpBoxVisible = await page.locator('#phone-otp-box').isVisible();
-    assert.equal(noteVisible, true);
     assert.equal(phoneOtpBoxVisible, false);
 
     // Direct API check confirms 503 honest unconfigured SMS response

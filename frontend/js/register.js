@@ -27,6 +27,8 @@
     let termsAccepted = false;
     let termsAcceptedAt = null;
     let termsVersion = 'v2027.1';
+    let techReadinessScrolledToBottom = false;
+    let techReadinessAccepted = false;
     let uploadedPaymentBase64 = '';
     let uploadedPaymentFile = null;
     let draftToken = null;
@@ -59,8 +61,13 @@
         setupEventListeners();
         loadCapabilitiesConfig();
         fetchCaptchaChallenge();
-        checkExistingDraft();
+        try { localStorage.removeItem('xploitx_reg_draft'); } catch (_) {}
+        renderTechReadinessDeclarations(selectedTeamSize);
         updateUIForStep(1);
+        try {
+            populateReviewSummary();
+        } catch (_) {}
+        updateRegisterSubmitLock();
     }
 
     async function loadCapabilitiesConfig() {
@@ -80,6 +87,7 @@
         if (!phoneOtpRequired) {
             isPhoneVerified = true;
         }
+        updateRegisterSubmitLock();
     }
 
     if (document.readyState === 'loading') {
@@ -92,21 +100,16 @@
         stepNodes = [
             document.getElementById('step-node-1'),
             document.getElementById('step-node-2'),
-            document.getElementById('step-node-3'),
-            document.getElementById('step-node-4'),
-            document.getElementById('step-node-5')
+            document.getElementById('step-node-3')
         ];
 
         stepLines = [
             document.getElementById('step-line-1'),
-            document.getElementById('step-line-2'),
-            document.getElementById('step-line-3'),
-            document.getElementById('step-line-4')
+            document.getElementById('step-line-2')
         ];
 
         stepPanes = [
             document.getElementById('step-1-content'),
-            document.getElementById('step-2-content'),
             document.getElementById('step-3-content'),
             document.getElementById('step-4-content'),
             document.getElementById('step-5-content')
@@ -148,12 +151,11 @@
             }
         });
 
-        // Auto-save draft on inputs
+        // Keep submit lock synchronized on form changes
         const form = document.getElementById('ctf-registration-form');
         if (form) {
-            form.addEventListener('input', debounce(function () {
-                saveRegistrationDraft(false);
-            }, 1000));
+            form.addEventListener('input', updateRegisterSubmitLock);
+            form.addEventListener('change', updateRegisterSubmitLock);
         }
 
         // Drag & Drop for payment screenshot
@@ -203,7 +205,7 @@
     };
 
     window.goToStep = async function (targetStep) {
-        if (targetStep < 1 || targetStep > 5) return;
+        if (targetStep < 1 || targetStep > 4) return;
 
         // If advancing, validate current step first
         if (targetStep > currentStep) {
@@ -221,10 +223,6 @@
         }
 
         if (targetStep === 3) {
-            renderTechReadinessDeclarations(selectedTeamSize);
-        }
-
-        if (targetStep === 4) {
             try {
                 populateReviewSummary();
             } catch (err) {
@@ -232,73 +230,50 @@
             }
         }
 
-        // Save progress to draft
-        saveRegistrationDraft(false);
-
         updateUIForStep(targetStep);
         window.scrollTo({ top: 120, behavior: 'smooth' });
     };
 
     const STEP_TITLES = {
         1: 'Leader Info',
-        2: 'Terms & Rules',
-        3: 'Squad Members',
-        4: 'Review & Pay',
-        5: 'Confirmation'
+        2: 'Squad Members',
+        3: 'Review & Pay',
+        4: 'Confirmation'
     };
 
     function updateUIForStep(step) {
         currentStep = step;
+        stepPanes.forEach((pane, idx) => {
+            if (pane) pane.style.display = (idx + 1 === step) ? 'block' : 'none';
+        });
 
-        // Update Mobile Step Summary Banner
-        const mobStepNum = document.getElementById('mobile-step-num');
-        const mobStepTitle = document.getElementById('mobile-step-title');
-        const mobProgressBar = document.getElementById('mobile-step-progress-bar');
-        if (mobStepNum) mobStepNum.textContent = step;
-        if (mobStepTitle) mobStepTitle.textContent = (STEP_TITLES[step] || 'IN PROGRESS').toUpperCase();
-        if (mobProgressBar) mobProgressBar.style.width = `${Math.min(100, Math.round((step / 5) * 100))}%`;
-
-        // Update Stepper Nodes
         stepNodes.forEach((node, idx) => {
             if (!node) return;
             const nodeStep = idx + 1;
-            const circle = document.getElementById(`step-circle-${nodeStep}`);
-
             node.classList.remove('active', 'completed');
-            if (nodeStep < currentStep) {
+            if (step === 4 || nodeStep < step) {
                 node.classList.add('completed');
-                if (circle) circle.innerHTML = '<i class="fas fa-check text-xs"></i>';
-            } else if (nodeStep === currentStep) {
+            } else if (nodeStep === step) {
                 node.classList.add('active');
-                if (circle) circle.textContent = nodeStep;
-            } else {
-                if (circle) circle.textContent = nodeStep;
             }
         });
 
-        // Update Stepper Lines
         stepLines.forEach((line, idx) => {
             if (!line) return;
-            if (idx + 1 < currentStep) {
+            if (step === 4 || idx + 1 < step) {
                 line.classList.add('completed');
             } else {
                 line.classList.remove('completed');
             }
         });
 
-        // Switch Active Pane
-        stepPanes.forEach((pane, idx) => {
-            if (!pane) return;
-            if (idx + 1 === currentStep) {
-                pane.style.display = 'block';
-            } else {
-                pane.style.display = 'none';
-            }
-        });
-
-        if (step === 1 || (document.getElementById('captchaAnswer')?.value || '').trim()) {
-            document.getElementById('stage4-captcha-box')?.classList.add('hidden');
+        const mobileSummary = document.getElementById('reg-stepper-mobile-summary');
+        if (mobileSummary) {
+            mobileSummary.textContent = step === 4
+                ? 'Registration Complete'
+                : `Step ${step} of 3 — ${STEP_TITLES[step] || ''}`;
         }
+
         hideAlertBanner();
     }
 
@@ -335,8 +310,26 @@
             questionEl.textContent = 'Security challenge: What is 7 + 9?';
             if (stage4QuestionEl) stage4QuestionEl.textContent = questionEl.textContent;
             console.error('CAPTCHA load error:', err);
+        } finally {
+            updateRegisterSubmitLock();
         }
     };
+
+    function setEmailOtpStatus(kind, message) {
+        const el = document.getElementById('email-otp-status-msg');
+        if (!el) return;
+        el.style.display = 'flex';
+        if (kind === 'success') {
+            el.className = 'text-[11px] font-semibold text-emerald-700 flex items-center gap-1.5';
+            el.innerHTML = `<i class="fas fa-circle-check text-emerald-600"></i><span>${escapeHtml(message)}</span>`;
+        } else if (kind === 'error') {
+            el.className = 'text-[11px] font-semibold text-rose-600 flex items-center gap-1.5';
+            el.innerHTML = `<i class="fas fa-circle-exclamation text-rose-600"></i><span>${escapeHtml(message)}</span>`;
+        } else {
+            el.className = 'text-[11px] text-slate-600 flex items-center gap-1.5';
+            el.innerHTML = `<i class="fas fa-shield-halved text-emerald-600"></i><span>${escapeHtml(message)}</span>`;
+        }
+    }
 
     window.handleSendEmailOTP = async function () {
         const emailInput = document.getElementById('leaderEmail');
@@ -368,7 +361,7 @@
             const data = await res.json();
             if (res.ok && data.success) {
                 let msg = data.message || `Verification code sent to ${email}. Check your inbox.`;
-                showAlertBanner('success', msg);
+                setEmailOtpStatus('success', msg);
                 const inputRow = document.getElementById('email-otp-input-row');
                 if (inputRow) {
                     inputRow.style.display = 'block';
@@ -376,14 +369,14 @@
                 }
                 startOtpCountdown('btn-send-email-otp', 'Email');
             } else {
-                showAlertBanner('error', data.error || 'Failed to dispatch email verification code.');
+                setEmailOtpStatus('error', data.error || 'Failed to dispatch email verification code.');
                 if (btn) {
                     btn.disabled = false;
                     btn.innerHTML = '<i class="fas fa-paper-plane text-xs"></i> Send Verification Code';
                 }
             }
         } catch (err) {
-            showAlertBanner('error', 'Network error while requesting verification code.');
+            setEmailOtpStatus('error', 'Network error while requesting verification code.');
             if (btn) {
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fas fa-paper-plane text-xs"></i> Send Verification Code';
@@ -424,9 +417,11 @@
                 clearFieldError('emailOtpCode');
                 document.getElementById('email-otp-input-row').style.display = 'none';
                 document.getElementById('btn-send-email-otp').style.display = 'none';
+                const statusMsgEl = document.getElementById('email-otp-status-msg');
+                if (statusMsgEl) statusMsgEl.style.display = 'none';
                 document.getElementById('email-otp-verified-badge').style.display = 'flex';
                 document.getElementById('leaderEmail').readOnly = true;
-                showAlertBanner('success', 'Email successfully verified via secure OTP!');
+                updateRegisterSubmitLock();
             } else {
                 setFieldError('emailOtpCode', data.error || 'Invalid verification code. Please check and re-enter.');
             }
@@ -598,6 +593,24 @@
     // STAGE 2: TERMS AND CONDITIONS
     // ==========================================
 
+    window.openTermsModal = function () {
+        const modal = document.getElementById('terms-modal');
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        const box = document.getElementById('terms-scroll-box');
+        if (box) handleTermsScroll(box);
+    };
+
+    window.closeTermsModal = function () {
+        const modal = document.getElementById('terms-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+    };
+
     window.handleTermsScroll = function (scrollEl) {
         if (!scrollEl || termsScrolledToBottom) return;
         // Check if scrolled within 15px of bottom
@@ -605,12 +618,18 @@
             termsScrolledToBottom = true;
             const prompt = document.getElementById('terms-scroll-prompt');
             const checkbox = document.getElementById('termsConsent');
+            const hint = document.getElementById('terms-inline-hint');
             if (prompt) {
                 prompt.classList.add('completed');
-                prompt.innerHTML = '<i class="fas fa-circle-check text-emerald-600"></i><span>You have reached the bottom of the terms. You may now accept below.</span>';
+                prompt.innerHTML = '<i class="fas fa-circle-check text-emerald-600"></i><span>You have reached the bottom of the terms. You may now close and check "I agree with Terms and Conditions".</span>';
             }
             if (checkbox) {
                 checkbox.disabled = false;
+            }
+            if (hint) {
+                hint.textContent = 'Terms unlocked — check the box above to confirm your agreement.';
+                hint.classList.remove('text-slate-500');
+                hint.classList.add('text-emerald-700');
             }
         }
     };
@@ -621,6 +640,65 @@
             termsAcceptedAt = new Date().toISOString();
             clearFieldError('termsConsent');
         }
+        updateRegisterSubmitLock();
+    };
+
+    window.openTechReadinessModal = function () {
+        const modal = document.getElementById('tech-readiness-modal');
+        if (!modal) return;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        const box = document.getElementById('tech-readiness-scroll-box');
+        if (box) handleTechReadinessScroll(box);
+    };
+
+    window.closeTechReadinessModal = function () {
+        const modal = document.getElementById('tech-readiness-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+    };
+
+    window.handleTechReadinessScroll = function (scrollEl) {
+        if (!scrollEl || techReadinessScrolledToBottom) return;
+        if (scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 15) {
+            techReadinessScrolledToBottom = true;
+            const prompt = document.getElementById('tech-scroll-prompt');
+            const checkbox = document.getElementById('techReadinessConsent');
+            const hint = document.getElementById('tech-readiness-inline-hint');
+            if (prompt) {
+                prompt.classList.add('completed');
+                prompt.innerHTML = '<i class="fas fa-circle-check text-emerald-600"></i><span>You have reached the bottom. You may now close and confirm Technical Readiness.</span>';
+            }
+            if (checkbox) {
+                checkbox.disabled = false;
+            }
+            if (hint) {
+                hint.textContent = 'Technical readiness unlocked — check the box above to confirm.';
+                hint.classList.remove('text-slate-500');
+                hint.classList.add('text-emerald-700');
+            }
+        }
+    };
+
+    function syncTechReadinessAcks(accepted) {
+        techReadinessAccepted = Boolean(accepted);
+        leaderTechAck = { laptopAck: techReadinessAccepted, internetAck: techReadinessAccepted };
+        for (let i = 0; i < squadMembersData.length; i++) {
+            if (!squadMembersData[i]) squadMembersData[i] = {};
+            squadMembersData[i].laptopAck = techReadinessAccepted;
+            squadMembersData[i].internetAck = techReadinessAccepted;
+        }
+    }
+
+    window.handleTechReadinessCheckboxChange = function (cb) {
+        syncTechReadinessAcks(cb.checked);
+        if (techReadinessAccepted) {
+            clearFieldError('techReadinessConsent');
+        }
+        updateRegisterSubmitLock();
     };
 
     // ==========================================
@@ -630,6 +708,8 @@
     window.selectTeamSize = function (size) {
         selectedTeamSize = parseInt(size, 10);
         document.getElementById('teamSize').value = selectedTeamSize;
+        const mobileSel = document.getElementById('teamSizeSelect');
+        if (mobileSel) mobileSel.value = String(selectedTeamSize);
 
         // Update selected style on package cards
         [1, 2, 3, 4].forEach(s => {
@@ -646,6 +726,10 @@
         // Save current inputs from rendered member forms before re-rendering
         syncCurrentSquadInputs();
         renderSquadMemberForms(selectedTeamSize);
+        try {
+            populateReviewSummary();
+        } catch (_) {}
+        updateRegisterSubmitLock();
     };
 
     function syncCurrentSquadInputs() {
@@ -1091,15 +1175,37 @@
         const qrImg = document.getElementById('qr-code-img');
         const qrLink = document.getElementById('qr-code-link');
         const qrTitle = document.getElementById('dynamic-qr-title');
+        const payUpiBtn = document.getElementById('btn-pay-via-upi');
+        const payUpiLabel = document.getElementById('pay-upi-amount-label');
 
         if (qrImg) qrImg.src = qrUrl;
         if (qrLink) qrLink.href = upiUri;
-        if (qrTitle) qrTitle.textContent = `DYNAMIC NPCI QR (₹${totalFee})`;
+        if (qrTitle) qrTitle.textContent = `UPI QR (₹${totalFee})`;
+        if (payUpiBtn) payUpiBtn.href = upiUri;
+        if (payUpiLabel) payUpiLabel.textContent = `Pay ₹${totalFee} via UPI App`;
 
         // Store active intent parameters for 1-tap checkout
         window.activeUpiUri = upiUri;
         window.activeUpiTotal = totalFee;
     }
+
+    let awaitingUpiReturn = false;
+
+    window.handleMobileUpiClick = function () {
+        awaitingUpiReturn = true;
+    };
+
+    document.addEventListener('visibilitychange', function () {
+        if (awaitingUpiReturn && document.visibilityState === 'visible') {
+            awaitingUpiReturn = false;
+            showAlertBanner('info', 'Returned from UPI app. Enter your 12-digit UTR / Transaction ID and upload your payment screenshot below to complete registration.');
+            const utrEl = document.getElementById('utrNumber');
+            if (utrEl) {
+                utrEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                utrEl.focus();
+            }
+        }
+    });
 
     // Skyra Creations Style 1-Tap UPI Intent Launch Handler
     window.triggerUpiApp = function (appType) {
@@ -1193,6 +1299,7 @@
             if (dropzoneIcon) dropzoneIcon.className = 'fas fa-circle-check text-2xl text-emerald-600';
             if (actionsEl) actionsEl.classList.remove('hidden');
             clearFieldError('paymentProof');
+            updateRegisterSubmitLock();
         };
         reader.readAsDataURL(file);
     };
@@ -1208,7 +1315,71 @@
         if (dropzoneText) dropzoneText.textContent = 'Click or Drag & Drop Receipt';
         if (dropzoneIcon) dropzoneIcon.className = 'fas fa-cloud-arrow-up text-2xl text-slate-400';
         if (actionsEl) actionsEl.classList.add('hidden');
+        updateRegisterSubmitLock();
     };
+
+    function isRegistrationFormReady() {
+        const val = (id) => (document.getElementById(id)?.value || '').trim();
+        const ageOk = (raw) => {
+            const n = parseInt(raw, 10);
+            return !isNaN(n) && n >= 15 && n <= 99;
+        };
+        const phoneOk = (raw) => /^[6-9]\d{9}$/.test((raw || '').replace(/\D/g, '').slice(-10));
+
+        if (!val('teamName') || !val('leaderName') || !ageOk(val('leaderAge')) ||
+            !val('leaderCollege') || !val('leaderYear') || !val('leaderState') || !val('leaderCity')) {
+            return false;
+        }
+        if (!validateEmailFormat(val('leaderEmail')) || !isEmailVerified) {
+            return false;
+        }
+        if (!phoneOk(val('leaderPhone')) || (phoneOtpRequired && !isPhoneVerified)) {
+            return false;
+        }
+
+        for (let i = 2; i <= selectedTeamSize; i++) {
+            if (!val(`member_${i}_name`) || !ageOk(val(`member_${i}_age`)) ||
+                !val(`member_${i}_college`) || !val(`member_${i}_year`) ||
+                !val(`member_${i}_state`) || !val(`member_${i}_city`) ||
+                !validateEmailFormat(val(`member_${i}_email`)) ||
+                !phoneOk(val(`member_${i}_phone`))) {
+                return false;
+            }
+        }
+
+        const techCb = document.getElementById('techReadinessConsent');
+        if (!(techReadinessAccepted || techCb?.checked)) {
+            return false;
+        }
+
+        const utrVal = val('utrNumber');
+        if (!/^[A-Za-z0-9._-]{6,64}$/.test(utrVal) || ['FREE_ENTRY', 'FREE_PASS', 'NOT_PROVIDED'].includes(utrVal.toUpperCase())) {
+            return false;
+        }
+
+        const fileEl = document.getElementById('paymentProof');
+        const hasProof = Boolean(uploadedPaymentFile || uploadedPaymentBase64 || (fileEl && fileEl.files && fileEl.files[0]));
+        if (!hasProof) {
+            return false;
+        }
+
+        const termsCb = document.getElementById('termsConsent');
+        if (!(termsAccepted || termsCb?.checked)) {
+            return false;
+        }
+
+        if (!val('captchaAnswer')) {
+            return false;
+        }
+
+        return true;
+    }
+
+    function updateRegisterSubmitLock() {
+        const submitBtn = document.getElementById('submit-btn');
+        if (!submitBtn || isSubmittingRegistration) return;
+        submitBtn.disabled = !isRegistrationFormReady();
+    }
 
     let isSubmittingRegistration = false;
 
@@ -1218,7 +1389,43 @@
 
     window.handleFinalSubmit = async function () {
         if (isSubmittingRegistration) return;
+        isSubmittingRegistration = true;
+        const submitBtn = document.getElementById('submit-btn');
+        if (submitBtn) submitBtn.disabled = true;
+
+        const unlockSubmit = (restoreLabel = false) => {
+            isSubmittingRegistration = false;
+            if (submitBtn) {
+                if (restoreLabel) {
+                    submitBtn.innerHTML = '<i class="fas fa-shield-halved"></i> CONFIRM &amp; COMPLETE REGISTRATION';
+                }
+                updateRegisterSubmitLock();
+            }
+        };
+
         hideAlertBanner();
+
+        if (!(await validateStep(1))) {
+            unlockSubmit();
+            updateUIForStep(1);
+            document.getElementById('step-1-content')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+        }
+        if (!(await validateStep(2))) {
+            unlockSubmit();
+            updateUIForStep(2);
+            document.getElementById('step-3-content')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+        }
+        if (!(await validateStep(3))) {
+            unlockSubmit();
+            updateUIForStep(3);
+            document.getElementById('step-4-content')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+        }
+        try {
+            populateReviewSummary();
+        } catch (_) {}
 
         // Validate UTR Number
         const utrInput = document.getElementById('utrNumber');
@@ -1227,6 +1434,7 @@
             setFieldError('utrNumber', 'Please enter a valid UPI Transaction / UTR ID (6-64 alphanumeric characters)');
             utrInput?.focus();
             showAlertBanner('error', 'Please enter your valid UPI Transaction ID / UTR number.');
+            unlockSubmit();
             return;
         }
         clearFieldError('utrNumber');
@@ -1236,6 +1444,7 @@
         if (!activeFile) {
             setFieldError('paymentProof', 'Payment receipt screenshot (PNG/JPG/WebP/PDF) is required');
             showAlertBanner('error', 'Please attach your UPI payment confirmation screenshot before submitting.');
+            unlockSubmit();
             return;
         }
         clearFieldError('paymentProof');
@@ -1245,12 +1454,14 @@
         // Double-check every participant completed both technical readiness declarations before submission
         if (!leaderTechAck.laptopAck || !leaderTechAck.internetAck) {
             showAlertBanner('error', 'Team Leader must accept both Personal Laptop and Internet Connectivity declarations in Stage 3.');
+            unlockSubmit();
             return;
         }
         for (let i = 2; i <= selectedTeamSize; i++) {
             const m = squadMembersData[i - 2] || {};
             if (!m.laptopAck || !m.internetAck) {
                 showAlertBanner('error', `Participant #${i} (${m.name || 'Squad Member'}) must individually accept both Personal Laptop and Internet Connectivity declarations in Stage 3.`);
+                unlockSubmit();
                 return;
             }
         }
@@ -1268,14 +1479,12 @@
                 if (stage4Box) stage4Box.classList.remove('hidden');
                 showAlertBanner('error', 'Please solve the refreshed security check question below before submitting.');
                 stage4AnsEl?.focus();
+                unlockSubmit();
                 return;
             }
         }
 
-        const submitBtn = document.getElementById('submit-btn');
-        isSubmittingRegistration = true;
         if (submitBtn) {
-            submitBtn.disabled = true;
             submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> TRANSMITTING REGISTRATION...';
         }
 
@@ -1372,7 +1581,7 @@
                 if (document.getElementById('stage4-captcha-box')) {
                     document.getElementById('stage4-captcha-box').classList.add('hidden');
                 }
-                updateUIForStep(5);
+                updateUIForStep(4);
                 window.scrollTo({ top: 100, behavior: 'smooth' });
             } else {
                 isSubmittingRegistration = false;
@@ -1387,16 +1596,16 @@
                     if (stage4Box) stage4Box.classList.remove('hidden');
                 }
                 if (submitBtn) {
-                    submitBtn.disabled = false;
                     submitBtn.innerHTML = '<i class="fas fa-shield-halved"></i> CONFIRM &amp; COMPLETE REGISTRATION';
+                    updateRegisterSubmitLock();
                 }
             }
         } catch (err) {
             isSubmittingRegistration = false;
             showAlertBanner('error', 'Network error while submitting registration. Please check your connection.');
             if (submitBtn) {
-                submitBtn.disabled = false;
                 submitBtn.innerHTML = '<i class="fas fa-shield-halved"></i> CONFIRM &amp; COMPLETE REGISTRATION';
+                updateRegisterSubmitLock();
             }
         }
     };
@@ -1526,33 +1735,32 @@
                 clearFieldError('leaderPhone');
             }
 
-            // 7. CAPTCHA Security Challenge
-            const captchaAnsInput = document.getElementById('captchaAnswer');
-            const captchaAnsVal = captchaAnsInput ? captchaAnsInput.value.trim() : '';
-            if (!captchaAnsVal) {
-                setFieldError('captchaAnswer', 'Please solve the anti-bot security question to proceed');
-                isValid = false;
-            } else {
-                clearFieldError('captchaAnswer');
-            }
-
             if (!isValid) {
-                showAlertBanner('error', 'Please resolve the highlighted fields and complete security verification.');
+                showAlertBanner('error', 'Please resolve the highlighted team and leader fields.');
             }
             return isValid;
         }
 
-        if (step === 2) {
+        if (step === 3) {
             if (!termsAccepted) {
                 setFieldError('termsConsent', 'You must read and accept the terms and conditions to proceed');
-                showAlertBanner('error', 'Please scroll to the end of the terms and check the agreement box.');
+                showAlertBanner('error', 'Please read and check the Terms and Conditions agreement box.');
                 return false;
             }
             clearFieldError('termsConsent');
+
+            const captchaAnsInput = document.getElementById('captchaAnswer');
+            const captchaAnsVal = captchaAnsInput ? captchaAnsInput.value.trim() : '';
+            if (!captchaAnsVal) {
+                setFieldError('captchaAnswer', 'Please solve the anti-bot security question to proceed');
+                showAlertBanner('error', 'Please solve the anti-bot security question before submitting.');
+                return false;
+            }
+            clearFieldError('captchaAnswer');
             return true;
         }
 
-        if (step === 3) {
+        if (step === 2) {
             syncCurrentSquadInputs();
             let isValid = true;
             let firstErrorField = null;
@@ -1657,49 +1865,19 @@
                 }
             }
 
-            // Mandatory Technical Readiness Declarations (Direct DOM Check + State Check)
-            const isLeaderLaptopChecked = Boolean(document.getElementById('leader_tech_laptop')?.checked || leaderTechAck.laptopAck);
-            const isLeaderInternetChecked = Boolean(document.getElementById('leader_tech_internet')?.checked || leaderTechAck.internetAck);
-
-            if (!isLeaderLaptopChecked) {
-                setFieldError('leader_tech_laptop', 'Team Leader must confirm bringing their own personal laptop and charger');
+            // Mandatory Technical Readiness Confirmation (Modal + Checkbox)
+            const techCheckbox = document.getElementById('techReadinessConsent');
+            const isTechConfirmed = Boolean(techReadinessAccepted || techCheckbox?.checked);
+            if (!isTechConfirmed) {
+                setFieldError('techReadinessConsent', 'Please read and confirm the Mandatory Technical Readiness Confirmation');
                 isValid = false;
-                if (!firstErrorField) { firstErrorField = document.getElementById('leader_tech_laptop'); firstErrorMsg = 'Team Leader: Personal laptop confirmation required'; }
-            } else {
-                clearFieldError('leader_tech_laptop');
-                leaderTechAck.laptopAck = true;
-            }
-            if (!isLeaderInternetChecked) {
-                setFieldError('leader_tech_internet', 'Team Leader must confirm arranging independent internet connectivity');
-                isValid = false;
-                if (!firstErrorField) { firstErrorField = document.getElementById('leader_tech_internet'); firstErrorMsg = 'Team Leader: Internet connectivity confirmation required'; }
-            } else {
-                clearFieldError('leader_tech_internet');
-                leaderTechAck.internetAck = true;
-            }
-
-            for (let i = 2; i <= selectedTeamSize; i++) {
-                const idx = i - 2;
-                const m = squadMembersData[idx] || {};
-                const isMemLaptop = Boolean(document.getElementById(`member_${i}_tech_laptop`)?.checked || m.laptopAck);
-                const isMemInternet = Boolean(document.getElementById(`member_${i}_tech_internet`)?.checked || m.internetAck);
-
-                if (!isMemLaptop) {
-                    setFieldError(`member_${i}_tech_laptop`, `Participant #${i} must confirm bringing their own personal laptop and charger`);
-                    isValid = false;
-                    if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_tech_laptop`); firstErrorMsg = `Participant #${i}: Laptop confirmation required`; }
-                } else {
-                    clearFieldError(`member_${i}_tech_laptop`);
-                    m.laptopAck = true;
+                if (!firstErrorField) {
+                    firstErrorField = techCheckbox || document.getElementById('btn-open-tech-modal');
+                    firstErrorMsg = 'Please read and confirm the Mandatory Technical Readiness Confirmation.';
                 }
-                if (!isMemInternet) {
-                    setFieldError(`member_${i}_tech_internet`, `Participant #${i} must confirm arranging independent internet connectivity`);
-                    isValid = false;
-                    if (!firstErrorField) { firstErrorField = document.getElementById(`member_${i}_tech_internet`); firstErrorMsg = `Participant #${i}: Internet confirmation required`; }
-                } else {
-                    clearFieldError(`member_${i}_tech_internet`);
-                    m.internetAck = true;
-                }
+            } else {
+                clearFieldError('techReadinessConsent');
+                syncTechReadinessAcks(true);
             }
 
             if (!isValid) {
@@ -1720,163 +1898,11 @@
     // ==========================================
 
     function checkExistingDraft() {
-        const savedDraftStr = localStorage.getItem('xploitx_reg_draft');
-        if (!savedDraftStr) return;
-
-        try {
-            const draft = JSON.parse(savedDraftStr);
-            const savedTime = new Date(draft.savedAt).getTime();
-            const now = Date.now();
-            const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
-
-            if (now - savedTime > sevenDaysMs) {
-                localStorage.removeItem('xploitx_reg_draft');
-                return;
-            }
-
-            // Show draft banner
-            const banner = document.getElementById('reg-draft-banner');
-            const teamNameEl = document.getElementById('draft-banner-team-name');
-            if (banner && teamNameEl) {
-                teamNameEl.textContent = `"${draft.formData?.teamName || 'In-Progress Squad'}"`;
-                banner.style.display = 'flex';
-            }
-        } catch (e) {
-            localStorage.removeItem('xploitx_reg_draft');
-        }
+        try { localStorage.removeItem('xploitx_reg_draft'); } catch (_) {}
     }
 
-    window.handleResumeDraft = function () {
-        const savedDraftStr = localStorage.getItem('xploitx_reg_draft');
-        if (!savedDraftStr) return;
-
-        try {
-            const draft = JSON.parse(savedDraftStr);
-            const fd = draft.formData || {};
-
-            draftToken = draft.draftToken || null;
-
-            if (fd.teamName) document.getElementById('teamName').value = fd.teamName;
-            if (fd.leaderName) document.getElementById('leaderName').value = fd.leaderName;
-            if (fd.leaderAge) document.getElementById('leaderAge').value = fd.leaderAge;
-            if (fd.leaderCollege) document.getElementById('leaderCollege').value = fd.leaderCollege;
-            if (fd.leaderYear) document.getElementById('leaderYear').value = fd.leaderYear;
-            if (fd.leaderState) document.getElementById('leaderState').value = fd.leaderState;
-            if (fd.leaderCity) document.getElementById('leaderCity').value = fd.leaderCity;
-            if (fd.leaderEmail) {
-                document.getElementById('leaderEmail').value = fd.leaderEmail;
-                if (fd.emailVerified) {
-                    isEmailVerified = true;
-                    document.getElementById('email-otp-verified-badge').style.display = 'flex';
-                    document.getElementById('btn-send-email-otp').style.display = 'none';
-                    document.getElementById('leaderEmail').readOnly = true;
-                }
-            }
-            if (fd.leaderPhone && document.getElementById('leaderPhone')) {
-                document.getElementById('leaderPhone').value = fd.leaderPhone;
-            }
-
-            if (fd.termsAccepted) {
-                termsAccepted = true;
-                termsScrolledToBottom = true;
-                const termsCb = document.getElementById('termsConsent');
-                if (termsCb) {
-                    termsCb.disabled = false;
-                    termsCb.checked = true;
-                }
-                const prompt = document.getElementById('terms-scroll-prompt');
-                if (prompt) {
-                    prompt.classList.add('completed');
-                    prompt.innerHTML = '<i class="fas fa-circle-check text-emerald-600"></i><span>Terms previously accepted.</span>';
-                }
-            }
-
-            if (fd.leaderTechAck) {
-                leaderTechAck = {
-                    laptopAck: Boolean(fd.leaderTechAck.laptopAck),
-                    internetAck: Boolean(fd.leaderTechAck.internetAck)
-                };
-            }
-
-            if (fd.teamSize) {
-                selectTeamSize(parseInt(fd.teamSize, 10));
-            }
-
-            if (Array.isArray(fd.squadMembers)) {
-                squadMembersData = fd.squadMembers;
-                renderSquadMemberForms(selectedTeamSize);
-            } else {
-                renderTechReadinessDeclarations(selectedTeamSize);
-            }
-
-            document.getElementById('reg-draft-banner').style.display = 'none';
-            showAlertBanner('success', `Draft restored! Resuming at Step ${draft.step || 1}.`);
-            updateUIForStep(draft.step || 1);
-        } catch (e) {
-            console.error('Error resuming draft:', e);
-        }
-    };
-
-    window.handleDismissDraft = function () {
-        localStorage.removeItem('xploitx_reg_draft');
-        const banner = document.getElementById('reg-draft-banner');
-        if (banner) banner.style.display = 'none';
-    };
-
-    async function saveRegistrationDraft(syncServer = false) {
-        syncCurrentSquadInputs();
-
-        const formData = {
-            teamName: document.getElementById('teamName')?.value.trim() || '',
-            leaderName: document.getElementById('leaderName')?.value.trim() || '',
-            leaderAge: document.getElementById('leaderAge')?.value.trim() || '',
-            leaderCollege: document.getElementById('leaderCollege')?.value.trim() || '',
-            leaderYear: document.getElementById('leaderYear')?.value || '',
-            leaderState: document.getElementById('leaderState')?.value || '',
-            leaderCity: document.getElementById('leaderCity')?.value.trim() || '',
-            leaderEmail: document.getElementById('leaderEmail')?.value.trim().toLowerCase() || '',
-            leaderPhone: document.getElementById('leaderPhone')?.value.trim() || '',
-            emailVerified: isEmailVerified,
-            phoneVerified: isPhoneVerified,
-            termsAccepted: termsAccepted,
-            termsAcceptedAt: termsAcceptedAt,
-            leaderTechAck: leaderTechAck,
-            teamSize: selectedTeamSize,
-            squadMembers: squadMembersData
-        };
-
-        const draftRecord = {
-            draftToken: draftToken || undefined,
-            step: currentStep,
-            savedAt: new Date().toISOString(),
-            formData: formData
-        };
-
-        localStorage.setItem('xploitx_reg_draft', JSON.stringify(draftRecord));
-
-        // Sync with server ONLY on explicit step navigation (avoids excessive Vercel invocations)
-        if (syncServer && (formData.teamName || formData.leaderEmail)) {
-            try {
-                const res = await fetch(`${API_BASE_URL}/api/registration/draft`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        draftToken: draftToken,
-                        track: 'offline',
-                        step: currentStep,
-                        formData: formData
-                    })
-                });
-                const data = await res.json();
-                if (data.draftToken) {
-                    draftToken = data.draftToken;
-                    draftRecord.draftToken = draftToken;
-                    localStorage.setItem('xploitx_reg_draft', JSON.stringify(draftRecord));
-                }
-            } catch (e) {
-                // Silently store locally if network is offline
-            }
-        }
+    async function saveRegistrationDraft() {
+        // Draft persistence disabled by configuration
     }
 
     // ==========================================
