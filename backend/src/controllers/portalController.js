@@ -23,19 +23,35 @@ async function requestPortalOtp(req, res) {
     const teamId = String((req.body && (req.body.teamId || req.body.team_id)) || '').trim().toUpperCase();
     const email = String((req.body && req.body.email) || '').trim().toLowerCase();
 
-    if (!teamId || !isValidEmail(email)) {
-        return res.status(400).json({ error: 'Valid Team ID and registered email address are required.' });
+    if (!teamId || !/^[A-Z]{2,8}-\d{2}-\d{3,6}$/i.test(teamId)) {
+        return res.status(400).json({ error: 'Please enter a valid Team ID (e.g. XCTF-27-0001).' });
     }
-
-    const genericSuccess = {
-        success: true,
-        message: 'If the Team ID and email match a registered squad, a 6-digit login code has been sent.'
-    };
+    if (!email || !isValidEmail(email)) {
+        return res.status(400).json({ error: 'Please enter a valid registered email address.' });
+    }
 
     const team = await findTeamById(teamId);
     if (!team) {
-        await new Promise((r) => setTimeout(r, 120 + crypto.randomInt(0, 80)));
-        return res.json(genericSuccess);
+        let emailExists = false;
+        if (isDbMongo()) {
+            const [tHit, mHit] = await Promise.all([
+                models.Team.exists({ email_lower: email }),
+                models.Member.exists({ email })
+            ]);
+            emailExists = Boolean(tHit || mHit);
+        } else {
+            const db = getSqliteDb();
+            if (db) {
+                const tRow = await db.get('SELECT 1 FROM teams WHERE LOWER(email) = ? LIMIT 1', [email]);
+                const mRow = tRow ? null : await db.get('SELECT 1 FROM members WHERE LOWER(email) = ? LIMIT 1', [email]);
+                emailExists = Boolean(tRow || mRow);
+            }
+        }
+        return res.status(404).json({
+            error: emailExists
+                ? 'Team ID is invalid. Please check your Team ID.'
+                : 'Team not registered. Please complete registration first.'
+        });
     }
 
     const members = await getTeamMembers(team);
@@ -43,8 +59,9 @@ async function requestPortalOtp(req, res) {
     const isLeaderEmail = String(team.email || '').trim().toLowerCase() === email;
 
     if (!matchedMember && !isLeaderEmail) {
-        await new Promise((r) => setTimeout(r, 120 + crypto.randomInt(0, 80)));
-        return res.json(genericSuccess);
+        return res.status(404).json({
+            error: 'Mail ID does not have a match with this Team ID.'
+        });
     }
 
     const otpRes = await sendEmailOtpChallenge({
@@ -61,7 +78,8 @@ async function requestPortalOtp(req, res) {
     }
 
     return res.json({
-        ...genericSuccess,
+        success: true,
+        message: 'A 6-digit verification OTP has been sent to your registered email address.',
         expiresInMinutes: otpRes.expiresInMinutes
     });
 }

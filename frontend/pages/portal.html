@@ -499,33 +499,6 @@
             </span>
             <span id="mob-badge-roster" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-mono font-bold border border-slate-200">0/4</span>
           </button>
-          <button onclick="switchTab('messages')" id="mob-nav-messages" type="button" class="sb-nav-item">
-            <span class="flex items-center gap-2.5">
-              <i class="fas fa-comment-dots text-sm w-4 text-center text-slate-400"></i>
-              <span>Messages</span>
-            </span>
-            <span id="mob-badge-messages" class="hidden px-2 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-mono font-bold">0</span>
-          </button>
-          <button onclick="switchTab('announcements')" id="mob-nav-announcements" type="button" class="sb-nav-item">
-            <span class="flex items-center gap-2.5">
-              <i class="fas fa-bullhorn text-sm w-4 text-center text-slate-400"></i>
-              <span>Announcements</span>
-            </span>
-            <span id="mob-badge-announcements" class="hidden px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-mono font-bold">0</span>
-          </button>
-          <button onclick="switchTab('updates')" id="mob-nav-updates" type="button" class="sb-nav-item">
-            <span class="flex items-center gap-2.5">
-              <i class="fas fa-bolt text-sm w-4 text-center text-slate-400"></i>
-              <span>Event Updates</span>
-            </span>
-          </button>
-          <button onclick="switchTab('requests')" id="mob-nav-requests" type="button" class="sb-nav-item">
-            <span class="flex items-center gap-2.5">
-              <i class="fas fa-clipboard-check text-sm w-4 text-center text-slate-400"></i>
-              <span>Team Requests</span>
-            </span>
-            <span id="mob-badge-requests" class="hidden px-2 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-mono font-bold">0</span>
-          </button>
           <button onclick="switchTab('resources')" id="mob-nav-resources" type="button" class="sb-nav-item">
             <span class="flex items-center gap-2.5">
               <i class="fas fa-folder-open text-sm w-4 text-center text-slate-400"></i>
@@ -613,42 +586,7 @@
               <span id="sb-badge-roster" class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-mono font-bold border border-slate-200">0/4</span>
             </button>
 
-            <!-- 3. Messages -->
-            <button onclick="switchTab('messages')" id="sb-tab-messages" type="button" class="sb-nav-item">
-              <span class="flex items-center gap-2.5">
-                <i class="fas fa-comment-dots text-sm w-4 text-center text-slate-400"></i>
-                <span>Messages</span>
-              </span>
-              <span id="sb-badge-messages" class="hidden px-2 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-mono font-bold">0</span>
-            </button>
-
-            <!-- 4. Announcements -->
-            <button onclick="switchTab('announcements')" id="sb-tab-announcements" type="button" class="sb-nav-item">
-              <span class="flex items-center gap-2.5">
-                <i class="fas fa-bullhorn text-sm w-4 text-center text-slate-400"></i>
-                <span>Announcements</span>
-              </span>
-              <span id="sb-badge-announcements" class="hidden px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-mono font-bold">0</span>
-            </button>
-
-            <!-- 5. Event Updates -->
-            <button onclick="switchTab('updates')" id="sb-tab-updates" type="button" class="sb-nav-item">
-              <span class="flex items-center gap-2.5">
-                <i class="fas fa-bolt text-sm w-4 text-center text-slate-400"></i>
-                <span>Event Updates</span>
-              </span>
-            </button>
-
-            <!-- 6. Team Requests -->
-            <button onclick="switchTab('requests')" id="sb-tab-requests" type="button" class="sb-nav-item">
-              <span class="flex items-center gap-2.5">
-                <i class="fas fa-clipboard-check text-sm w-4 text-center text-slate-400"></i>
-                <span>Team Requests</span>
-              </span>
-              <span id="sb-badge-requests" class="hidden px-2 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-mono font-bold">0</span>
-            </button>
-
-            <!-- 7. Resources -->
+            <!-- 3. Resources -->
             <button onclick="switchTab('resources')" id="sb-tab-resources" type="button" class="sb-nav-item">
               <span class="flex items-center gap-2.5">
                 <i class="fas fa-folder-open text-sm w-4 text-center text-slate-400"></i>
@@ -754,17 +692,11 @@
                   </span>
                 </div>
               </div>
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60 text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <i class="fas fa-info-circle text-blue-500 text-sm flex-shrink-0"></i>
-                  <span id="ov-member-leader-note">
-                    You are signed in as a registered squad member. Team administration, roster additions, and On-Duty requests are managed by your Team Leader.
-                  </span>
-                </div>
-                <button onclick="switchTab('messages')" type="button" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1 whitespace-nowrap self-start sm:self-center cursor-pointer">
-                  <span>Contact Organizers</span>
-                  <i class="fas fa-arrow-right text-[10px]"></i>
-                </button>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60 text-xs text-slate-600 flex items-center gap-2">
+                <i class="fas fa-info-circle text-blue-500 text-sm flex-shrink-0"></i>
+                <span id="ov-member-leader-note">
+                  You are signed in as a registered squad member. Team administration, roster additions, and On-Duty requests are managed by your Team Leader.
+                </span>
               </div>
             </div>
 
@@ -877,55 +809,6 @@
                 </div>
               </div>
 
-            </div>
-
-            <!-- 3. Team Requests Summary (Compact Row Beneath) -->
-            <div class="p-4 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <div id="stat-requests-icon-wrap" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center flex-shrink-0 text-sm">
-                  <i class="fas fa-clipboard-check" id="stat-requests-icon"></i>
-                </div>
-                <div class="space-y-0.5">
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Team Requests</span>
-                    <span id="stat-requests-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">0 Pending</span>
-                  </div>
-                  <p id="stat-requests-desc" class="text-xs text-slate-600">
-                    No pending change requests. All team details are verified.
-                  </p>
-                </div>
-              </div>
-              <button onclick="switchTab('requests')" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 hover:text-slate-900 px-3.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition cursor-pointer self-start sm:self-center">
-                <span>Go to Team Requests</span>
-                <i class="fas fa-arrow-right text-[10px]"></i>
-              </button>
-            </div>
-
-            <!-- 4. Latest Official Announcements Preview Card on Overview Tab -->
-            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-5 space-y-4">
-              <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                <div class="space-y-0.5">
-                  <div class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                    <h3 class="font-display font-extrabold text-base text-slate-900">Latest Event Broadcasts</h3>
-                    <span id="ov-unread-ann-badge" class="hidden px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-mono font-bold text-[10px]">New</span>
-                  </div>
-                  <p class="text-xs text-slate-500">
-                    Official bulletins targeted to your participation division.
-                  </p>
-                </div>
-                <button onclick="switchTab('announcements')" type="button" class="text-xs font-bold text-[#00D979] hover:text-emerald-700 inline-flex items-center gap-1 transition cursor-pointer">
-                  <span>View All Announcements</span>
-                  <i class="fas fa-arrow-right text-[10px]"></i>
-                </button>
-              </div>
-
-              <!-- Compact announcements list -->
-              <div id="overview-latest-announcements-list" class="space-y-2.5">
-                <div class="py-6 text-center text-slate-400 text-xs">
-                  <i class="fas fa-circle-notch fa-spin text-emerald-600 mr-2"></i> Loading recent broadcasts...
-                </div>
-              </div>
             </div>
 
           </div>
@@ -1900,14 +1783,27 @@
       const sendBtn = document.getElementById('portal-send-otp-btn');
 
       errBanner.classList.add('hidden');
+      otpGroup.classList.add('hidden');
+      statusBox.classList.add('hidden');
       if (!teamId || !email) {
         errText.textContent = 'Enter both Team ID and Registered Email before requesting OTP.';
         errBanner.classList.remove('hidden');
         return;
       }
+      if (!/^[A-Z]{2,8}-\d{2}-\d{3,6}$/i.test(teamId)) {
+        errText.textContent = 'Please enter a valid Team ID (e.g. XCTF-27-0001).';
+        errBanner.classList.remove('hidden');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errText.textContent = 'Please enter a valid registered email address.';
+        errBanner.classList.remove('hidden');
+        return;
+      }
 
+      let otpDispatched = false;
       sendBtn.disabled = true;
-      sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin text-xs"></i><span>Sending Code...</span>';
+      sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin text-xs"></i><span>Verifying &amp; Sending...</span>';
       try {
         const res = await fetch('/api/portal/request-otp', {
           method: 'POST',
@@ -1915,18 +1811,23 @@
           body: JSON.stringify({ teamId, email })
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || 'Failed to dispatch OTP code.');
+        if (!res.ok) throw new Error(data.error || 'Team not found.');
 
+        otpDispatched = true;
         otpGroup.classList.remove('hidden');
         statusBox.textContent = data.message || 'Verification code dispatched. Check your email inbox.';
         statusBox.classList.remove('hidden');
         document.getElementById('login-otp')?.focus();
       } catch (err) {
-        errText.textContent = err.message || 'Unable to request OTP.';
+        otpGroup.classList.add('hidden');
+        statusBox.classList.add('hidden');
+        errText.textContent = err.message || 'Team not found.';
         errBanner.classList.remove('hidden');
       } finally {
         sendBtn.disabled = false;
-        sendBtn.innerHTML = '<i class="fas fa-paper-plane text-xs"></i><span>Resend Login OTP</span>';
+        sendBtn.innerHTML = otpDispatched
+          ? '<i class="fas fa-paper-plane text-xs"></i><span>Resend Login OTP</span>'
+          : '<i class="fas fa-paper-plane text-xs"></i><span>Send 6-Digit Login OTP</span>';
       }
     }
 
@@ -2080,11 +1981,17 @@
         if (navRole) navRole.textContent = currentUser.role || 'MEMBER';
       }
 
-      // Update Header Banner
-      const elTeamId = document.getElementById('dash-team-id');
-      const elTeamName = document.getElementById('dash-team-name');
-      if (elTeamId) elTeamId.textContent = team.team_id || 'XCTF-27-0000';
-      if (elTeamName) elTeamName.textContent = team.name || 'Team Dossier';
+      // Update Header Banner, Sidebar & Mobile Drawer consistently
+      const resolvedTeamId = team.team_id || 'XCTF-27-0000';
+      const resolvedTeamName = team.name || 'Team Dossier';
+      ['dash-team-id', 'sb-dash-team-id', 'mobile-team-id', 'mobile-drawer-team-id'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = resolvedTeamId;
+      });
+      ['dash-team-name', 'sb-team-name'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = resolvedTeamName;
+      });
       
       const isOffline = (team.participation_type === 'offline') || (team.event && team.event.toLowerCase().includes('offline'));
       const modeText = isOffline ? 'National Offline (Chennai)' : 'International Online';
@@ -2103,9 +2010,43 @@
           statusBadge.innerHTML = '<i class="fas fa-clock text-amber-600 text-[11px]"></i><span id="dash-status-text">Verification Pending</span>';
         }
       }
+      const sbStatusBadge = document.getElementById('sb-status-badge');
+      if (sbStatusBadge) {
+        if (isVerified) {
+          sbStatusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-[11px]';
+          sbStatusBadge.innerHTML = '<i class="fas fa-check-circle text-emerald-600 text-[11px]"></i><span id="sb-status-text">Registration Complete</span>';
+        } else {
+          sbStatusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 font-bold text-[11px]';
+          sbStatusBadge.innerHTML = '<i class="fas fa-clock text-amber-600 text-[11px]"></i><span id="sb-status-text">Verification Pending</span>';
+        }
+      }
 
-      // Member & Request Counts
+      // Member & Capacity Counts (Header, Sidebar & Mobile Drawer)
       const memberCount = members ? members.length : 0;
+      const capacity = allowedCapacity || 4;
+      const remainingSlots = Math.max(0, capacity - memberCount);
+      const pct = Math.min(100, Math.max(0, Math.round((memberCount / capacity) * 100)));
+      const slotsLabel = remainingSlots === 0
+        ? 'Team is full'
+        : `${remainingSlots} slot${remainingSlots === 1 ? '' : 's'} remaining`;
+
+      ['sb-membership-count', 'mobile-drawer-roster-count'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = `${memberCount} of ${capacity} members`;
+      });
+      ['sb-slots-remaining', 'mobile-drawer-slots-remaining'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = slotsLabel;
+      });
+      ['sb-capacity-progress', 'mobile-drawer-capacity-bar'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.style.width = `${pct}%`;
+      });
+      ['sb-badge-roster', 'mob-badge-roster'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = `${memberCount}/${capacity}`;
+      });
+
       const pendingCount = (changeRequests || []).filter(r => r.status === 'PENDING').length;
 
       // Badges on Tabs
@@ -2136,20 +2077,6 @@
       renderRequestsList();
       renderPrintableDossier();
       renderOverviewTab();
-
-      // Load communication feeds silently
-      loadTeamMessages(true);
-      loadAnnouncements();
-
-      // Start 25s polling if not already started
-      if (!state.pollingTimer) {
-        state.pollingTimer = setInterval(() => {
-          if (state.token) {
-            loadTeamMessages(true);
-            loadAnnouncements();
-          }
-        }, 25000);
-      }
     }
 
     function renderRosterTable() {
