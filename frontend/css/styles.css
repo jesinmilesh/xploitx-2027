@@ -6375,6 +6375,8 @@ body.intro-locked {
     transform: translateY(-2px);
 }
 
+.swiss-footer-links-col h3,
+.swiss-footer-org-col h3,
 .swiss-footer-links-col h4,
 .swiss-footer-org-col h4 {
     font-family: var(--font-heading);
@@ -6391,14 +6393,18 @@ body.intro-locked {
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 6px;
 }
 
 .swiss-footer-links-col ul li a {
     font-family: var(--font-body);
     font-size: 0.88rem;
-    color: #64748B;
+    color: #475569;
     text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 2px 0;
     transition: color 0.15s ease;
 }
 

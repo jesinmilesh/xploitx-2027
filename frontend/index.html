@@ -87,7 +87,7 @@
   <!-- Preload LCP Hero Logo & Non-Blocking CSS/Fonts -->
   <link rel="preload" as="image" href="/assets/brand/xploitx_logo.webp" fetchpriority="high" />
   <link rel="stylesheet" href="/css/tailwind.css" />
-  <link rel="stylesheet" href="/css/styles.css?v=4.2" />
+  <link rel="stylesheet" href="/css/styles.css?v=4.3" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /></noscript>
 
@@ -573,7 +573,7 @@
     <div class="intro-stage" id="intro-stage">
       <div class="intro-logo-wrap" id="intro-logo-wrap">
         <div class="intro-logo-box">
-          <img src="/assets/brand/xploitx_logo.png" alt="XPLOITX 2027" class="intro-logo-img" id="intro-logo-img" width="280" height="90" />
+          <img src="/assets/brand/xploitx_logo.webp" alt="XPLOITX 2027" class="intro-logo-img" id="intro-logo-img" width="280" height="90" />
           <div class="intro-light-sweep" id="intro-light-sweep"></div>
         </div>
       </div>
@@ -659,7 +659,7 @@
           <img src="/assets/brand/PEC Logo.webp" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="105" height="105" decoding="async" />
         </a>
         <div class="swiss-college-details">
-          <h1 class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</h1>
+          <div class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</div>
           <div class="swiss-college-autonomous">[AN AUTONOMOUS INSTITUTION]</div>
           <div class="swiss-college-accreditation">
             <span class="accred-line">Approved by AICTE &amp; Affiliated to Anna University, NAAC "A" Grade Accredited Institution</span>
@@ -1056,7 +1056,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="/assets/tracks/track_web.webp" type="image/webp" />
-            <img src="/assets/tracks/track_web.jpg" alt="Web Exploitation Track" width="720" height="402" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="/assets/tracks/track_web.jpg" alt="Web Exploitation Track" width="720" height="402" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" loading="lazy" />
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-emerald-500/15"></div>
         </div>
@@ -1079,7 +1079,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="/assets/tracks/track_pwn.webp" type="image/webp" />
-            <img src="/assets/tracks/track_pwn.jpg" alt="PWN Binary Exploitation Track" width="720" height="402" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="/assets/tracks/track_pwn.jpg" alt="PWN Binary Exploitation Track" width="720" height="402" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" loading="lazy" />
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-red-500/15"></div>
         </div>
@@ -1101,7 +1101,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="/assets/tracks/track_network.webp" type="image/webp" />
-            <img src="/assets/tracks/track_network.jpg" alt="Network Security Track" width="720" height="402" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="/assets/tracks/track_network.jpg" alt="Network Security Track" width="720" height="402" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" loading="lazy" />
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-blue-500/15"></div>
         </div>
@@ -1123,7 +1123,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="/assets/tracks/track_forensics.webp" type="image/webp" />
-            <img src="/assets/tracks/track_forensics.jpg" alt="Digital Forensics Track" width="720" height="402" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="/assets/tracks/track_forensics.jpg" alt="Digital Forensics Track" width="720" height="402" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" loading="lazy" />
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-emerald-500/15"></div>
         </div>
@@ -1146,7 +1146,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="/assets/tracks/track_osint.webp" type="image/webp" />
-            <img src="/assets/tracks/track_osint.jpg" alt="OSINT Intelligence Track" width="720" height="402" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="/assets/tracks/track_osint.jpg" alt="OSINT Intelligence Track" width="720" height="402" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" loading="lazy" />
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-blue-500/15"></div>
         </div>
@@ -1169,7 +1169,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="/assets/tracks/track_crypto.webp" type="image/webp" />
-            <img src="/assets/tracks/track_crypto.jpg" alt="Cryptography Track" width="720" height="720" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="/assets/tracks/track_crypto.jpg" alt="Cryptography Track" width="720" height="720" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" loading="lazy" />
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-red-500/15"></div>
         </div>
@@ -1192,7 +1192,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="/assets/tracks/track_stego.webp" type="image/webp" />
-            <img src="/assets/tracks/track_stego.jpg" alt="Steganography Track" width="720" height="720" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="/assets/tracks/track_stego.jpg" alt="Steganography Track" width="720" height="720" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" loading="lazy" />
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-emerald-500/15"></div>
         </div>
@@ -1214,7 +1214,7 @@
         <div class="cyber-window-clip absolute top-0 right-0 bottom-0 w-[44%] sm:w-[45%] bg-slate-950 overflow-hidden pointer-events-none">
           <picture class="block w-full h-full">
             <source srcset="/assets/tracks/track_misc.webp" type="image/webp" />
-            <img src="/assets/tracks/track_misc.jpg" alt="Misc and AI Hacks Track" width="720" height="720" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" />
+            <img src="/assets/tracks/track_misc.jpg" alt="Misc and AI Hacks Track" width="720" height="720" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500" loading="lazy" />
           </picture>
           <div class="absolute inset-0 bg-gradient-to-r from-slate-950/65 via-transparent to-blue-500/15"></div>
         </div>
@@ -1383,7 +1383,7 @@
         <div class="feature-card-art">
           <picture class="w-full h-full flex items-center justify-center">
             <source srcset="/assets/brand/feature_gallery.webp" type="image/webp" />
-            <img src="/assets/brand/feature_gallery.jpg" alt="" aria-hidden="true" width="172" height="172" decoding="async" class="group-hover:scale-105 transition-transform duration-500" />
+            <img src="/assets/brand/feature_gallery.jpg" alt="" aria-hidden="true" width="172" height="172" decoding="async" class="group-hover:scale-105 transition-transform duration-500" loading="lazy" />
           </picture>
         </div>
       </a>
@@ -1409,7 +1409,7 @@
         <div class="feature-card-art">
           <picture class="w-full h-full flex items-center justify-center">
             <source srcset="/assets/brand/feature_rulebook.webp" type="image/webp" />
-            <img src="/assets/brand/feature_rulebook.jpg" alt="" aria-hidden="true" width="172" height="172" decoding="async" class="group-hover:scale-105 transition-transform duration-500" />
+            <img src="/assets/brand/feature_rulebook.jpg" alt="" aria-hidden="true" width="172" height="172" decoding="async" class="group-hover:scale-105 transition-transform duration-500" loading="lazy" />
           </picture>
         </div>
       </a>
@@ -1450,25 +1450,25 @@
           <div class="community-partner-card" title="Secure Worldz">
             <picture>
               <source srcset="/assets/sponsors/secure_worldz.webp" type="image/webp" />
-              <img src="/assets/sponsors/secure_worldz.jpg" alt="Secure Worldz" class="community-partner-logo" width="120" height="120" decoding="async" />
+              <img src="/assets/sponsors/secure_worldz.jpg" alt="Secure Worldz" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
             </picture>
           </div>
           <div class="community-partner-card" title="DragoZ">
             <picture>
               <source srcset="/assets/sponsors/dragoz.webp" type="image/webp" />
-              <img src="/assets/sponsors/dragoz.jpg" alt="DragoZ" class="community-partner-logo" width="120" height="120" decoding="async" />
+              <img src="/assets/sponsors/dragoz.jpg" alt="DragoZ" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
             </picture>
           </div>
           <div class="community-partner-card" title="Secure Worldz">
             <picture>
               <source srcset="/assets/sponsors/secure_worldz.webp" type="image/webp" />
-              <img src="/assets/sponsors/secure_worldz.jpg" alt="Secure Worldz" class="community-partner-logo" width="120" height="120" decoding="async" />
+              <img src="/assets/sponsors/secure_worldz.jpg" alt="Secure Worldz" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
             </picture>
           </div>
           <div class="community-partner-card" title="DragoZ">
             <picture>
               <source srcset="/assets/sponsors/dragoz.webp" type="image/webp" />
-              <img src="/assets/sponsors/dragoz.jpg" alt="DragoZ" class="community-partner-logo" width="120" height="120" decoding="async" />
+              <img src="/assets/sponsors/dragoz.jpg" alt="DragoZ" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
             </picture>
           </div>
         </div>
@@ -1476,25 +1476,25 @@
           <div class="community-partner-card" title="Secure Worldz">
             <picture>
               <source srcset="/assets/sponsors/secure_worldz.webp" type="image/webp" />
-              <img src="/assets/sponsors/secure_worldz.jpg" alt="" class="community-partner-logo" width="120" height="120" decoding="async" />
+              <img src="/assets/sponsors/secure_worldz.jpg" alt="" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
             </picture>
           </div>
           <div class="community-partner-card" title="DragoZ">
             <picture>
               <source srcset="/assets/sponsors/dragoz.webp" type="image/webp" />
-              <img src="/assets/sponsors/dragoz.jpg" alt="" class="community-partner-logo" width="120" height="120" decoding="async" />
+              <img src="/assets/sponsors/dragoz.jpg" alt="" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
             </picture>
           </div>
           <div class="community-partner-card" title="Secure Worldz">
             <picture>
               <source srcset="/assets/sponsors/secure_worldz.webp" type="image/webp" />
-              <img src="/assets/sponsors/secure_worldz.jpg" alt="" class="community-partner-logo" width="120" height="120" decoding="async" />
+              <img src="/assets/sponsors/secure_worldz.jpg" alt="" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
             </picture>
           </div>
           <div class="community-partner-card" title="DragoZ">
             <picture>
               <source srcset="/assets/sponsors/dragoz.webp" type="image/webp" />
-              <img src="/assets/sponsors/dragoz.jpg" alt="" class="community-partner-logo" width="120" height="120" decoding="async" />
+              <img src="/assets/sponsors/dragoz.jpg" alt="" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
             </picture>
           </div>
         </div>
@@ -1510,7 +1510,7 @@
         <!-- Brand & Actions -->
         <div class="swiss-footer-brand">
           <a href="/index.html" class="inline-block" aria-label="XPLOITX Home">
-            <img src="/assets/brand/xploitx_logo.png" alt="XPLOITX 2027 Logo" class="swiss-footer-logo" decoding="async" />
+            <img src="/assets/brand/xploitx_logo.webp" alt="XPLOITX 3rd Edition Logo" class="swiss-footer-logo" width="160" height="48" loading="lazy" decoding="async" />
           </a>
           <p class="swiss-footer-tagline">
             A global platform for the next generation of cybersecurity talent. Think. Exploit. Defend.
@@ -1525,7 +1525,7 @@
 
         <!-- Quick Links -->
         <div class="swiss-footer-links-col">
-          <h4>Quick Links</h4>
+          <h3>Quick Links</h3>
           <ul>
             <li><a href="/index.html">Home</a></li>
             <li><a href="/about.html">About</a></li>
@@ -1538,7 +1538,7 @@
 
         <!-- Community -->
         <div class="swiss-footer-links-col">
-          <h4>Community</h4>
+          <h3>Community</h3>
           <ul>
             <li><a href="/gallery.html">Gallery Archives</a></li>
             <li><a href="/prizes.html">Prizes &amp; Bounties</a></li>
@@ -1550,10 +1550,10 @@
 
         <!-- Organized By -->
         <div class="swiss-footer-org-col">
-          <h4>Organized By</h4>
+          <h3>Organized By</h3>
           <div class="swiss-org-card" style="align-items: flex-start;">
             <a href="https://prathyusha.edu.in/rt-department/cybersecurity/" target="_blank" rel="noopener noreferrer" class="flex-shrink-0" title="Department of Cyber Security — Prathyusha Engineering College">
-              <img src="/assets/brand/PEC Logo.png" alt="Prathyusha Engineering College" class="swiss-org-logo" decoding="async" />
+              <img src="/assets/brand/PEC Logo.webp" alt="Prathyusha Engineering College" class="swiss-org-logo" width="48" height="48" loading="lazy" decoding="async" />
             </a>
             <div class="swiss-org-text">
               <a href="https://prathyusha.edu.in/rt-department/cybersecurity/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
