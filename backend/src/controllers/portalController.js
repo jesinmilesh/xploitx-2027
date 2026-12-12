@@ -32,33 +32,39 @@ async function requestPortalOtp(req, res) {
 
     const team = await findTeamById(teamId);
     if (!team) {
-        let emailExists = false;
+        let leaderEmailExists = false;
         if (isDbMongo()) {
             const [tHit, mHit] = await Promise.all([
                 models.Team.exists({ email_lower: email }),
-                models.Member.exists({ email })
+                models.Member.exists({ email, role: 'LEADER' })
             ]);
-            emailExists = Boolean(tHit || mHit);
+            leaderEmailExists = Boolean(tHit || mHit);
         } else {
             const db = getSqliteDb();
             if (db) {
                 const tRow = await db.get('SELECT 1 FROM teams WHERE LOWER(email) = ? LIMIT 1', [email]);
-                const mRow = tRow ? null : await db.get('SELECT 1 FROM members WHERE LOWER(email) = ? LIMIT 1', [email]);
-                emailExists = Boolean(tRow || mRow);
+                const mRow = tRow ? null : await db.get("SELECT 1 FROM members WHERE LOWER(email) = ? AND UPPER(role) = 'LEADER' LIMIT 1", [email]);
+                leaderEmailExists = Boolean(tRow || mRow);
             }
         }
         return res.status(404).json({
-            error: emailExists
+            error: leaderEmailExists
                 ? 'Team ID is invalid. Please check your Team ID.'
                 : 'Team not registered. Please complete registration first.'
         });
     }
 
     const members = await getTeamMembers(team);
-    const matchedMember = members.find((m) => String(m.email || '').trim().toLowerCase() === email);
-    const isLeaderEmail = String(team.email || '').trim().toLowerCase() === email;
+    const leaderMember = members.find((m) => String(m.role || '').toUpperCase() === 'LEADER');
+    const leaderEmail = String((leaderMember && leaderMember.email) || team.email || '').trim().toLowerCase();
 
-    if (!matchedMember && !isLeaderEmail) {
+    if (email !== leaderEmail) {
+        const isSquadMemberEmail = members.some((m) => String(m.email || '').trim().toLowerCase() === email);
+        if (isSquadMemberEmail) {
+            return res.status(403).json({
+                error: 'Only the Team Leader email is allowed to access the Team Portal.'
+            });
+        }
         return res.status(404).json({
             error: 'Mail ID does not have a match with this Team ID.'
         });
@@ -112,19 +118,23 @@ async function portalLogin(req, res) {
     }
 
     const members = await getTeamMembers(team);
-    let member = members.find((m) => String(m.email || '').trim().toLowerCase() === email);
-    if (!member && String(team.email || '').trim().toLowerCase() === email) {
-        member = members.find((m) => m.role === 'LEADER') || {
-            id: team.id,
-            name: team.name,
-            email: team.email,
-            role: 'LEADER'
-        };
+    const leaderMember = members.find((m) => String(m.role || '').toUpperCase() === 'LEADER');
+    const leaderEmail = String((leaderMember && leaderMember.email) || team.email || '').trim().toLowerCase();
+
+    if (email !== leaderEmail) {
+        const isSquadMemberEmail = members.some((m) => String(m.email || '').trim().toLowerCase() === email);
+        if (isSquadMemberEmail) {
+            return res.status(403).json({ error: 'Only the Team Leader email is allowed to access the Team Portal.' });
+        }
+        return res.status(401).json({ error: 'Invalid Team ID or unregistered Team Leader email address.' });
     }
 
-    if (!member) {
-        return res.status(401).json({ error: 'Invalid Team ID or unregistered email address.' });
-    }
+    const member = leaderMember || {
+        id: team.id,
+        name: team.name,
+        email: team.email,
+        role: 'LEADER'
+    };
 
     const memberRole = String(member.role || 'MEMBER').toUpperCase() === 'LEADER' ? 'LEADER' : 'MEMBER';
     const tokenPayload = {

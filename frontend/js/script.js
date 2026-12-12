@@ -2004,8 +2004,13 @@ function initMobileSectionMarquees() {
         dup.classList.remove('mobile-marquee-group', 'grid');
         dup.classList.add('mobile-marquee-dup');
         dup.setAttribute('aria-hidden', 'true');
+        dup.setAttribute('inert', '');
         dup.querySelectorAll('[data-tilt]').forEach((el) => el.removeAttribute('data-tilt'));
         dup.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+        dup.querySelectorAll('a, button, input, select, textarea, [tabindex], [onclick]').forEach((el) => {
+            el.setAttribute('tabindex', '-1');
+            if (el.hasAttribute('onclick')) el.removeAttribute('onclick');
+        });
         track.appendChild(dup);
     });
 }

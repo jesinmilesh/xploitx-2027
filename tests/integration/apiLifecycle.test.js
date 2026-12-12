@@ -231,6 +231,15 @@ test('Full Security, Registration, Portal, OD Lifecycle, RBAC/MFA & Attendance I
     await t.test('Team Portal OTP Login, Encrypted Comms, Change Request & Logout Token Revocation', async () => {
         const leaderEmail = 'leader.squad01@xploitx.test';
 
+        // Squad member (non-leader) email must be blocked from Team Portal OTP & login
+        const memberEmail = 'member2.squad01@xploitx.test';
+        const memberOtpDeny = await fetch(`${baseUrl}/api/portal/request-otp`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ teamId: registeredTeamId, email: memberEmail })
+        });
+        assert.equal(memberOtpDeny.status, 403);
+
         // Passwordless login without OTP rejected
         const noOtp = await fetch(`${baseUrl}/api/portal/login`, {
             method: 'POST',
