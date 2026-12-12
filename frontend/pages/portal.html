@@ -82,21 +82,38 @@
       border: 1px solid #fecaca;
     }
 
-    /* Printable Dossier Styles */
+    /* Printable Dossier & OD Letter Styles */
     @media print {
       body * {
         visibility: hidden;
       }
-      #printable-dossier, #printable-dossier * {
+      body:not(.printing-od-letter) #printable-dossier,
+      body:not(.printing-od-letter) #printable-dossier * {
         visibility: visible;
       }
-      #printable-dossier {
+      body:not(.printing-od-letter) #printable-dossier {
         position: absolute;
         left: 0;
         top: 0;
         width: 100%;
         margin: 0;
         padding: 20px;
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      body.printing-od-letter #printable-od-letter,
+      body.printing-od-letter #printable-od-letter * {
+        visibility: visible;
+      }
+      body.printing-od-letter #printable-od-letter {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 16px 24px;
         background: #ffffff !important;
         color: #000000 !important;
         box-shadow: none !important;
@@ -653,7 +670,8 @@
                   <span>Add Teammate</span>
                 </button>
                 <button 
-                  onclick="switchTab('resources'); switchResourceView('slip');" 
+                  id="dash-print-slip-btn"
+                  onclick="handlePrintSlipClick()" 
                   type="button"
                   class="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm min-h-[44px] transition cursor-pointer"
                 >
@@ -809,6 +827,33 @@
                 </div>
               </div>
 
+            </div>
+
+            <!-- Team Entry QR Pass Card -->
+            <div id="overview-team-qr-card" class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="space-y-2.5 text-center sm:text-left">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <i class="fas fa-qrcode text-[#00D979]"></i>
+                  <span>Official Team QR Pass</span>
+                </span>
+                <h3 class="text-base sm:text-lg font-display font-extrabold text-slate-900">Campus Check-In &amp; Verification QR</h3>
+                <p class="text-xs text-slate-500 max-w-md leading-relaxed">
+                  Present this QR code at the registration desk for team check-in and attendance verification. Your Team ID is encoded in this QR code.
+                </p>
+                <div class="pt-1">
+                  <button type="button" id="overview-download-qr-btn" onclick="downloadTeamQr()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition shadow-xs cursor-pointer">
+                    <i class="fas fa-download text-[#00D979]"></i>
+                    <span>Download QR Code</span>
+                  </button>
+                </div>
+              </div>
+              <div class="flex flex-col items-center justify-center p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 flex-shrink-0">
+                <img id="overview-team-qr-img" src="" alt="Team QR Code" class="w-32 h-32 sm:w-36 sm:h-36 object-contain bg-white p-1.5 rounded-xl border border-slate-200 hidden" />
+                <div id="overview-team-qr-placeholder" class="w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center bg-white rounded-xl border border-slate-200 text-slate-400 text-xs font-mono">
+                  <i class="fas fa-spinner fa-spin mr-1.5"></i> QR
+                </div>
+                <div id="overview-qr-team-id" class="mt-2 px-3 py-1 rounded-lg bg-slate-900 text-[#00D979] font-mono font-bold text-xs tracking-wider">XCTF-27-0000</div>
+              </div>
             </div>
 
           </div>
@@ -1054,7 +1099,7 @@
         <!-- Resource 1: Official Confirmation Slip (Printable) -->
         <div id="resource-panel-slip" class="space-y-3.5">
           <div class="flex justify-end no-print">
-            <button onclick="window.print()" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer">
+            <button id="slip-print-btn" onclick="handlePrintSlipClick()" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer">
               <i class="fas fa-print"></i>
               <span>Print Official Slip / PDF</span>
             </button>
@@ -1132,10 +1177,9 @@
                 <div class="text-[10px] text-slate-400">Accepted Event Terms</div>
               </div>
               <div class="space-y-1 flex flex-col items-center justify-center">
-                <div class="w-20 h-20 border-2 border-slate-300 rounded-lg flex items-center justify-center text-slate-300 font-mono text-[9px] uppercase tracking-wider p-1">
-                  OFFICIAL SEAL
-                </div>
-                <div class="text-[9.5px] text-slate-400">PEC Cyber Security Lab</div>
+                <img id="slip-team-qr-img" src="" alt="Team Verification QR" class="w-24 h-24 object-contain border border-slate-200 rounded-lg p-1 bg-white hidden" />
+                <div id="slip-qr-team-id" class="font-mono font-bold text-[10px] text-slate-900 tracking-wider">XCTF-27-0000</div>
+                <div class="text-[9px] text-slate-400">PEC Cyber Security Lab</div>
               </div>
               <div class="space-y-1">
                 <div class="h-10"></div>
@@ -1144,62 +1188,63 @@
               </div>
             </div>
 
+            <!-- Team Entry QR Pass Card -->
+            <div id="overview-team-qr-card" class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="space-y-2.5 text-center sm:text-left">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <i class="fas fa-qrcode text-[#00D979]"></i>
+                  <span>Official Team QR Pass</span>
+                </span>
+                <h3 class="text-base sm:text-lg font-display font-extrabold text-slate-900">Campus Check-In &amp; Verification QR</h3>
+                <p class="text-xs text-slate-500 max-w-md leading-relaxed">
+                  Present this QR code at the registration desk for team check-in and attendance verification. Your Team ID is encoded in this QR code.
+                </p>
+                <div class="pt-1">
+                  <button type="button" id="overview-download-qr-btn" onclick="downloadTeamQr()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition shadow-xs cursor-pointer">
+                    <i class="fas fa-download text-[#00D979]"></i>
+                    <span>Download QR Code</span>
+                  </button>
+                </div>
+              </div>
+              <div class="flex flex-col items-center justify-center p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 flex-shrink-0">
+                <img id="overview-team-qr-img" src="" alt="Team QR Code" class="w-32 h-32 sm:w-36 sm:h-36 object-contain bg-white p-1.5 rounded-xl border border-slate-200 hidden" />
+                <div id="overview-team-qr-placeholder" class="w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center bg-white rounded-xl border border-slate-200 text-slate-400 text-xs font-mono">
+                  <i class="fas fa-spinner fa-spin mr-1.5"></i> QR
+                </div>
+                <div id="overview-qr-team-id" class="mt-2 px-3 py-1 rounded-lg bg-slate-900 text-[#00D979] font-mono font-bold text-xs tracking-wider">XCTF-27-0000</div>
+              </div>
+            </div>
+
           </div>
         </div>
 
-        <!-- Resource 2: Event Instructions & Rules -->
+        <!-- Resource 2: Official Rules PDF -->
         <div id="resource-panel-rules" class="hidden space-y-3.5">
-          <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-4">
-            <div>
-              <h3 class="font-display font-extrabold text-base sm:text-lg text-slate-900">Event Rules &amp; Competition Format</h3>
-              <p class="text-xs text-slate-500">Official competition parameters for the XPLOITX 2027 24-hour CTF.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-                <h5 class="font-bold text-slate-900 flex items-center gap-1.5">
-                  <i class="fas fa-flag text-emerald-600"></i> Flag Format
-                </h5>
-                <p class="text-slate-600 leading-relaxed">
-                  All challenge solutions must adhere strictly to the format: <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200 font-mono text-emerald-700 font-bold">XCTF{flag_string_here}</code> unless specified otherwise in the challenge description.
-                </p>
+          <div class="p-4 sm:p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-file-pdf text-lg"></i>
+                </div>
+                <div>
+                  <h3 class="font-display font-extrabold text-base sm:text-lg text-slate-900">Official CTF Rules &amp; Regulations</h3>
+                  <p class="text-xs text-slate-500">Download or review the official XPLOITX CTF rulebook PDF before the competition.</p>
+                </div>
               </div>
-
-              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-                <h5 class="font-bold text-slate-900 flex items-center gap-1.5">
-                  <i class="fas fa-calculator text-blue-600"></i> Dynamic Scoring Model
-                </h5>
-                <p class="text-slate-600 leading-relaxed">
-                  Points decay dynamically based on the total number of valid team solves. First solves receive decay protection bonuses.
-                </p>
-              </div>
-
-              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-                <h5 class="font-bold text-slate-900 flex items-center gap-1.5">
-                  <i class="fas fa-ban text-rose-600"></i> Prohibited Conduct
-                </h5>
-                <p class="text-slate-600 leading-relaxed">
-                  Attacking the scoring server, brute-forcing submission endpoints, sharing flags across teams, or attacking campus networks outside target containers results in immediate disqualification.
-                </p>
-              </div>
-
-              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-                <h5 class="font-bold text-slate-900 flex items-center gap-1.5">
-                  <i class="fas fa-shield-alt text-amber-600"></i> On-Site Coordination
-                </h5>
-                <p class="text-slate-600 leading-relaxed">
-                  Physical participants must remain in designated lab benches. Power strips and wired LAN connections are provided per bench.
-                </p>
+              <div class="flex items-center gap-2 flex-wrap">
+                <a href="/assets/docs/XPLOITX_2027_CTF_Rules.pdf" download="XPLOITX_CTF_Rules.pdf" id="rules-download-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition shadow-sm">
+                  <i class="fas fa-download"></i>
+                  <span>Download Rules PDF</span>
+                </a>
+                <a href="/assets/docs/XPLOITX_2027_CTF_Rules.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition">
+                  <i class="fas fa-external-link-alt text-xs"></i>
+                  <span>Open PDF</span>
+                </a>
               </div>
             </div>
 
-            <div class="pt-3 border-t border-slate-100 flex flex-wrap gap-2.5">
-              <a href="/rules.html" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
-                <i class="fas fa-file-lines text-xs"></i> Read Full Rulebook Page
-              </a>
-              <a href="/challenges.html" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
-                <i class="fas fa-crosshairs text-xs"></i> View Challenge Drops
-              </a>
+            <div class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
+              <iframe src="/assets/docs/XPLOITX_2027_CTF_Rules.pdf" title="XPLOITX CTF Rules PDF" class="w-full h-[540px] sm:h-[680px]"></iframe>
             </div>
           </div>
         </div>
@@ -1250,6 +1295,33 @@
               <div class="leading-relaxed">
                 <strong class="text-slate-900 font-semibold">Institutional OD Letter Guidelines:</strong>
                 Official OD letters are issued strictly to verified National Offline teams attending in-person at Prathyusha Engineering College on 10–11 February 2027. Each letter contains an authenticated digital reference ID, verified roster breakdown, and a tamper-evident verification QR code for institutional dean/HOD submission. <span class="text-amber-700 font-semibold">Modifying your squad roster automatically invalidates previously approved documents and requires re-issuance.</span>
+              </div>
+            </div>
+
+            <!-- Team Entry QR Pass Card -->
+            <div id="overview-team-qr-card" class="p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="space-y-2.5 text-center sm:text-left">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <i class="fas fa-qrcode text-[#00D979]"></i>
+                  <span>Official Team QR Pass</span>
+                </span>
+                <h3 class="text-base sm:text-lg font-display font-extrabold text-slate-900">Campus Check-In &amp; Verification QR</h3>
+                <p class="text-xs text-slate-500 max-w-md leading-relaxed">
+                  Present this QR code at the registration desk for team check-in and attendance verification. Your Team ID is encoded in this QR code.
+                </p>
+                <div class="pt-1">
+                  <button type="button" id="overview-download-qr-btn" onclick="downloadTeamQr()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition shadow-xs cursor-pointer">
+                    <i class="fas fa-download text-[#00D979]"></i>
+                    <span>Download QR Code</span>
+                  </button>
+                </div>
+              </div>
+              <div class="flex flex-col items-center justify-center p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 flex-shrink-0">
+                <img id="overview-team-qr-img" src="" alt="Team QR Code" class="w-32 h-32 sm:w-36 sm:h-36 object-contain bg-white p-1.5 rounded-xl border border-slate-200 hidden" />
+                <div id="overview-team-qr-placeholder" class="w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center bg-white rounded-xl border border-slate-200 text-slate-400 text-xs font-mono">
+                  <i class="fas fa-spinner fa-spin mr-1.5"></i> QR
+                </div>
+                <div id="overview-qr-team-id" class="mt-2 px-3 py-1 rounded-lg bg-slate-900 text-[#00D979] font-mono font-bold text-xs tracking-wider">XCTF-27-0000</div>
               </div>
             </div>
 
@@ -1932,6 +2004,7 @@
         }
 
         state.team = data.team;
+        state.qrCodeDataUrl = data.qrCodeDataUrl || null;
         state.members = data.members || [];
         state.changeRequests = data.changeRequests || [];
         state.notifications = data.notifications || [];
@@ -2111,8 +2184,6 @@
       let tableRows = members.map((m, idx) => {
         const isSelf = currentUser && (m.id === currentUser.id || m.id === currentUser.member_id);
         const isMemLeader = m.role === 'LEADER';
-        const canEdit = isLeader || isSelf;
-        const canRemove = isLeader && !isMemLeader;
 
         return `
           <tr class="hover:bg-slate-50/70 transition">
@@ -2145,20 +2216,9 @@
               <div class="text-slate-400">${escapeHtml(m.country || 'India')}</div>
             </td>
             <td class="py-4 px-5 text-right">
-              <div class="inline-flex items-center gap-2">
-                ${canEdit ? `
-                  <button onclick="openEditMemberModal(${m.id})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold min-h-[38px] transition cursor-pointer" title="Submit correction request">
-                    <i class="fas fa-pen text-[10px] text-slate-400"></i> Edit Details
-                  </button>
-                ` : `
-                  <span class="text-xs text-slate-400 italic">Leader only</span>
-                `}
-                ${canRemove ? `
-                  <button onclick="openRemoveMemberModal(${m.id}, '${escapeHtml(m.name)}')" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-rose-200 hover:bg-rose-50 text-rose-600 text-xs font-semibold transition cursor-pointer" title="Request member removal">
-                    <i class="fas fa-user-minus text-xs"></i>
-                  </button>
-                ` : ''}
-              </div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold">
+                <i class="fas fa-lock text-[10px] text-slate-400"></i> Locked
+              </span>
             </td>
           </tr>
         `;
@@ -2188,8 +2248,6 @@
         let cardsHtml = members.map((m, idx) => {
           const isSelf = currentUser && (m.id === currentUser.id || m.id === currentUser.member_id);
           const isMemLeader = m.role === 'LEADER';
-          const canEdit = isLeader || isSelf;
-          const canRemove = isLeader && !isMemLeader;
 
           return `
             <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90 space-y-3">
@@ -2227,19 +2285,6 @@
                   <span class="text-slate-400">Dept &amp; Year:</span>
                   <span class="font-mono text-slate-700">${escapeHtml(m.department || '—')}, Yr ${escapeHtml(m.year || '—')}</span>
                 </div>
-              </div>
-
-              <div class="flex items-center gap-2 pt-1">
-                ${canEdit ? `
-                  <button onclick="openEditMemberModal(${m.id})" class="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold min-h-[44px] transition cursor-pointer">
-                    <i class="fas fa-pen text-[10px]"></i> Edit Details
-                  </button>
-                ` : ''}
-                ${canRemove ? `
-                  <button onclick="openRemoveMemberModal(${m.id}, '${escapeHtml(m.name)}')" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-rose-200 hover:bg-rose-50 text-rose-600 text-xs font-bold min-h-[44px] transition cursor-pointer" title="Remove Teammate">
-                    <i class="fas fa-user-minus mr-1.5"></i> Remove
-                  </button>
-                ` : ''}
               </div>
             </div>
           `;
@@ -2382,11 +2427,48 @@
       const { team, members } = state;
       if (!team) return;
 
+      const isPaymentVerified = Number(team.payment_verified) === 1;
       document.getElementById('print-team-id').textContent = team.team_id || 'XCTF-27-0000';
       document.getElementById('print-team-name').textContent = team.name || 'Team';
       const isOffline = (team.participation_type === 'offline') || (team.event && team.event.toLowerCase().includes('offline'));
       document.getElementById('print-track').textContent = isOffline ? 'National Offline (Chennai)' : 'International Online';
-      document.getElementById('print-status').textContent = team.payment_verified === 1 ? 'CONFIRMED' : 'REGISTERED';
+      document.getElementById('print-status').textContent = isPaymentVerified ? 'CONFIRMED' : 'PAYMENT PENDING';
+
+      const slipPrintBtn = document.getElementById('slip-print-btn');
+      if (slipPrintBtn) {
+        slipPrintBtn.disabled = !isPaymentVerified;
+        if (isPaymentVerified) {
+          slipPrintBtn.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer';
+          slipPrintBtn.innerHTML = '<i class="fas fa-print"></i><span>Print Official Slip / PDF</span>';
+          slipPrintBtn.title = 'Print Official Slip / PDF';
+        } else {
+          slipPrintBtn.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-200 text-slate-500 font-bold text-xs sm:text-sm cursor-not-allowed opacity-75';
+          slipPrintBtn.innerHTML = '<i class="fas fa-lock"></i><span>Print Locked (Payment Not Verified)</span>';
+          slipPrintBtn.title = 'Payment is not verified. Print unlocks after payment verification.';
+        }
+      }
+
+      const dashPrintBtn = document.getElementById('dash-print-slip-btn');
+      if (dashPrintBtn) {
+        dashPrintBtn.disabled = !isPaymentVerified;
+        if (isPaymentVerified) {
+          dashPrintBtn.className = 'inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm min-h-[44px] transition cursor-pointer';
+          dashPrintBtn.innerHTML = '<i class="fas fa-print text-slate-400 text-xs"></i><span>Print Slip</span>';
+          dashPrintBtn.title = 'Open Official Slip';
+        } else {
+          dashPrintBtn.className = 'inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-400 font-semibold text-xs sm:text-sm min-h-[44px] cursor-not-allowed opacity-75';
+          dashPrintBtn.innerHTML = '<i class="fas fa-lock text-slate-400 text-xs"></i><span>Print Locked</span>';
+          dashPrintBtn.title = 'Payment is not verified. Print unlocks after payment verification.';
+        }
+      }
+
+      const slipQrImg = document.getElementById('slip-team-qr-img');
+      const slipQrTeamId = document.getElementById('slip-qr-team-id');
+      if (slipQrTeamId) slipQrTeamId.textContent = team.team_id || 'XCTF-27-0000';
+      if (slipQrImg && state.qrCodeDataUrl) {
+        slipQrImg.src = state.qrCodeDataUrl;
+        slipQrImg.classList.remove('hidden');
+      }
 
       const tbody = document.getElementById('print-members-table-body');
       tbody.innerHTML = members.map((m, i) => `
@@ -2399,6 +2481,68 @@
           <td class="p-2">${escapeHtml(m.college || '—')}</td>
         </tr>
       `).join('');
+    }
+
+    function handlePrintSlipClick() {
+      const isPaymentVerified = state.team && Number(state.team.payment_verified) === 1;
+      if (!isPaymentVerified) {
+        showToast('Payment is not verified. Once verified, printing will be unlocked.', 'error');
+        return;
+      }
+      document.body.classList.remove('printing-od-letter');
+      switchTab('resources');
+      switchResourceView('slip');
+      setTimeout(() => window.print(), 100);
+    }
+
+    function printODLetter() {
+      const isPaymentVerified = state.team && Number(state.team.payment_verified) === 1;
+      if (!isPaymentVerified) {
+        showToast('Payment is not verified. Once verified, the OD letter and print button will be unlocked.', 'error');
+        return;
+      }
+      document.body.classList.add('printing-od-letter');
+      window.print();
+      setTimeout(() => document.body.classList.remove('printing-od-letter'), 500);
+    }
+
+    function downloadTeamQr() {
+      if (!state.qrCodeDataUrl || !state.team) {
+        showToast('QR code is still loading. Please try again in a moment.', 'error');
+        return;
+      }
+      const teamId = String(state.team.team_id || 'XCTF-27-0000');
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 480;
+        canvas.height = 550;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 30, 24, 420, 420);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.roundRect(120, 464, 240, 52, 10);
+        ctx.fill();
+
+        ctx.fillStyle = '#00e659';
+        ctx.font = 'bold 24px monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(teamId, canvas.width / 2, 490);
+
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = `XPLOITX_QR_${teamId}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('Team QR code downloaded.', 'success');
+      };
+      img.onerror = () => showToast('Failed to export Team QR image.', 'error');
+      img.src = state.qrCodeDataUrl;
     }
 
     // Modal Operations
@@ -3191,6 +3335,16 @@
       const isVerified = team.payment_verified === 1;
       const isLeader = currentUser && currentUser.role === 'LEADER';
 
+      const ovQrImg = document.getElementById('overview-team-qr-img');
+      const ovQrPlaceholder = document.getElementById('overview-team-qr-placeholder');
+      const ovQrTeamId = document.getElementById('overview-qr-team-id');
+      if (ovQrTeamId) ovQrTeamId.textContent = team.team_id || 'XCTF-27-0000';
+      if (ovQrImg && state.qrCodeDataUrl) {
+        ovQrImg.src = state.qrCodeDataUrl;
+        ovQrImg.classList.remove('hidden');
+        if (ovQrPlaceholder) ovQrPlaceholder.classList.add('hidden');
+      }
+
       // 1. Role-Aware Profile Card vs Leader Command Strip
       const memberCard = document.getElementById('overview-member-profile-card');
       const leaderStrip = document.getElementById('overview-leader-strip');
@@ -3382,6 +3536,135 @@
       }
     }
 
+    function buildODLetterPreviewHtml(data) {
+      const team = state.team || data.team || {};
+      const members = Array.isArray(state.members) && state.members.length ? state.members : (data.members || []);
+      const letter = data.odLetter || {};
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const dateStr = `${pad(now.getDate())}-${pad(now.getMonth() + 1)}-${now.getFullYear()}`;
+      const numWords = ['one', 'two', 'three', 'four'];
+      const countWord = numWords[Math.max(0, members.length - 1)] || String(members.length || 1);
+      const teamId = escapeHtml(team.team_id || 'XCTF-27-0000');
+      const teamName = escapeHtml(team.name || 'Squad');
+
+      const rowsHtml = members.map((m, idx) => {
+        const roleLabel = (String(m.role || '').toUpperCase() === 'LEADER' || idx === 0) ? 'Team Leader' : 'Team Member';
+        const regNo = escapeHtml(m.register_no || m.id_no || '');
+        const college = escapeHtml(m.college || team.college || 'Prathyusha Engineering College');
+        const dept = escapeHtml(m.department || '');
+        const yr = escapeHtml(m.year || '');
+        return `
+          <tr>
+            <td class="border border-slate-800 px-2 py-1.5 text-center">${idx + 1}</td>
+            <td class="border border-slate-800 px-2 py-1.5 text-center">${roleLabel}</td>
+            <td class="border border-slate-800 px-2 py-1.5 text-left font-medium">${escapeHtml(m.name || '')}</td>
+            <td class="border border-slate-800 px-2 py-1.5 text-center">${regNo}</td>
+            <td class="border border-slate-800 px-2 py-1.5 text-left">${college}</td>
+            <td class="border border-slate-800 px-2 py-1.5 text-center">${dept}</td>
+            <td class="border border-slate-800 px-2 py-1.5 text-center">${yr}</td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 no-print">
+            <span class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+              <i class="fas fa-unlock mr-1.5"></i>Payment Verified — OD Letter Unlocked
+            </span>
+            <button type="button" id="od-print-btn" onclick="printODLetter()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer">
+              <i class="fas fa-print"></i>
+              <span>Print OD Letter</span>
+            </button>
+          </div>
+
+          <div id="printable-od-letter" class="bg-white border border-slate-300 rounded-xl p-6 sm:p-10 text-black shadow-xs max-w-4xl mx-auto overflow-x-auto" style="font-family: 'Times New Roman', Georgia, serif;">
+            <div class="flex items-center gap-4 pb-3 border-b border-slate-900">
+              <img src="/assets/brand/PEC Logo.png" alt="Prathyusha Engineering College Logo" class="w-16 h-16 sm:w-20 sm:h-20 object-contain flex-shrink-0" />
+              <div class="flex-1 text-center leading-tight">
+                <div class="text-base sm:text-xl font-bold uppercase tracking-wide">PRATHYUSHA ENGINEERING COLLEGE</div>
+                <div class="text-xs sm:text-sm font-bold uppercase mt-0.5">AN AUTONOMOUS INSTITUTION</div>
+                <div class="text-[11px] sm:text-xs mt-0.5">Approved by AICTE | Affiliated to Anna University</div>
+                <div class="text-[11px] sm:text-xs">Accredited by NAAC with 'A' Grade</div>
+                <div class="text-[11px] sm:text-xs">Tiruvallur – 602 025, Tamil Nadu, India.</div>
+              </div>
+            </div>
+
+            <div class="relative flex items-center justify-center pt-2 pb-3">
+              <img src="/assets/brand/xploitx_logo.png" alt="XPLOITX" class="h-12 sm:h-14 w-auto object-contain" />
+              <div class="sm:absolute sm:right-0 sm:top-2 text-xs sm:text-sm font-bold ml-auto">Date: ${dateStr}</div>
+            </div>
+
+            <div class="text-center space-y-1.5 mb-4">
+              <div class="text-sm sm:text-base font-bold uppercase tracking-wide">ON-DUTY (OD) LETTER</div>
+              <div class="text-xs sm:text-sm font-bold uppercase">TO WHOMSOEVER IT MAY CONCERN</div>
+            </div>
+
+            <div class="text-xs sm:text-[13.5px] leading-relaxed space-y-3 text-justify">
+              <p>
+                This is to certify that the following students are permitted to participate in <strong>“XploitX 2027 CTF”</strong>, organized by the <strong>Department of Cybersecurity</strong>, Prathyusha Engineering College, Tiruvallur.
+              </p>
+              <p>
+                The event is scheduled to be conducted from <strong>10th February 2027, 8:00 AM to 11th February 2027, 4:00 PM</strong> at Prathyusha Engineering College, Tiruvallur.
+              </p>
+              <p>
+                The following ${escapeHtml(countWord)}-member team, including the Team Leader, may be granted <strong>On-Duty (OD) permission</strong> for the duration of the event to enable them to attend and participate in the competition.
+              </p>
+            </div>
+
+            <div class="mt-5 mb-4">
+              <div class="text-center text-xs sm:text-sm font-bold uppercase mb-2">TEAM DETAILS</div>
+              <div class="text-xs sm:text-sm font-bold mb-2">Team ID: ${teamId} (${teamName})</div>
+              <div class="overflow-x-auto">
+                <table class="w-full border-collapse border border-slate-800 text-[11px] sm:text-xs">
+                  <thead>
+                    <tr class="bg-slate-50 font-bold">
+                      <th class="border border-slate-800 px-2 py-1.5 text-center">S. No.</th>
+                      <th class="border border-slate-800 px-2 py-1.5 text-center">Role</th>
+                      <th class="border border-slate-800 px-2 py-1.5 text-center">Name of the Participant</th>
+                      <th class="border border-slate-800 px-2 py-1.5 text-center">Register / ID No.</th>
+                      <th class="border border-slate-800 px-2 py-1.5 text-center">College / Institution</th>
+                      <th class="border border-slate-800 px-2 py-1.5 text-center">Department</th>
+                      <th class="border border-slate-800 px-2 py-1.5 text-center">Year / Course</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rowsHtml}</tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="mt-5 mb-4">
+              <div class="text-center text-xs sm:text-sm font-bold uppercase mb-2">EVENT DETAILS</div>
+              <div class="text-xs sm:text-[13px] space-y-1 max-w-2xl">
+                <div class="grid grid-cols-[110px_14px_1fr]"><span class="font-bold">Event Name</span><span>:</span><span>XploitX 2027 CTF</span></div>
+                <div class="grid grid-cols-[110px_14px_1fr]"><span class="font-bold">Organized By</span><span>:</span><span><strong>Department of Cybersecurity</strong>, Prathyusha Engineering College</span></div>
+                <div class="grid grid-cols-[110px_14px_1fr]"><span class="font-bold">Date &amp; Time</span><span>:</span><span>10th February 2027, 8:00 AM to 11th February 2027, 4:00 PM</span></div>
+                <div class="grid grid-cols-[110px_14px_1fr]"><span class="font-bold">Venue</span><span>:</span><span>Prathyusha Engineering College, Tiruvallur</span></div>
+                <div class="grid grid-cols-[110px_14px_1fr]"><span class="font-bold">Purpose</span><span>:</span><span>Participation in XploitX 2027 CTF</span></div>
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-[13.5px] leading-relaxed mt-4">
+              This letter is issued for the purpose of granting <strong>On-Duty (OD) permission</strong> to the above-mentioned participants for attending and participating in the <strong>XploitX 2027 CTF</strong>.
+            </p>
+
+            <div class="grid grid-cols-3 gap-6 pt-16 text-center text-[11px] sm:text-xs font-bold">
+              <div>
+                <div class="border-t border-slate-900 pt-1.5">Signature of Student / Team Leader</div>
+              </div>
+              <div>
+                <div class="border-t border-slate-900 pt-1.5">Signature of Mentor</div>
+              </div>
+              <div>
+                <div class="border-t border-slate-900 pt-1.5">Signature of HOD</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderODLetterUI(data) {
       const container = document.getElementById('od-dynamic-content');
       const pill = document.getElementById('od-status-pill');
@@ -3390,6 +3673,38 @@
 
       const isLeader = state.currentUser && state.currentUser.role === 'LEADER';
       const stateKey = data.state || 'UNKNOWN';
+      const isPaymentVerified = Boolean(data.isPaymentVerified || (state.team && Number(state.team.payment_verified) === 1));
+
+      if (!isPaymentVerified && stateKey !== 'NOT_ELIGIBLE') {
+        if (tabBadge) tabBadge.classList.add('hidden');
+        pill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200';
+        pill.innerHTML = '<i class="fas fa-lock text-rose-600"></i><span>PAYMENT NOT VERIFIED</span>';
+
+        container.innerHTML = `
+          <div class="p-6 rounded-2xl bg-amber-50/70 border border-amber-200 text-slate-800 space-y-4">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-lock text-base"></i>
+              </div>
+              <div class="space-y-1">
+                <h4 class="font-bold text-amber-950 text-sm sm:text-base">Payment is Not Verified</h4>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  Your team's payment is not verified yet. Once your payment is verified by the organizers, the On-Duty (OD) Letter and Print button will be unlocked.
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center justify-end pt-1">
+              <button type="button" id="od-print-btn" disabled class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-200 text-slate-500 font-bold text-xs sm:text-sm cursor-not-allowed opacity-75" title="Locked until payment is verified">
+                <i class="fas fa-lock"></i>
+                <span>Print OD Letter (Locked)</span>
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const odPreviewHtml = stateKey !== 'NOT_ELIGIBLE' ? buildODLetterPreviewHtml(data) : '';
 
       if (stateKey === 'APPROVED') {
         if (tabBadge) tabBadge.classList.remove('hidden');
@@ -3463,10 +3778,12 @@
             </div>
 
             <!-- Invariant Notice -->
-            <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 text-[11px] text-amber-800 flex items-start gap-2">
+            <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 text-[11px] text-amber-800 flex items-start gap-2 no-print">
               <i class="fas fa-shield-alt text-amber-600 mt-0.5 flex-shrink-0"></i>
               <span><strong>Anti-Tamper Squad Invariant:</strong> If you modify your verified roster members or roles before the event, this OD letter will automatically be REVOKED to guarantee institutional integrity. A revised request must then be approved.</span>
             </div>
+
+            ${odPreviewHtml}
           </div>
         `;
       } else if (stateKey === 'PENDING') {
@@ -3493,6 +3810,7 @@
               <span>Tracking Ref: <strong class="text-slate-800">${escapeHtml(letter.reference_id || 'PENDING')}</strong></span>
             </div>
           </div>
+          ${odPreviewHtml}
         `;
       } else if (stateKey === 'REVOKED') {
         if (tabBadge) tabBadge.classList.add('hidden');
@@ -3623,6 +3941,7 @@
               </p>
             `}
           </div>
+          ${odPreviewHtml}
         `;
       }
     }

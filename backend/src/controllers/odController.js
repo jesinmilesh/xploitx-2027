@@ -166,7 +166,7 @@ async function downloadPortalOdPdf(req, res) {
 
     const pdfBuffer = await generateODPdfInternal(team, {
         referenceId: approvedLetter.reference_id,
-        issueDate: approvedLetter.reviewed_at || approvedLetter.created_at,
+        issueDate: new Date(),
         rosterSnapshot: approvedLetter.roster_snapshot,
         verificationHash: approvedLetter.verification_hash,
         appUrl: getAppUrl(req)

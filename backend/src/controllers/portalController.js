@@ -9,6 +9,7 @@ const { escapeRegex } = require('../security/sanitize');
 const { getCookieOptions, revokeSessionToken, signSessionToken } = require('../security/secrets');
 const { sendEmailOtpChallenge, verifyEmailOtp } = require('../services/otpService');
 const { findTeamById, getTeamMembers, mapMongoDoc, models } = require('../services/dataAccess');
+const { generateQrWithLogo } = require('../services/odService');
 const { portalLoginSchema, changeRequestSchema, teamMessageSchema } = require('../validators/schemas');
 const { logActivity, sendTeamNotification } = require('../utils/logger');
 const { extractClientIp } = require('../middleware/rateLimiters');
@@ -62,7 +63,7 @@ async function requestPortalOtp(req, res) {
         const isSquadMemberEmail = members.some((m) => String(m.email || '').trim().toLowerCase() === email);
         if (isSquadMemberEmail) {
             return res.status(403).json({
-                error: 'Only the Team Leader email is allowed to access the Team Portal.'
+                error: 'Only the Team Leader has access to the Team Portal.'
             });
         }
         return res.status(404).json({
@@ -106,12 +107,6 @@ async function portalLogin(req, res) {
         });
     }
 
-    const otpCheck = await verifyEmailOtp({ email, inputOtp: otp, purpose: 'portal_login' });
-    if (!otpCheck.success) {
-        await logActivity('PORTAL LOGIN FAILED', `Invalid portal OTP for team ${teamId} / ${email}`, { ip: extractClientIp(req) });
-        return res.status(401).json({ error: otpCheck.error });
-    }
-
     const team = await findTeamById(teamId);
     if (!team) {
         return res.status(401).json({ error: 'Invalid Team ID or unregistered email address.' });
@@ -124,9 +119,15 @@ async function portalLogin(req, res) {
     if (email !== leaderEmail) {
         const isSquadMemberEmail = members.some((m) => String(m.email || '').trim().toLowerCase() === email);
         if (isSquadMemberEmail) {
-            return res.status(403).json({ error: 'Only the Team Leader email is allowed to access the Team Portal.' });
+            return res.status(403).json({ error: 'Only the Team Leader has access to the Team Portal.' });
         }
         return res.status(401).json({ error: 'Invalid Team ID or unregistered Team Leader email address.' });
+    }
+
+    const otpCheck = await verifyEmailOtp({ email, inputOtp: otp, purpose: 'portal_login' });
+    if (!otpCheck.success) {
+        await logActivity('PORTAL LOGIN FAILED', `Invalid portal OTP for team ${teamId} / ${email}`, { ip: extractClientIp(req) });
+        return res.status(401).json({ error: otpCheck.error });
     }
 
     const member = leaderMember || {
@@ -253,9 +254,17 @@ async function getPortalTeamDashboard(req, res) {
         };
     });
 
+    let qrCodeDataUrl = null;
+    try {
+        qrCodeDataUrl = await generateQrWithLogo(team.team_id);
+    } catch (err) {
+        console.warn('[Portal QR Notice]:', err.message);
+    }
+
     return res.json({
         success: true,
         team: sanitizedTeam,
+        qrCodeDataUrl,
         members,
         notifications,
         changeRequests: normalizedChangeRequests,

@@ -116,10 +116,11 @@ async function generateODPdfInternal(teamObj, options = {}) {
             doc.on('end', () => resolve(Buffer.concat(chunks)));
 
             const pecLogoPath = resolveLogoAsset('PEC Logo.png');
+            const xploitxLogoPath = resolveLogoAsset('xploitx_logo.png');
             const headerY = 24;
             if (pecLogoPath) {
                 try {
-                    doc.image(pecLogoPath, 42, headerY + 2, { width: 55, height: 55 });
+                    doc.image(pecLogoPath, 44, headerY + 2, { width: 58, height: 58 });
                 } catch {
                     // Optional decorative logo
                 }
@@ -128,71 +129,80 @@ async function generateODPdfInternal(teamObj, options = {}) {
             doc.font('Times-Bold').fontSize(15).fillColor('#000000')
                 .text('PRATHYUSHA ENGINEERING COLLEGE', 105, headerY + 2, { width: 455, align: 'center' });
             doc.font('Times-Bold').fontSize(9.5)
-                .text('(AN AUTONOMOUS INSTITUTION)', 105, headerY + 20, { width: 455, align: 'center' });
+                .text('AN AUTONOMOUS INSTITUTION', 105, headerY + 21, { width: 455, align: 'center' });
             doc.font('Times-Roman').fontSize(8.5)
-                .text('Approved by AICTE | Affiliated to Anna University', 105, headerY + 34, { width: 455, align: 'center' });
-            doc.text("Accredited by NAAC with 'A' Grade", 105, headerY + 45, { width: 455, align: 'center' });
-            doc.text('Tiruvallur – 602 025, Tamil Nadu, India.', 105, headerY + 56, { width: 455, align: 'center' });
-
-            doc.moveTo(35, 102).lineTo(560, 102).lineWidth(0.8).strokeColor('#000000').stroke();
+                .text('Approved by AICTE | Affiliated to Anna University', 105, headerY + 35, { width: 455, align: 'center' });
+            doc.text("Accredited by NAAC with 'A' Grade", 105, headerY + 46, { width: 455, align: 'center' });
+            doc.text('Tiruvallur – 602 025, Tamil Nadu, India.', 105, headerY + 57, { width: 455, align: 'center' });
+            doc.moveTo(38, 97).lineTo(557, 97).lineWidth(0.8).strokeColor('#000000').stroke();
 
             const issueDateRaw = (options && options.issueDate) ? options.issueDate : new Date();
-            const d = new Date(issueDateRaw);
             const pad = (n) => String(n).padStart(2, '0');
-            const formattedDate = !isNaN(d.getTime()) ? `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()}` : '15-02-2027';
+            const parsedDate = new Date(issueDateRaw);
+            const d = !isNaN(parsedDate.getTime()) ? parsedDate : new Date();
+            const formattedDate = `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()}`;
             const refId = (options && options.referenceId)
                 ? options.referenceId
                 : `XCTF-27-OD-${String(teamObj.team_id || '0001').replace(/^XCTF-(?:26|27)-/i, '')}`;
 
-            doc.font('Times-Roman').fontSize(9).text(`Ref: ${refId}`, 38, 109, { width: 250, align: 'left' });
-            doc.font('Times-Roman').fontSize(9).text(`Date: ${formattedDate}`, 390, 109, { width: 170, align: 'right' });
+            if (xploitxLogoPath) {
+                try {
+                    doc.image(xploitxLogoPath, 228, 102, { fit: [140, 48], align: 'center' });
+                } catch {
+                    // Optional decorative logo
+                }
+            }
+            doc.font('Times-Bold').fontSize(9.5).text(`Date: ${formattedDate}`, 390, 108, { width: 165, align: 'right' });
 
-            let currentY = 126;
-            doc.font('Times-Bold').fontSize(12).text('ON-DUTY (OD) LETTER', 35, currentY, { align: 'center', underline: true });
-            currentY += 20;
+            let currentY = 156;
+            doc.font('Times-Bold').fontSize(12).text('ON-DUTY (OD) LETTER', 35, currentY, { align: 'center' });
+            currentY += 18;
             doc.font('Times-Bold').fontSize(10).text('TO WHOMSOEVER IT MAY CONCERN', 35, currentY, { align: 'center' });
 
             currentY += 24;
             doc.font('Times-Roman').fontSize(9.5).fillColor('#000000');
-            doc.text('This is to certify that the following students are permitted to participate in ', 35, currentY, { continued: true });
-            doc.font('Times-Bold').text('“ XPLOITX 2027 ”', { continued: true });
-            doc.font('Times-Roman').text(', organized by the Department of Cybersecurity, Prathyusha Engineering College, Tiruvallur.');
-            currentY += 26;
+            doc.text('This is to certify that the following students are permitted to participate in ', 42, currentY, { width: 511, continued: true, lineGap: 2 });
+            doc.font('Times-Bold').text('“XploitX 2027 CTF”', { continued: true });
+            doc.font('Times-Roman').text(', organized by the ', { continued: true });
+            doc.font('Times-Bold').text('Department of Cybersecurity', { continued: true });
+            doc.font('Times-Roman').text(', Prathyusha Engineering College, Tiruvallur.');
+            currentY = doc.y + 10;
 
-            doc.font('Times-Roman').text('The event is scheduled to be conducted from ', 35, currentY, { continued: true });
-            doc.font('Times-Bold').text('10th February 2027, 08:00 AM to 11th February 2027, 10:00 AM', { continued: true });
-            doc.font('Times-Roman').text(' at ', { continued: true });
-            doc.font('Times-Bold').text('Prathyusha Engineering College, Tiruvallur.');
-            currentY += 26;
+            doc.font('Times-Roman').text('The event is scheduled to be conducted from ', 42, currentY, { width: 511, continued: true, lineGap: 2 });
+            doc.font('Times-Bold').text('10th February 2027, 8:00 AM to 11th February 2027, 4:00 PM', { continued: true });
+            doc.font('Times-Roman').text(' at Prathyusha Engineering College, Tiruvallur.');
+            currentY = doc.y + 10;
 
             const numWords = ['one', 'two', 'three', 'four'];
             const countWord = numWords[members.length - 1] || `${members.length}`;
             doc.font('Times-Roman').text(
-                `The following ${countWord}-member team, including the Team Leader, may be granted On-Duty (OD) permission for the duration of the event to enable them to participate in `,
-                35, currentY, { continued: true }
+                `The following ${countWord}-member team, including the Team Leader, may be granted `,
+                42, currentY, { width: 511, continued: true, lineGap: 2 }
             );
-            doc.font('Times-Bold').text('XPLOITX 2027.');
-            currentY += 30;
+            doc.font('Times-Bold').text('On-Duty (OD) permission', { continued: true });
+            doc.font('Times-Roman').text(' for the duration of the event to enable them to attend and participate in the competition.');
+            currentY = doc.y + 18;
 
             doc.font('Times-Bold').fontSize(10).text('TEAM DETAILS', 35, currentY, { align: 'center' });
             currentY += 16;
-            doc.font('Times-Bold').fontSize(9.5).text(`Team ID: ${teamObj.team_id || teamObj.id}   |   Team Name: ${teamObj.name || ''}`, 35, currentY);
+            doc.font('Times-Bold').fontSize(9.5).text(`Team ID: ${teamObj.team_id || teamObj.id} (${teamObj.name || ''})`, 42, currentY);
             currentY += 16;
 
-            const colWidths = [28, 65, 115, 65, 132, 70, 50];
-            const headers = ['S. No.', 'Role', 'Name of the Participant', 'Register /\nID No.', 'College /\nInstitution', 'Department', 'Year'];
-            const startX = 35;
-            const headerHeight = 24;
-            const rowHeight = 22;
+            const colWidths = [30, 62, 110, 65, 130, 62, 52];
+            const headers = ['S. No.', 'Role', 'Name of the Participant', 'Register / ID No.', 'College / Institution', 'Department', 'Year / Course'];
+            const startX = 42;
+            const tableWidth = colWidths.reduce((a, b) => a + b, 0);
+            const headerHeight = 26;
+            const rowHeight = 28;
 
             doc.lineWidth(0.8).strokeColor('#000000');
-            doc.rect(startX, currentY, 525, headerHeight).stroke();
+            doc.rect(startX, currentY, tableWidth, headerHeight).stroke();
             let curX = startX;
             doc.font('Times-Bold').fontSize(8);
 
             headers.forEach((h, idx) => {
                 const w = colWidths[idx];
-                doc.text(h, curX + 2, currentY + (h.includes('\n') ? 3 : 7), { width: w - 4, align: 'center' });
+                doc.text(h, curX + 2, currentY + 6, { width: w - 4, align: 'center' });
                 curX += w;
                 if (idx < headers.length - 1) {
                     doc.moveTo(curX, currentY).lineTo(curX, currentY + headerHeight).stroke();
@@ -200,27 +210,27 @@ async function generateODPdfInternal(teamObj, options = {}) {
             });
 
             currentY += headerHeight;
-            doc.font('Times-Roman').fontSize(7.5);
+            doc.font('Times-Roman').fontSize(8);
 
             members.forEach((m, idx) => {
-                doc.rect(startX, currentY, 525, rowHeight).stroke();
+                doc.rect(startX, currentY, tableWidth, rowHeight).stroke();
                 let xPos = startX;
                 const roleLabel = (m.role && String(m.role).toUpperCase() === 'LEADER') || idx === 0 ? 'Team Leader' : 'Team Member';
                 const rowData = [
                     String(idx + 1),
                     roleLabel,
-                    m.name || '-',
-                    m.register_no || m.id_no || '-',
-                    m.college || teamObj.college || (members[0] && members[0].college) || 'Prathyusha Engineering College',
-                    m.department || 'Cyber Security',
-                    m.year || '3rd Year'
+                    m.name || '',
+                    m.register_no || m.id_no || '',
+                    m.college || teamObj.college || (members[0] && members[0].college) || '',
+                    m.department || '',
+                    m.year || ''
                 ];
 
                 rowData.forEach((val, cIdx) => {
                     const w = colWidths[cIdx];
-                    const align = cIdx === 2 ? 'left' : 'center';
-                    const padLeft = cIdx === 2 ? 6 : 2;
-                    doc.text(String(val), xPos + padLeft, currentY + 5, { width: w - padLeft * 2, align, lineGap: 0 });
+                    const align = (cIdx === 2 || cIdx === 4) ? 'left' : 'center';
+                    const padLeft = (cIdx === 2 || cIdx === 4) ? 5 : 2;
+                    doc.text(String(val), xPos + padLeft, currentY + 6, { width: w - padLeft * 2, align, lineGap: 1 });
                     xPos += w;
                     if (cIdx < rowData.length - 1) {
                         doc.moveTo(xPos, currentY).lineTo(xPos, currentY + rowHeight).stroke();
@@ -229,57 +239,48 @@ async function generateODPdfInternal(teamObj, options = {}) {
                 currentY += rowHeight;
             });
 
-            currentY += 20;
+            currentY += 18;
             doc.font('Times-Bold').fontSize(10).text('EVENT DETAILS', 35, currentY, { align: 'center' });
             currentY += 16;
 
             const evtDetails = [
-                { label: 'Event Name', val: 'XPLOITX 2027' },
-                { label: 'Organized By', val: 'Department of Cybersecurity, Prathyusha Engineering College' },
-                { label: 'Date & Time', val: '10th February 2027, 08:00 AM to 11th February 2027, 10:00 AM' },
+                { label: 'Event Name', val: 'XploitX 2027 CTF' },
+                { label: 'Organized By', val: 'Department of Cybersecurity, Prathyusha Engineering College', boldPrefix: 'Department of Cybersecurity' },
+                { label: 'Date & Time', val: '10th February 2027, 8:00 AM to 11th February 2027, 4:00 PM' },
                 { label: 'Venue', val: 'Prathyusha Engineering College, Tiruvallur' },
-                { label: 'Purpose', val: 'Participation in XPLOITX 2027' }
+                { label: 'Purpose', val: 'Participation in XploitX 2027 CTF' }
             ];
 
             for (const item of evtDetails) {
-                doc.font('Times-Bold').fontSize(9).text(item.label, 65, currentY, { width: 90 });
-                doc.text(':', 160, currentY);
-                doc.text(item.val, 170, currentY, { width: 350 });
-                currentY += 14;
+                doc.font('Times-Bold').fontSize(9).text(item.label, 42, currentY, { width: 90 });
+                doc.text(':', 136, currentY);
+                if (item.boldPrefix && item.val.startsWith(item.boldPrefix)) {
+                    doc.font('Times-Bold').text(item.boldPrefix, 146, currentY, { width: 390, continued: true });
+                    doc.font('Times-Roman').text(item.val.slice(item.boldPrefix.length));
+                } else {
+                    doc.font('Times-Roman').text(item.val, 146, currentY, { width: 390 });
+                }
+                currentY += 15;
             }
 
-            currentY += 14;
+            currentY += 12;
             doc.font('Times-Roman').fontSize(9.5).text(
-                'This letter is issued for the purpose of granting On-Duty permission to the above-mentioned participants for attending and participating in ',
-                35, currentY, { continued: true }
+                'This letter is issued for the purpose of granting ',
+                42, currentY, { width: 511, continued: true, lineGap: 2 }
             );
-            doc.font('Times-Bold').text('XPLOITX 2027.');
+            doc.font('Times-Bold').text('On-Duty (OD) permission', { continued: true });
+            doc.font('Times-Roman').text(' to the above-mentioned participants for attending and participating in the ', { continued: true });
+            doc.font('Times-Bold').text('XploitX 2027 CTF.');
 
-            try {
-                const verifyBase = (options && options.appUrl) ? options.appUrl : getAppUrl();
-                const qrUrl = `${verifyBase.replace(/\/+$/, '')}/verify-od/${encodeURIComponent(refId)}`;
-                const qrBuffer = await QRCode.toBuffer(qrUrl, { margin: 1, width: 64 });
-                doc.image(qrBuffer, 490, 645, { width: 55, height: 55 });
-                doc.font('Times-Roman').fontSize(6).fillColor('#666666').text('Scan to Verify', 490, 703, { width: 55, align: 'center' });
-            } catch (err) {
-                console.error('[OD QR Generation Error]:', err.message);
-            }
-
-            const sigY = 720;
+            const sigY = 742;
             doc.moveTo(55, sigY).lineTo(165, sigY).lineWidth(0.8).strokeColor('#000000').stroke();
             doc.moveTo(230, sigY).lineTo(340, sigY).stroke();
             doc.moveTo(405, sigY).lineTo(515, sigY).stroke();
 
             doc.font('Times-Bold').fontSize(8.5).fillColor('#000000');
-            doc.text('Signature of Student', 55, sigY + 8, { width: 110, align: 'center' });
-            doc.text('Signature of Mentor', 230, sigY + 8, { width: 110, align: 'center' });
-            doc.text('Signature of HOD', 405, sigY + 8, { width: 110, align: 'center' });
-
-            doc.moveTo(35, 762).lineTo(560, 762).lineWidth(0.8).strokeColor('#000000').stroke();
-            doc.font('Times-Roman').fontSize(7).fillColor('#555555').text(
-                `Digitally Generated & Verified via XPLOITX Official Registry | Ref: ${refId} | Tamper-evident bonafide institutional record`,
-                35, 770, { align: 'center' }
-            );
+            doc.text('Signature of Student /\nTeam Leader', 55, sigY + 6, { width: 110, align: 'center' });
+            doc.text('Signature of Mentor', 230, sigY + 6, { width: 110, align: 'center' });
+            doc.text('Signature of HOD', 405, sigY + 6, { width: 110, align: 'center' });
 
             doc.end();
         } catch (err) {
