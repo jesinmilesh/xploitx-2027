@@ -841,16 +841,17 @@
                   Present this QR code at the registration desk for team check-in and attendance verification. Your Team ID is encoded in this QR code.
                 </p>
                 <div class="pt-1">
-                  <button type="button" id="overview-download-qr-btn" onclick="downloadTeamQr()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition shadow-xs cursor-pointer">
-                    <i class="fas fa-download text-[#00D979]"></i>
-                    <span>Download QR Code</span>
+                  <button type="button" id="overview-download-qr-btn" onclick="downloadTeamQr()" disabled class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-200 text-slate-500 font-bold text-xs cursor-not-allowed opacity-75">
+                    <i class="fas fa-lock"></i>
+                    <span>QR Locked (Verify Payment)</span>
                   </button>
                 </div>
               </div>
               <div class="flex flex-col items-center justify-center p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 flex-shrink-0">
                 <img id="overview-team-qr-img" src="" alt="Team QR Code" class="w-32 h-32 sm:w-36 sm:h-36 object-contain bg-white p-1.5 rounded-xl border border-slate-200 hidden" />
-                <div id="overview-team-qr-placeholder" class="w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center bg-white rounded-xl border border-slate-200 text-slate-400 text-xs font-mono">
-                  <i class="fas fa-spinner fa-spin mr-1.5"></i> QR
+                <div id="overview-team-qr-placeholder" class="w-32 h-32 sm:w-36 sm:h-36 flex flex-col items-center justify-center gap-1.5 bg-white rounded-xl border border-slate-200 text-slate-500 text-xs font-semibold text-center px-3">
+                  <i class="fas fa-lock text-amber-500 text-lg"></i>
+                  <span>Payment Not Verified</span>
                 </div>
                 <div id="overview-qr-team-id" class="mt-2 px-3 py-1 rounded-lg bg-slate-900 text-[#00D979] font-mono font-bold text-xs tracking-wider">XCTF-27-0000</div>
               </div>
@@ -1200,16 +1201,17 @@
                   Present this QR code at the registration desk for team check-in and attendance verification. Your Team ID is encoded in this QR code.
                 </p>
                 <div class="pt-1">
-                  <button type="button" id="overview-download-qr-btn" onclick="downloadTeamQr()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition shadow-xs cursor-pointer">
-                    <i class="fas fa-download text-[#00D979]"></i>
-                    <span>Download QR Code</span>
+                  <button type="button" id="overview-download-qr-btn" onclick="downloadTeamQr()" disabled class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-200 text-slate-500 font-bold text-xs cursor-not-allowed opacity-75">
+                    <i class="fas fa-lock"></i>
+                    <span>QR Locked (Verify Payment)</span>
                   </button>
                 </div>
               </div>
               <div class="flex flex-col items-center justify-center p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 flex-shrink-0">
                 <img id="overview-team-qr-img" src="" alt="Team QR Code" class="w-32 h-32 sm:w-36 sm:h-36 object-contain bg-white p-1.5 rounded-xl border border-slate-200 hidden" />
-                <div id="overview-team-qr-placeholder" class="w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center bg-white rounded-xl border border-slate-200 text-slate-400 text-xs font-mono">
-                  <i class="fas fa-spinner fa-spin mr-1.5"></i> QR
+                <div id="overview-team-qr-placeholder" class="w-32 h-32 sm:w-36 sm:h-36 flex flex-col items-center justify-center gap-1.5 bg-white rounded-xl border border-slate-200 text-slate-500 text-xs font-semibold text-center px-3">
+                  <i class="fas fa-lock text-amber-500 text-lg"></i>
+                  <span>Payment Not Verified</span>
                 </div>
                 <div id="overview-qr-team-id" class="mt-2 px-3 py-1 rounded-lg bg-slate-900 text-[#00D979] font-mono font-bold text-xs tracking-wider">XCTF-27-0000</div>
               </div>
@@ -1220,7 +1222,7 @@
 
         <!-- Resource 2: Official Rules PDF -->
         <div id="resource-panel-rules" class="hidden space-y-3.5">
-          <div class="p-4 sm:p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-4">
+          <div class="p-4 sm:p-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
               <div class="flex items-center gap-3">
                 <div class="w-11 h-11 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center flex-shrink-0">
@@ -1228,23 +1230,47 @@
                 </div>
                 <div>
                   <h3 class="font-display font-extrabold text-base sm:text-lg text-slate-900">Official CTF Rules &amp; Regulations</h3>
-                  <p class="text-xs text-slate-500">Download or review the official XPLOITX CTF rulebook PDF before the competition.</p>
+                  <p class="text-xs text-slate-500">Download the official XPLOITX CTF rulebook PDF before the competition.</p>
                 </div>
               </div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <a href="/assets/docs/XPLOITX_2027_CTF_Rules.pdf" download="XPLOITX_CTF_Rules.pdf" id="rules-download-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition shadow-sm">
-                  <i class="fas fa-download"></i>
-                  <span>Download Rules PDF</span>
-                </a>
-                <a href="/assets/docs/XPLOITX_2027_CTF_Rules.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition">
-                  <i class="fas fa-external-link-alt text-xs"></i>
-                  <span>Open PDF</span>
-                </a>
-              </div>
+              <a href="/assets/docs/XPLOITX_2027_CTF_Rules.pdf" download="XPLOITX_CTF_Rules.pdf" id="rules-download-btn" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition shadow-sm flex-shrink-0">
+                <i class="fas fa-download"></i>
+                <span>Download Rules PDF</span>
+              </a>
             </div>
 
-            <div class="rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
-              <iframe src="/assets/docs/XPLOITX_2027_CTF_Rules.pdf" title="XPLOITX CTF Rules PDF" class="w-full h-[540px] sm:h-[680px]"></iframe>
+            <div class="space-y-4 text-xs sm:text-sm text-slate-700">
+              <div class="rounded-xl border border-cyan-200 bg-cyan-50/40 overflow-hidden">
+                <div class="bg-cyan-700 text-white font-bold px-4 py-2 text-xs uppercase tracking-wider">DO</div>
+                <ul class="p-4 space-y-1.5 list-disc list-inside text-slate-700">
+                  <li>Play only on the <strong>official platform</strong> and the targets given.</li>
+                  <li>Work only with your <strong>own team (max 4 people)</strong>.</li>
+                  <li>Submit flags <strong>only on the platform</strong>.</li>
+                  <li>Report bugs and problems to the <strong>organizers</strong>.</li>
+                  <li>Be <strong>respectful</strong> to everyone.</li>
+                </ul>
+              </div>
+
+              <div class="rounded-xl border border-rose-200 bg-rose-50/40 overflow-hidden">
+                <div class="bg-rose-700 text-white font-bold px-4 py-2 text-xs uppercase tracking-wider">DON'T</div>
+                <ul class="p-4 space-y-1.5 list-disc list-inside text-slate-700">
+                  <li>Don't share <strong>flags or solutions</strong> with other teams.</li>
+                  <li>Don't attack the <strong>platform, website or other people's devices</strong>.</li>
+                  <li>Don't use <strong>DoS, flooding or heavy brute force</strong>.</li>
+                  <li>Don't use <strong>another team's account</strong>.</li>
+                  <li>Don't cheat. <strong>It means disqualification.</strong></li>
+                </ul>
+              </div>
+
+              <div class="rounded-xl border border-slate-200 bg-slate-50/60 overflow-hidden">
+                <div class="bg-slate-800 text-white font-bold px-4 py-2 text-xs uppercase tracking-wider">ADDITIONAL RULES</div>
+                <ul class="p-4 space-y-1.5 list-disc list-inside text-slate-700">
+                  <li>Judges' decisions are <strong>final</strong>.</li>
+                  <li>Usage of <strong>AI is allowed</strong>, but usage of <strong>MCP servers is not allowed</strong>.</li>
+                  <li>If participants leave halfway in the event, <strong>certificates will not be provided</strong>.</li>
+                  <li>If you face any issues raise complaints to the coordinators <strong>immediately</strong>; complaints raised after the event concludes will not be considered.</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
@@ -1310,16 +1336,17 @@
                   Present this QR code at the registration desk for team check-in and attendance verification. Your Team ID is encoded in this QR code.
                 </p>
                 <div class="pt-1">
-                  <button type="button" id="overview-download-qr-btn" onclick="downloadTeamQr()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition shadow-xs cursor-pointer">
-                    <i class="fas fa-download text-[#00D979]"></i>
-                    <span>Download QR Code</span>
+                  <button type="button" id="overview-download-qr-btn" onclick="downloadTeamQr()" disabled class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-200 text-slate-500 font-bold text-xs cursor-not-allowed opacity-75">
+                    <i class="fas fa-lock"></i>
+                    <span>QR Locked (Verify Payment)</span>
                   </button>
                 </div>
               </div>
               <div class="flex flex-col items-center justify-center p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 flex-shrink-0">
                 <img id="overview-team-qr-img" src="" alt="Team QR Code" class="w-32 h-32 sm:w-36 sm:h-36 object-contain bg-white p-1.5 rounded-xl border border-slate-200 hidden" />
-                <div id="overview-team-qr-placeholder" class="w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center bg-white rounded-xl border border-slate-200 text-slate-400 text-xs font-mono">
-                  <i class="fas fa-spinner fa-spin mr-1.5"></i> QR
+                <div id="overview-team-qr-placeholder" class="w-32 h-32 sm:w-36 sm:h-36 flex flex-col items-center justify-center gap-1.5 bg-white rounded-xl border border-slate-200 text-slate-500 text-xs font-semibold text-center px-3">
+                  <i class="fas fa-lock text-amber-500 text-lg"></i>
+                  <span>Payment Not Verified</span>
                 </div>
                 <div id="overview-qr-team-id" class="mt-2 px-3 py-1 rounded-lg bg-slate-900 text-[#00D979] font-mono font-bold text-xs tracking-wider">XCTF-27-0000</div>
               </div>
@@ -2464,10 +2491,15 @@
 
       const slipQrImg = document.getElementById('slip-team-qr-img');
       const slipQrTeamId = document.getElementById('slip-qr-team-id');
-      if (slipQrTeamId) slipQrTeamId.textContent = team.team_id || 'XCTF-27-0000';
-      if (slipQrImg && state.qrCodeDataUrl) {
-        slipQrImg.src = state.qrCodeDataUrl;
-        slipQrImg.classList.remove('hidden');
+      if (slipQrTeamId) slipQrTeamId.textContent = isPaymentVerified ? (team.team_id || 'XCTF-27-0000') : 'QR LOCKED (PAYMENT PENDING)';
+      if (slipQrImg) {
+        if (isPaymentVerified && state.qrCodeDataUrl) {
+          slipQrImg.src = state.qrCodeDataUrl;
+          slipQrImg.classList.remove('hidden');
+        } else {
+          slipQrImg.removeAttribute('src');
+          slipQrImg.classList.add('hidden');
+        }
       }
 
       const tbody = document.getElementById('print-members-table-body');
@@ -2507,6 +2539,11 @@
     }
 
     function downloadTeamQr() {
+      const isVerified = state.team && Number(state.team.payment_verified) === 1;
+      if (!isVerified) {
+        showToast('Payment is not verified. QR code unlocks after payment verification.', 'error');
+        return;
+      }
       if (!state.qrCodeDataUrl || !state.team) {
         showToast('QR code is still loading. Please try again in a moment.', 'error');
         return;
@@ -3338,11 +3375,30 @@
       const ovQrImg = document.getElementById('overview-team-qr-img');
       const ovQrPlaceholder = document.getElementById('overview-team-qr-placeholder');
       const ovQrTeamId = document.getElementById('overview-qr-team-id');
+      const ovDownloadQrBtn = document.getElementById('overview-download-qr-btn');
       if (ovQrTeamId) ovQrTeamId.textContent = team.team_id || 'XCTF-27-0000';
-      if (ovQrImg && state.qrCodeDataUrl) {
-        ovQrImg.src = state.qrCodeDataUrl;
-        ovQrImg.classList.remove('hidden');
+      if (isVerified && state.qrCodeDataUrl) {
+        if (ovQrImg) {
+          ovQrImg.src = state.qrCodeDataUrl;
+          ovQrImg.classList.remove('hidden');
+        }
         if (ovQrPlaceholder) ovQrPlaceholder.classList.add('hidden');
+        if (ovDownloadQrBtn) {
+          ovDownloadQrBtn.disabled = false;
+          ovDownloadQrBtn.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition shadow-xs cursor-pointer';
+          ovDownloadQrBtn.innerHTML = '<i class="fas fa-download text-[#00D979]"></i><span>Download QR Code</span>';
+        }
+      } else {
+        if (ovQrImg) {
+          ovQrImg.removeAttribute('src');
+          ovQrImg.classList.add('hidden');
+        }
+        if (ovQrPlaceholder) ovQrPlaceholder.classList.remove('hidden');
+        if (ovDownloadQrBtn) {
+          ovDownloadQrBtn.disabled = true;
+          ovDownloadQrBtn.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-200 text-slate-500 font-bold text-xs cursor-not-allowed opacity-75';
+          ovDownloadQrBtn.innerHTML = '<i class="fas fa-lock"></i><span>QR Locked (Verify Payment)</span>';
+        }
       }
 
       // 1. Role-Aware Profile Card vs Leader Command Strip

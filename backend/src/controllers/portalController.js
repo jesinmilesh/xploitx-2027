@@ -255,10 +255,12 @@ async function getPortalTeamDashboard(req, res) {
     });
 
     let qrCodeDataUrl = null;
-    try {
-        qrCodeDataUrl = await generateQrWithLogo(team.team_id);
-    } catch (err) {
-        console.warn('[Portal QR Notice]:', err.message);
+    if (Number(team.payment_verified) === 1) {
+        try {
+            qrCodeDataUrl = await generateQrWithLogo(team.team_id);
+        } catch (err) {
+            console.warn('[Portal QR Notice]:', err.message);
+        }
     }
 
     return res.json({
