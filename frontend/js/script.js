@@ -1797,6 +1797,7 @@ function isLowBandwidthOrReducedMotion() {
 }
 
 function scheduleThreeLazyLoad() {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) return;
     if (typeof THREE !== 'undefined') {
         initThreeMotionBackdrop();
         return;
@@ -1991,7 +1992,18 @@ function init3DProfileCards() {
 function initXploitxMotionSuite() {
     initThreeMotionBackdrop();
     init3DProfileCards();
-    initScrollMotionGraphics();
+    const runMotion = () => {
+        if ('requestIdleCallback' in window) {
+            requestIdleCallback(() => initScrollMotionGraphics(), { timeout: 2000 });
+        } else {
+            setTimeout(() => initScrollMotionGraphics(), 120);
+        }
+    };
+    if (document.readyState === 'complete') {
+        runMotion();
+    } else {
+        window.addEventListener('load', runMotion, { once: true });
+    }
 }
 
 function initMobileSectionMarquees() {

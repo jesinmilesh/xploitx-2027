@@ -91,9 +91,10 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /></noscript>
 
-  <!-- Google Fonts: Space Grotesk, Orbitron, Inter, JetBrains Mono -->
+  <!-- Google Fonts & CDN Preconnect -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap"
     rel="stylesheet"
@@ -585,12 +586,12 @@
 
   <!-- DECORATIVE SWISS GRID CROSSHAIRS (+) -->
   <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-    <span class="absolute top-28 left-6 sm:left-10 text-slate-300 font-mono text-sm select-none">+</span>
-    <span class="absolute top-28 right-6 sm:right-10 text-slate-300 font-mono text-sm select-none">+</span>
-    <span class="absolute top-[480px] left-8 sm:left-12 text-blue-400/60 font-mono text-base select-none">+</span>
-    <span class="absolute top-[880px] right-8 sm:right-12 text-slate-300 font-mono text-sm select-none">+</span>
-    <span class="absolute bottom-72 left-6 sm:left-10 text-blue-500/60 font-mono text-base select-none">+</span>
-    <span class="absolute bottom-72 right-6 sm:right-10 text-blue-500/60 font-mono text-base select-none">+</span>
+    <span aria-hidden="true" class="absolute top-28 left-6 sm:left-10 text-slate-300 font-mono text-sm select-none">+</span>
+    <span aria-hidden="true" class="absolute top-28 right-6 sm:right-10 text-slate-300 font-mono text-sm select-none">+</span>
+    <span aria-hidden="true" class="absolute top-[480px] left-8 sm:left-12 text-blue-400/60 font-mono text-base select-none">+</span>
+    <span aria-hidden="true" class="absolute top-[880px] right-8 sm:right-12 text-slate-300 font-mono text-sm select-none">+</span>
+    <span aria-hidden="true" class="absolute bottom-72 left-6 sm:left-10 text-blue-500/60 font-mono text-base select-none">+</span>
+    <span aria-hidden="true" class="absolute bottom-72 right-6 sm:right-10 text-blue-500/60 font-mono text-base select-none">+</span>
   </div>
 
   <!-- FLOATING REGISTER CTA (03 ESPORTS GRADIENT EDITION) -->
@@ -830,7 +831,7 @@
               <i class="fas fa-trophy text-[11px]" aria-hidden="true"></i>
               <span class="text-[9.5px] font-bold uppercase tracking-wider text-emerald-700">REWARDS</span>
             </div>
-            <div class="text-lg sm:text-xl xl:text-2xl font-black text-emerald-600 font-display tracking-tight leading-none whitespace-nowrap">₹1,00,000+</div>
+            <div class="text-lg sm:text-xl xl:text-2xl font-black text-emerald-700 font-display tracking-tight leading-none whitespace-nowrap">₹1,00,000+</div>
             <div class="text-[9px] xs:text-[10px] text-emerald-800 uppercase tracking-wider font-bold mt-1.5">PRIZE POOL</div>
           </div>
 
@@ -999,7 +1000,7 @@
   <section id="challenges" class="max-w-7xl mx-auto px-4 sm:px-8 pt-12 sm:pt-14 pb-8">
     <!-- Section Label -->
     <div class="flex items-center gap-2 mb-2">
-      <span class="w-3.5 h-3.5 rounded-[3px] bg-red-500 flex items-center justify-center text-white text-[9px] font-bold shadow-sm">+</span>
+      <span aria-hidden="true" class="w-3.5 h-3.5 rounded-[3px] bg-red-500 flex items-center justify-center text-white text-[9px] font-bold shadow-sm">+</span>
       <span class="font-mono font-bold text-[11px] tracking-widest uppercase text-blue-700">EXPLORE 8 CATEGORIES</span>
     </div>
 
@@ -1216,7 +1217,7 @@
   <section id="schedule" class="max-w-7xl mx-auto px-4 sm:px-8 pt-10 pb-10">
     <!-- Section Label -->
     <div class="flex items-center gap-2 mb-2">
-      <span class="w-3.5 h-3.5 rounded-[3px] bg-red-500 flex items-center justify-center text-white text-[9px] font-bold shadow-sm">+</span>
+      <span aria-hidden="true" class="w-3.5 h-3.5 rounded-[3px] bg-red-500 flex items-center justify-center text-white text-[9px] font-bold shadow-sm">+</span>
       <span class="font-mono font-bold text-[11px] tracking-widest uppercase text-blue-700">EVENT FORMAT</span>
     </div>
 
@@ -1240,7 +1241,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v9m6.364-6.364a9 9 0 11-12.728 0"></path>
             </svg>
           </span>
-          <span class="font-display font-extrabold text-xl text-emerald-500">01</span>
+          <span class="font-display font-extrabold text-xl text-emerald-700">01</span>
         </div>
         <div class="mt-4">
           <h3 class="font-display font-bold text-slate-950 text-base">Phase 1</h3>
@@ -1300,7 +1301,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
             </svg>
           </span>
-          <span class="font-display font-extrabold text-xl text-emerald-600">04</span>
+          <span class="font-display font-extrabold text-xl text-emerald-700">04</span>
         </div>
         <div class="mt-4">
           <h3 class="font-display font-bold text-slate-950 text-base">Phase 4</h3>
@@ -1391,12 +1392,42 @@
     </div>
   </section>
 
-  <!-- 7. COMMUNITY PARTNERS (SCROLLING MARQUEE) -->
+  <!-- 7. OFFICIAL SPONSORS -->
+  <section id="sponsors" class="max-w-7xl mx-auto px-4 sm:px-8 pt-4 pb-12">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span aria-hidden="true" class="w-3.5 h-3.5 rounded-[3px] bg-emerald-600 flex items-center justify-center text-white text-[9px] font-bold shadow-sm">+</span>
+          <span class="font-mono font-bold text-[11px] tracking-widest uppercase text-emerald-700">BACKED BY INDUSTRY</span>
+        </div>
+        <h2 class="font-display font-extrabold text-2xl xs:text-3xl sm:text-4xl text-slate-950 tracking-tight uppercase">
+          OFFICIAL <span class="text-emerald-700">SPONSORS</span>
+        </h2>
+        <p class="text-slate-600 text-xs sm:text-sm md:text-[15px] mt-1.5 max-w-xl">
+          Industry leaders supporting XPLOITX 3rd Edition and empowering the next generation of defenders.
+        </p>
+      </div>
+      <div class="flex items-center gap-4 shrink-0">
+        <a href="/sponsor.html" class="inline-flex items-center gap-1.5 py-2 min-h-[36px] font-semibold text-sm text-emerald-700 hover:text-emerald-900 transition group">
+          <span>Become a Sponsor</span>
+          <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-5" aria-label="Official Sponsors">
+      <div class="community-partner-card" title="CyberDefenders">
+        <img src="/assets/sponsors/CyberDefenders.png" alt="CyberDefenders" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. COMMUNITY PARTNERS (SCROLLING MARQUEE) -->
   <section id="community-partners" class="max-w-7xl mx-auto px-4 sm:px-8 pb-16">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
       <div>
         <div class="flex items-center gap-2 mb-2">
-          <span class="w-3.5 h-3.5 rounded-[3px] bg-blue-600 flex items-center justify-center text-white text-[9px] font-bold shadow-sm">+</span>
+          <span aria-hidden="true" class="w-3.5 h-3.5 rounded-[3px] bg-blue-600 flex items-center justify-center text-white text-[9px] font-bold shadow-sm">+</span>
           <span class="font-mono font-bold text-[11px] tracking-widest uppercase text-blue-700">ECOSYSTEM ALLIANCE</span>
         </div>
         <h2 class="font-display font-extrabold text-2xl xs:text-3xl sm:text-4xl text-slate-950 tracking-tight uppercase">
@@ -1407,10 +1438,6 @@
         </p>
       </div>
       <div class="flex items-center gap-4 shrink-0">
-        <a href="/sponsor.html" class="inline-flex items-center gap-1.5 py-2 min-h-[36px] font-semibold text-sm text-emerald-700 hover:text-emerald-900 transition group">
-          <span>Become a Sponsor</span>
-          <span class="group-hover:translate-x-1 transition-transform">→</span>
-        </a>
         <a href="/about.html#community-partners" class="inline-flex items-center gap-1.5 py-2 min-h-[36px] font-semibold text-sm text-blue-700 hover:text-blue-900 transition group">
           <span>View Partners</span>
           <span class="group-hover:translate-x-1 transition-transform">→</span>
@@ -1433,9 +1460,6 @@
               <img src="/assets/sponsors/dragoz.jpg" alt="DragoZ" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
             </picture>
           </div>
-          <div class="community-partner-card" title="CyberDefenders">
-            <img src="/assets/sponsors/CyberDefenders.png" alt="CyberDefenders" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
-          </div>
           <div class="community-partner-card" title="Secure Worldz">
             <picture>
               <source srcset="/assets/sponsors/secure_worldz.webp" type="image/webp" />
@@ -1447,9 +1471,6 @@
               <source srcset="/assets/sponsors/dragoz.webp" type="image/webp" />
               <img src="/assets/sponsors/dragoz.jpg" alt="DragoZ" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
             </picture>
-          </div>
-          <div class="community-partner-card" title="CyberDefenders">
-            <img src="/assets/sponsors/CyberDefenders.png" alt="CyberDefenders" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
           </div>
         </div>
         <div class="community-marquee-group community-marquee-dup" aria-hidden="true">
@@ -1465,9 +1486,6 @@
               <img src="/assets/sponsors/dragoz.jpg" alt="" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
             </picture>
           </div>
-          <div class="community-partner-card" title="CyberDefenders">
-            <img src="/assets/sponsors/CyberDefenders.png" alt="" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
-          </div>
           <div class="community-partner-card" title="Secure Worldz">
             <picture>
               <source srcset="/assets/sponsors/secure_worldz.webp" type="image/webp" />
@@ -1479,9 +1497,6 @@
               <source srcset="/assets/sponsors/dragoz.webp" type="image/webp" />
               <img src="/assets/sponsors/dragoz.jpg" alt="" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
             </picture>
-          </div>
-          <div class="community-partner-card" title="CyberDefenders">
-            <img src="/assets/sponsors/CyberDefenders.png" alt="" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
           </div>
         </div>
       </div>
