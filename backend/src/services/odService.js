@@ -162,7 +162,7 @@ async function generateODPdfInternal(teamObj, options = {}) {
             currentY += 24;
             doc.font('Times-Roman').fontSize(9.5).fillColor('#000000');
             doc.text('This is to certify that the following students are permitted to participate in ', 42, currentY, { width: 511, continued: true, lineGap: 2 });
-            doc.font('Times-Bold').text('“XploitX 2027 CTF”', { continued: true });
+            doc.font('Times-Bold').text('“XPLOITX 3rd Edition CTF”', { continued: true });
             doc.font('Times-Roman').text(', organized by the ', { continued: true });
             doc.font('Times-Bold').text('Department of Cybersecurity', { continued: true });
             doc.font('Times-Roman').text(', Prathyusha Engineering College, Tiruvallur.');
@@ -244,11 +244,11 @@ async function generateODPdfInternal(teamObj, options = {}) {
             currentY += 16;
 
             const evtDetails = [
-                { label: 'Event Name', val: 'XploitX 2027 CTF' },
+                { label: 'Event Name', val: 'XPLOITX 3rd Edition CTF' },
                 { label: 'Organized By', val: 'Department of Cybersecurity, Prathyusha Engineering College', boldPrefix: 'Department of Cybersecurity' },
                 { label: 'Date & Time', val: '10th February 2027, 8:00 AM to 11th February 2027, 4:00 PM' },
                 { label: 'Venue', val: 'Prathyusha Engineering College, Tiruvallur' },
-                { label: 'Purpose', val: 'Participation in XploitX 2027 CTF' }
+                { label: 'Purpose', val: 'Participation in XPLOITX 3rd Edition CTF' }
             ];
 
             for (const item of evtDetails) {
@@ -270,7 +270,7 @@ async function generateODPdfInternal(teamObj, options = {}) {
             );
             doc.font('Times-Bold').text('On-Duty (OD) permission', { continued: true });
             doc.font('Times-Roman').text(' to the above-mentioned participants for attending and participating in the ', { continued: true });
-            doc.font('Times-Bold').text('XploitX 2027 CTF.');
+            doc.font('Times-Bold').text('XPLOITX 3rd Edition CTF.');
 
             const sigY = 742;
             doc.moveTo(55, sigY).lineTo(165, sigY).lineWidth(0.8).strokeColor('#000000').stroke();

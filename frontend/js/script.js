@@ -56,7 +56,7 @@ function ensureIntroOverlay() {
             <div class="intro-stage" id="intro-stage">
                 <div class="intro-logo-wrap" id="intro-logo-wrap">
                     <div class="intro-logo-box">
-                        <img src="/assets/brand/xploitx_logo.png" alt="XPLOITX 2.0" class="intro-logo-img" id="intro-logo-img" />
+                        <img src="/assets/brand/xploitx_logo.png" alt="XPLOITX 3rd Edition" class="intro-logo-img" id="intro-logo-img" />
                         <div class="intro-light-sweep" id="intro-light-sweep"></div>
                     </div>
                 </div>
