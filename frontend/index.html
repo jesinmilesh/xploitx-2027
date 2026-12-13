@@ -86,8 +86,8 @@
 
   <!-- Preload LCP Hero Logo & Styles -->
   <link rel="preload" as="image" href="/assets/brand/xploitx_logo.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="/css/tailwind.css?v=4.4" />
-  <link rel="stylesheet" href="/css/styles.css?v=4.4" />
+  <link rel="stylesheet" href="/css/tailwind.css?v=4.5" />
+  <link rel="stylesheet" href="/css/styles.min.css?v=4.5" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /></noscript>
 
@@ -124,6 +124,19 @@
       color: transparent;
       -webkit-text-stroke: 2.2px #1E293B;
       text-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Space Grotesk Fallback with metric overrides to prevent webfont CLS */
+    @font-face {
+      font-family: 'Space Grotesk Fallback';
+      src: local('Arial'), local('Helvetica Neue'), local('sans-serif');
+      size-adjust: 103%;
+      ascent-override: 95%;
+      descent-override: 25%;
+      line-gap-override: 0%;
+    }
+    .font-display {
+      font-family: 'Space Grotesk', 'Space Grotesk Fallback', sans-serif;
     }
 
     /* Glowing Capture The Flag Green Headline (WCAG AA compliant contrast on white) */
@@ -1417,7 +1430,10 @@
 
     <div class="flex flex-wrap items-center justify-center sm:justify-start gap-5" aria-label="Official Sponsors">
       <div class="community-partner-card" title="CyberDefenders">
-        <img src="/assets/sponsors/CyberDefenders.png" alt="CyberDefenders" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
+        <picture>
+          <source srcset="/assets/sponsors/CyberDefenders.webp" type="image/webp" />
+          <img src="/assets/sponsors/CyberDefenders.png" alt="CyberDefenders" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
+        </picture>
       </div>
     </div>
   </section>
@@ -1825,6 +1841,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="/js/script.js?v=4.3" defer></script>
+  <script src="/js/script.min.js?v=4.5" defer></script>
 </body>
 </html>
