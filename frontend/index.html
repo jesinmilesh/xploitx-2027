@@ -84,10 +84,10 @@
   }
   </script>
 
-  <!-- Preload LCP Hero Logo & Non-Blocking CSS/Fonts -->
+  <!-- Preload LCP Hero Logo & Styles -->
   <link rel="preload" as="image" href="/assets/brand/xploitx_logo.webp" fetchpriority="high" />
-  <link rel="stylesheet" href="/css/tailwind.css" />
-  <link rel="stylesheet" href="/css/styles.css?v=4.3" />
+  <link rel="stylesheet" href="/css/tailwind.css?v=4.4" />
+  <link rel="stylesheet" href="/css/styles.css?v=4.4" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /></noscript>
 
@@ -104,33 +104,7 @@
   <link rel="icon" type="image/jpeg" href="/assets/brand/Favicon.jpeg" />
   <link rel="apple-touch-icon" href="/assets/brand/Favicon.jpeg" />
 
-  <script>
-    window.__xploitxTailwindConfig = {
-      theme: {
-        extend: {
-          screens: {
-            'xs': '420px',
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Space Grotesk', 'sans-serif'],
-            cyber: ['Orbitron', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            swissBg: '#F6F8FB',
-            xGreen: '#00E676',
-            xGreenDark: '#00C864',
-            xRed: '#EF4444',
-            xBlue: '#2563EB',
-            darkCard: '#0B101B',
-          }
-        }
-      }
-    };
-  </script>
-  <!-- Tailwind CSS (Deferred so FCP/LCP render immediately from compiled tailwind.css + styles.css) -->
-  <script src="/js/tailwind.min.js" defer onload="if(window.tailwind) window.tailwind.config = window.__xploitxTailwindConfig;"></script>
+  <!-- Static Tailwind CSS preloaded above for zero-CLS rendering -->
 
   <style>
     /* Swiss Technical Grid & Crosshair Aesthetics */
@@ -151,10 +125,10 @@
       text-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
     }
 
-    /* Glowing Capture The Flag Green Headline */
+    /* Glowing Capture The Flag Green Headline (WCAG AA compliant contrast on white) */
     .ctf-green-glow {
-      color: #00D96B;
-      text-shadow: 0 0 28px rgba(0, 230, 118, 0.35);
+      color: #047857;
+      text-shadow: 0 0 24px rgba(4, 120, 87, 0.2);
     }
 
     /* Red X Logo Highlight */
@@ -1039,7 +1013,7 @@
           A wide range of challenges from beginner to advanced, designed to test and grow your cybersecurity skills.
         </p>
       </div>
-      <a href="/challenges.html" class="inline-flex items-center gap-1.5 font-semibold text-sm text-blue-700 hover:text-blue-900 transition group shrink-0">
+      <a href="/challenges.html" class="inline-flex items-center gap-1.5 py-2 min-h-[36px] font-semibold text-sm text-blue-700 hover:text-blue-900 transition group shrink-0">
         <span>View All Challenges</span>
         <span class="group-hover:translate-x-1 transition-transform">→</span>
       </a>
@@ -1433,11 +1407,11 @@
         </p>
       </div>
       <div class="flex items-center gap-4 shrink-0">
-        <a href="/sponsor.html" class="inline-flex items-center gap-1.5 font-semibold text-sm text-emerald-700 hover:text-emerald-900 transition group">
+        <a href="/sponsor.html" class="inline-flex items-center gap-1.5 py-2 min-h-[36px] font-semibold text-sm text-emerald-700 hover:text-emerald-900 transition group">
           <span>Become a Sponsor</span>
           <span class="group-hover:translate-x-1 transition-transform">→</span>
         </a>
-        <a href="/about.html#community-partners" class="inline-flex items-center gap-1.5 font-semibold text-sm text-blue-700 hover:text-blue-900 transition group">
+        <a href="/about.html#community-partners" class="inline-flex items-center gap-1.5 py-2 min-h-[36px] font-semibold text-sm text-blue-700 hover:text-blue-900 transition group">
           <span>View Partners</span>
           <span class="group-hover:translate-x-1 transition-transform">→</span>
         </a>
@@ -1459,6 +1433,9 @@
               <img src="/assets/sponsors/dragoz.jpg" alt="DragoZ" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
             </picture>
           </div>
+          <div class="community-partner-card" title="CyberDefenders">
+            <img src="/assets/sponsors/CyberDefenders.png" alt="CyberDefenders" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
+          </div>
           <div class="community-partner-card" title="Secure Worldz">
             <picture>
               <source srcset="/assets/sponsors/secure_worldz.webp" type="image/webp" />
@@ -1470,6 +1447,9 @@
               <source srcset="/assets/sponsors/dragoz.webp" type="image/webp" />
               <img src="/assets/sponsors/dragoz.jpg" alt="DragoZ" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
             </picture>
+          </div>
+          <div class="community-partner-card" title="CyberDefenders">
+            <img src="/assets/sponsors/CyberDefenders.png" alt="CyberDefenders" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
           </div>
         </div>
         <div class="community-marquee-group community-marquee-dup" aria-hidden="true">
@@ -1485,6 +1465,9 @@
               <img src="/assets/sponsors/dragoz.jpg" alt="" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
             </picture>
           </div>
+          <div class="community-partner-card" title="CyberDefenders">
+            <img src="/assets/sponsors/CyberDefenders.png" alt="" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
+          </div>
           <div class="community-partner-card" title="Secure Worldz">
             <picture>
               <source srcset="/assets/sponsors/secure_worldz.webp" type="image/webp" />
@@ -1496,6 +1479,9 @@
               <source srcset="/assets/sponsors/dragoz.webp" type="image/webp" />
               <img src="/assets/sponsors/dragoz.jpg" alt="" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
             </picture>
+          </div>
+          <div class="community-partner-card" title="CyberDefenders">
+            <img src="/assets/sponsors/CyberDefenders.png" alt="" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
           </div>
         </div>
       </div>
@@ -1560,11 +1546,11 @@
                 <strong style="display: block;">Prathyusha Engineering College</strong>
                 <span style="display: block; font-weight: 600; color: #475569;">Department of Cyber Security</span>
               </a>
-              <a href="https://maps.google.com/?q=Prathyusha+Engineering+College,+Poonamallee+-+Thiruvallur+High+Road,+Aranvoyalkuppam,+Tamil+Nadu+602025" target="_blank" rel="noopener noreferrer" style="font-size: 0.75rem; color: #2563EB; text-decoration: none; margin-top: 3px; display: inline-flex; align-items: center; gap: 4px;">
-                <i class="fas fa-map-marker-alt" style="color: #EF4444; font-size: 0.7rem;"></i> Chennai, India
+              <a href="https://maps.google.com/?q=Prathyusha+Engineering+College,+Poonamallee+-+Thiruvallur+High+Road,+Aranvoyalkuppam,+Tamil+Nadu+602025" target="_blank" rel="noopener noreferrer" style="font-size: 0.75rem; color: #1D4ED8; text-decoration: none; margin-top: 3px; min-height: 28px; padding: 4px 0; display: inline-flex; align-items: center; gap: 4px;">
+                <i class="fas fa-map-marker-alt" style="color: #DC2626; font-size: 0.7rem;"></i> Chennai, India
               </a>
-              <a href="mailto:xploitx@prathyusha.edu.in" style="font-size: 0.75rem; color: #047857; font-weight: 600; text-decoration: none; margin-top: 2px; display: inline-flex; align-items: center; gap: 5px;">
-                <i class="fas fa-envelope" style="color: #059669; font-size: 0.7rem;"></i> xploitx@prathyusha.edu.in
+              <a href="mailto:xploitx@prathyusha.edu.in" style="font-size: 0.75rem; color: #047857; font-weight: 600; text-decoration: none; margin-top: 2px; min-height: 28px; padding: 4px 0; display: inline-flex; align-items: center; gap: 5px;">
+                <i class="fas fa-envelope" style="color: #047857; font-size: 0.7rem;"></i> xploitx@prathyusha.edu.in
               </a>
             </div>
           </div>

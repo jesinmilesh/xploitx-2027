@@ -43,8 +43,14 @@ function createRouter() {
     // FRONTEND CLEAN URLS & DOCUMENT VERIFICATION
     // ==========================================
     router.get(['/', '/index', '/index.html', '/home'], (req, res) => sendPageFile(res, 'index.html'));
-    router.get(['/robots.txt'], (req, res) => sendPageFile(res, 'robots.txt'));
-    router.get(['/sitemap.xml'], (req, res) => sendPageFile(res, 'sitemap.xml'));
+    router.get(['/robots.txt'], (req, res) => {
+        res.setHeader('Cache-Control', 'public, max-age=86400');
+        return sendPageFile(res, 'robots.txt');
+    });
+    router.get(['/sitemap.xml'], (req, res) => {
+        res.setHeader('Cache-Control', 'public, max-age=86400');
+        return sendPageFile(res, 'sitemap.xml');
+    });
     router.get(['/google055d25ee15558478', '/google055d25ee15558478.html'], (req, res) => sendPageFile(res, 'google055d25ee15558478.html'));
 
     const pageMappings = [

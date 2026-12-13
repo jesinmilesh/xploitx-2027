@@ -4952,7 +4952,7 @@ body.intro-locked {
     font-family: var(--font-body, 'Inter', -apple-system, sans-serif);
     font-size: clamp(0.56rem, 0.65vw, 0.68rem);
     font-weight: 500;
-    color: #0284C7; /* Vivid cyan-blue affiliation & accreditation text */
+    color: #0369A1; /* Accessible cyan-blue affiliation & accreditation text */
     letter-spacing: 0.2px;
     margin-top: 4px;
     line-height: 1.35;
@@ -4966,7 +4966,7 @@ body.intro-locked {
 }
 
 .accred-line-sep {
-    color: #94A3B8;
+    color: #64748B;
     font-size: 0.60rem;
     line-height: 1;
     margin: 0 1px;

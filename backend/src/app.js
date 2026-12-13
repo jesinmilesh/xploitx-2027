@@ -4,6 +4,7 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const path = require('path');
+const zlib = require('zlib');
 
 const { getAllowedOrigins, normalizeOriginValue, isProduction } = require('./config/env');
 const { initialiseDatabase, isDbMongo, getSqliteDb } = require('./config/database');
@@ -28,6 +29,54 @@ function createApp() {
                 return res.redirect(301, `https://${req.headers.host}${req.originalUrl}`);
             }
         }
+        return next();
+    });
+
+    // Lightweight gzip compression for text/CSS/JS/JSON/SVG/XML responses >= 1 KiB
+    app.use((req, res, next) => {
+        const acceptEncoding = String(req.headers['accept-encoding'] || '');
+        if (req.method === 'HEAD' || !/\bgzip\b/i.test(acceptEncoding)) {
+            return next();
+        }
+        const origWrite = res.write.bind(res);
+        const origEnd = res.end.bind(res);
+        const chunks = [];
+        let bypassed = false;
+
+        function shouldCompress() {
+            if (res.headersSent || res.getHeader('Content-Encoding')) return false;
+            const ct = String(res.getHeader('Content-Type') || '').toLowerCase();
+            return /^(text\/|application\/(javascript|json|xml|xhtml\+xml)|image\/svg\+xml)/.test(ct);
+        }
+
+        res.write = function (chunk, encoding, cb) {
+            if (bypassed) return origWrite(chunk, encoding, cb);
+            if (chunk) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk, encoding));
+            if (typeof encoding === 'function') encoding();
+            else if (typeof cb === 'function') cb();
+            return true;
+        };
+
+        res.end = function (chunk, encoding, cb) {
+            if (bypassed) return origEnd(chunk, encoding, cb);
+            if (chunk) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk, encoding));
+            const raw = Buffer.concat(chunks);
+            if (raw.length < 1024 || !shouldCompress()) {
+                bypassed = true;
+                return origEnd(raw, cb);
+            }
+            zlib.gzip(raw, (err, compressed) => {
+                if (err || compressed.length >= raw.length) {
+                    bypassed = true;
+                    return origEnd(raw, cb);
+                }
+                res.removeHeader('Content-Length');
+                res.setHeader('Content-Encoding', 'gzip');
+                res.setHeader('Vary', 'Accept-Encoding');
+                bypassed = true;
+                return origEnd(compressed, cb);
+            });
+        };
         return next();
     });
 
