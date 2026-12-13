@@ -1770,12 +1770,32 @@
       }
       state.token = null;
       state.team = null;
+      state.qrCodeDataUrl = null;
       state.members = [];
       state.changeRequests = [];
       state.currentUser = null;
       state.odStatus = null;
       sessionStorage.removeItem('xploitx_portal_token');
       localStorage.removeItem('xploitx_portal_token');
+
+      const loginForm = document.getElementById('portal-login-form');
+      if (loginForm) loginForm.reset();
+      ['login-team-id', 'login-email', 'login-otp'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      ['portal-otp-status', 'portal-otp-group', 'login-error-banner'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      const otpStatusEl = document.getElementById('portal-otp-status');
+      if (otpStatusEl) otpStatusEl.textContent = '';
+      const sendOtpBtn = document.getElementById('portal-send-otp-btn');
+      if (sendOtpBtn) {
+        sendOtpBtn.disabled = false;
+        sendOtpBtn.innerHTML = '<i class="fas fa-paper-plane text-xs"></i><span>Send 6-Digit Login OTP</span>';
+      }
+
       showLoginView();
       showToast('Signed out of Team Portal securely.', 'info');
     }
