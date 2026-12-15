@@ -8,6 +8,7 @@ const { PaymentProofBlob } = require('../models/mongooseModels');
 const { getSafeStoredFilename } = require('../security/uploadSecurity');
 const { COOKIE_NAMES, ROLES } = require('../../../shared/constants');
 const { verifySessionToken, isTokenRevoked } = require('../security/secrets');
+const { decryptFieldIfPresent } = require('../security/encryption');
 const { normalizeRole } = require('../security/rbac');
 const { extractToken } = require('../middleware/authMiddleware');
 const { findTeamById } = require('../services/dataAccess');
@@ -65,7 +66,8 @@ async function readStoredProofFile(safeFilename) {
     } else if (isDbMongo()) {
         const doc = await PaymentProofBlob.findOne({ filename: safeFilename }).lean();
         if (doc && doc.data_base64) {
-            fileBuf = Buffer.from(doc.data_base64, 'base64');
+            const plainBase64 = decryptFieldIfPresent(doc.data_base64);
+            fileBuf = Buffer.from(plainBase64, 'base64');
             mimeType = doc.mime_type || mimeType;
         }
     } else {
@@ -73,7 +75,8 @@ async function readStoredProofFile(safeFilename) {
         if (db) {
             const row = await db.get('SELECT mime_type, data_base64 FROM payment_proof_blobs WHERE filename = ?', [safeFilename]);
             if (row && row.data_base64) {
-                fileBuf = Buffer.from(row.data_base64, 'base64');
+                const plainBase64 = decryptFieldIfPresent(row.data_base64);
+                fileBuf = Buffer.from(plainBase64, 'base64');
                 mimeType = row.mime_type || mimeType;
             }
         }

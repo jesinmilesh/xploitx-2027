@@ -1,0 +1,50 @@
+# Security Implementation Report — XPLOITX International 2027
+
+## Mandatory Security Implementation Matrix
+
+| No. | Security Feature | Algorithm / Technology | Purpose | Exact Implementation Location | How It Works | Test Result |
+|---|---|---|---|---|---|---|
+| 1 | Data encryption at rest | AES-256-GCM (`v2:<keyId>:<iv>:<tag>:<cipher>`) + HKDF-SHA256 | Protect sensitive stored data (`Team.transaction_id`, `Member.register_no`, `RegistrationDraft.draft_data`, `PaymentProofBlob.data_base64`, `AdminUser.mfa_secret`, `TeamMessage.message_text`, `SponsorInquiry.notes`) | `backend/src/security/encryption/encryption.service.js`, `decryption.service.js`, `key-management.service.js`, `backend/src/services/dataAccess.js`, `backend/src/controllers/registrationController.js`, `backend/src/security/uploadSecurity.js`, `backend/src/controllers/uploadController.js`, `backend/src/controllers/sponsorController.js` | Derives 256-bit keys via HKDF-SHA256 per environment/key version, encrypts with a fresh 12-byte random IV and 16-byte GCM auth tag, verifies tag on decryption, and supports key rotation (`ENCRYPTION_PREVIOUS_KEYS`) + legacy `v1:` fallback. | PASS (`tests/unit/securityArchitecture.test.js`, `tests/unit/securityAndValidators.test.js`) |
+| 2 | Searchable sensitive index | Keyed HMAC-SHA256 (`computeSearchableHmac`) | Detect duplicate UTRs without storing plaintext UTRs as the primary lookup key | `backend/src/security/encryption/key-management.service.js`, `backend/src/services/dataAccess.js`, `backend/src/models/mongooseModels.js`, `backend/src/models/sqliteSchema.js` | Derives a dedicated HMAC blind-index key via HKDF-SHA256 and stores `transaction_id_hmac` alongside encrypted `transaction_id`. | PASS (`tests/unit/securityArchitecture.test.js`, `tests/integration/apiLifecycle.test.js`) |
+| 3 | Password protection | `bcrypt` (cost factor 12) + constant-time dummy compare | Protect administrative/operator passwords | `backend/src/config/database.js`, `backend/src/services/authService.js` | Hashes passwords with per-user bcrypt salts; verifies against a dummy bcrypt hash on unknown users to mitigate timing enumeration; locks account after 5 failures for 15 minutes. | PASS (Code verified; `authService.js`) |
+| 4 | Secure transmission & HTTP headers | Helmet, HSTS (`maxAge: 63072000`), CSP, `Permissions-Policy`, TLS redirect | Protect data in transit and harden browser execution | `backend/src/security/headers/securityHeaders.js`, `backend/src/app.js` | Enforces 301 HTTPS redirect behind reverse proxy (`x-forwarded-proto`), sets HSTS + CSP (`object-src 'none'`, `frame-ancestors 'none'`, no `'unsafe-eval'`) in production, `X-Frame-Options: DENY`, and `Permissions-Policy`. | PASS (`tests/unit/securityArchitecture.test.js`) |
+| 5 | Authentication & session revocation | HS256 JWT (`jti` UUID) + `HttpOnly` cookies + `RevokedToken` store + Email OTP | Verify user/admin identity and invalidate logged-out sessions | `backend/src/security/secrets.js`, `backend/src/services/otpService.js`, `backend/src/controllers/portalController.js`, `backend/src/middleware/authMiddleware.js` | Issues `HttpOnly`, `SameSite=Lax`, `Secure` (prod) session cookies and HS256 JWTs with `jti`; persists revoked token SHA-256 hashes in MongoDB/SQLite on logout; binds OTPs with HMAC-SHA256 per purpose. | PASS (`tests/integration/apiLifecycle.test.js`, `tests/e2e/run-functional.js`) |
+| 6 | Authorization & IDOR prevention | RBAC (`ROLE_PERMISSIONS`) + team ownership checks | Restrict admin/portal/upload actions to authorized roles & owners | `backend/src/security/rbac.js`, `backend/src/middleware/authMiddleware.js`, `backend/src/controllers/uploadController.js`, `backend/src/controllers/portalController.js`, `backend/src/controllers/odController.js` | Enforces `verifyAdmin`, `requireRole`, `requirePermission`, and `verifyTeamAuth` (deriving `team_id` strictly from verified JWT claims, never request parameters). | PASS (`tests/integration/apiLifecycle.test.js`, `tests/e2e/run-functional.js`) |
+| 7 | XSS prevention | CSP + `escapeHtml` + safe DOM rendering + sandboxed upload headers | Prevent stored, reflected, and DOM XSS | `backend/src/security/sanitize.js`, `backend/src/security/headers/securityHeaders.js`, `backend/src/controllers/uploadController.js` | Strips/escapes HTML in emails/OD verification pages; serves uploads with `Content-Security-Policy: default-src 'none'; sandbox` and `X-Content-Type-Options: nosniff`. | PASS (`tests/integration/apiLifecycle.test.js`, `tests/unit/securityArchitecture.test.js`) |
+| 8 | SQL & NoSQL injection prevention | Parameterized SQLite queries + recursive key sanitizer + Zod schemas | Prevent SQL/NoSQL injection and prototype pollution | `backend/src/security/sanitize.js`, `backend/src/validators/schemas.js`, `backend/src/services/dataAccess.js` | Strips `$` operators, dot-notation keys, and `__proto__`/`constructor`/`prototype` in-place; uses `?` placeholders in SQLite and `escapeRegex` in MongoDB queries. | PASS (`tests/unit/securityAndValidators.test.js`, `tests/integration/apiLifecycle.test.js`) |
+| 9 | CSRF prevention | Double-submit `xploitx_csrf_token` cookie + `X-CSRF-Token` header + `Origin`/`Referer` validation | Protect cookie-authenticated state-changing endpoints | `backend/src/security/csrf/csrfProtection.js`, `backend/src/middleware/authMiddleware.js`, `backend/src/controllers/portalController.js`, `backend/src/routes/index.js` | Issues cryptographic CSRF token via `GET /api/auth/csrf-token` and on portal login; verifies constant-time cookie/header match and allowed origin on cookie-authenticated mutations. | PASS (`tests/unit/securityArchitecture.test.js`) |
+| 10 | Rate limiting & anti-bot | `express-rate-limit` + signed single-use math CAPTCHA + honeypot guard | Mitigate brute-force, OTP abuse, and automated probing | `backend/src/middleware/rateLimiters.js`, `backend/src/security/captcha.js` | Applies per-endpoint sliding windows (`adminLoginLimiter`, `otpRequestLimiter`, `otpVerifyLimiter`, `registrationLimiter`, `portalLoginLimiter`, `apiGeneralLimiter`), single-use HMAC CAPTCHA nonces, and 403 honeypot blocks. | PASS (`tests/unit/securityAndValidators.test.js`, `tests/e2e/run-functional.js`) |
+| 11 | File upload security | Magic-byte inspection + active payload rejection + private storage | Block spoofed/executable/script uploads | `backend/src/security/uploadSecurity.js`, `backend/src/controllers/uploadController.js` | Validates `PNG`/`JPEG`/`WEBP`/clean `PDF` magic bytes, blocks PE/ELF/shebang/`<script`/`<svg`/`/JS`, stores files outside webroot, and authenticates `/uploads/:filename`. | PASS (`tests/unit/securityAndValidators.test.js`, `tests/integration/apiLifecycle.test.js`) |
+| 12 | SSRF protection | Private/loopback/metadata IP & hostname blocking | Prevent SSRF on user-supplied external URLs | `backend/src/security/ssrf/ssrfGuard.js`, `backend/src/controllers/sponsorController.js` | Validates scheme (`http:`/`https:`), blocks `localhost`, `127.0.0.0/8`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `169.254.169.254`, `::1`, `fc00::/7`, `fe80::/10`, and embedded credentials. | PASS (`tests/unit/securityArchitecture.test.js`) |
+| 13 | Audit logging & monitoring | Correlation IDs + secret redaction + persistent log + `/api/security/status` | Record security events without leaking secrets | `backend/src/security/audit-logging/auditLogger.js`, `backend/src/utils/logger.js`, `backend/src/security/security-monitoring/securityStatusService.js` | Attaches `X-Request-Id`, redacts OTPs/passwords/JWTs/Brevo keys/Mongo URIs, writes to MongoDB/SQLite/file, and exposes admin-only `/api/security/status`. | PASS (`tests/unit/securityArchitecture.test.js`) |
+| 14 | MFA (TOTP) | RFC 6238 SHA-1 TOTP with `crypto.timingSafeEqual` | Protect administrative logins | `backend/src/security/mfa.js`, `backend/src/services/authService.js` | Validates 6-digit TOTP codes within ±1 time step using constant-time comparison; encrypts stored `mfa_secret` at rest. | PASS (`tests/unit/securityAndValidators.test.js`) |
+
+---
+
+## Security Location Map
+
+**Frontend**
+- API base & environment resolution: `frontend/js/config.js`
+- Registration client validation, CAPTCHA & OTP flow: `frontend/js/register.js`, `frontend/pages/register-national.html`
+- Team Portal client session & dashboard rendering: `frontend/pages/portal.html`
+
+**Backend**
+- Centralized encryption & key management: `backend/src/security/encryption/` (`index.js`, `encryption.service.js`, `decryption.service.js`, `key-management.service.js`, `encryption.middleware.js`, `encryption.types.js`)
+- Cryptographic helpers & OTP hashing: `backend/src/security/crypto.js`
+- Authentication & session revocation: `backend/src/middleware/authMiddleware.js`, `backend/src/security/secrets.js`, `backend/src/services/authService.js`
+- Authorization (RBAC): `backend/src/security/rbac.js`, `shared/constants.js`
+- Rate limiters & honeypot guard: `backend/src/middleware/rateLimiters.js`
+- CSRF protection: `backend/src/security/csrf/csrfProtection.js`
+- Security headers (Helmet/CSP/HSTS): `backend/src/security/headers/securityHeaders.js`
+- Input validation & NoSQL sanitization: `backend/src/security/sanitize.js`, `backend/src/validators/schemas.js`, `shared/validators.js`
+- File upload magic-byte & private storage: `backend/src/security/uploadSecurity.js`, `backend/src/controllers/uploadController.js`
+- SSRF guard: `backend/src/security/ssrf/ssrfGuard.js`
+- Audit logging & monitoring: `backend/src/security/audit-logging/auditLogger.js`, `backend/src/utils/logger.js`, `backend/src/security/security-monitoring/securityStatusService.js`
+
+**Database**
+- Encrypted & blind-indexed schemas: `backend/src/models/mongooseModels.js`, `backend/src/models/sqliteSchema.js`
+- Encrypted read/write data access: `backend/src/services/dataAccess.js`
+
+**Deployment**
+- Non-root container & image hygiene: `Dockerfile`, `docker-compose.yml`, `.dockerignore`
+- CI/CD security audit, secret scan & test gates: `.github/workflows/ci-cd.yml`, `scripts/verify-build.js`

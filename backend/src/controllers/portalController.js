@@ -7,6 +7,7 @@ const { COOKIE_NAMES, PAYMENT_STATUS, ROLES, TEAM_LIMITS } = require('../../../s
 const { encryptMessagePayload, decryptMessagePayload } = require('../security/crypto');
 const { escapeRegex } = require('../security/sanitize');
 const { getCookieOptions, revokeSessionToken, signSessionToken } = require('../security/secrets');
+const { issueCsrfToken, CSRF_COOKIE_NAME } = require('../security/csrf/csrfProtection');
 const { sendEmailOtpChallenge, verifyEmailOtp } = require('../services/otpService');
 const { findTeamById, getTeamMembers, mapMongoDoc, models } = require('../services/dataAccess');
 const { generateQrWithLogo } = require('../services/odService');
@@ -151,6 +152,7 @@ async function portalLogin(req, res) {
 
     const token = signSessionToken(tokenPayload, process.env.PORTAL_SESSION_TTL || '24h');
     res.cookie(COOKIE_NAMES.PORTAL, token, getCookieOptions(24 * 60 * 60 * 1000));
+    const csrfToken = issueCsrfToken(req, res);
 
     await logActivity('PORTAL LOGIN', `Team [${team.team_id}] member "${tokenPayload.name}" (${memberRole}) signed in`, {
         actor: tokenPayload.email,
@@ -161,6 +163,7 @@ async function portalLogin(req, res) {
     return res.json({
         success: true,
         token,
+        csrfToken,
         currentMember: {
             id: tokenPayload.member_id,
             name: tokenPayload.name,
@@ -182,6 +185,7 @@ async function portalLogout(req, res) {
         await revokeSessionToken(req.authToken);
     }
     res.clearCookie(COOKIE_NAMES.PORTAL, { path: '/' });
+    res.clearCookie(CSRF_COOKIE_NAME, { path: '/' });
     await logActivity('PORTAL LOGOUT', `Team [${req.teamUser.team_id}] member "${req.teamUser.email}" logged out`, {
         actor: req.teamUser.email,
         actorRole: ROLES.PARTICIPANT,

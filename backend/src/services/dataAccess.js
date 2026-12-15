@@ -17,15 +17,38 @@ const {
     InternationalInterest
 } = require('../models/mongooseModels');
 const { escapeRegex } = require('../security/sanitize');
+const {
+    computeSearchableHmac,
+    encryptJson,
+    decryptJson,
+    decryptFieldIfPresent
+} = require('../security/encryption');
 const { normalizePhoneDigits } = require('../../../shared/validators');
 const { EVENT_INFO } = require('../../../shared/constants');
 
+function decryptTeamFields(team) {
+    if (!team) return null;
+    return {
+        ...team,
+        transaction_id: team.transaction_id ? decryptFieldIfPresent(team.transaction_id) : team.transaction_id,
+        payment_proof_data: team.payment_proof_data ? decryptFieldIfPresent(team.payment_proof_data) : team.payment_proof_data
+    };
+}
+
+function decryptMemberFields(member) {
+    if (!member) return null;
+    return {
+        ...member,
+        register_no: member.register_no ? decryptFieldIfPresent(member.register_no) : member.register_no
+    };
+}
+
 function mapSqliteTeam(row) {
     if (!row) return null;
-    return {
+    return decryptTeamFields({
         ...row,
         id: String(row.id)
-    };
+    });
 }
 
 function mapMongoDoc(doc) {
@@ -42,7 +65,7 @@ async function findTeamById(teamId) {
     if (!cleanId) return null;
     if (isDbMongo()) {
         const team = await Team.findOne({ team_id: new RegExp(`^${escapeRegex(cleanId)}$`, 'i') }).lean();
-        return mapMongoDoc(team);
+        return decryptTeamFields(mapMongoDoc(team));
     }
     const db = getSqliteDb();
     if (db) {
@@ -55,7 +78,7 @@ async function findTeamByName(name) {
     const clean = String(name || '').trim();
     if (!clean) return null;
     if (isDbMongo()) {
-        return mapMongoDoc(await Team.findOne({ name: new RegExp(`^${escapeRegex(clean)}$`, 'i') }).lean());
+        return decryptTeamFields(mapMongoDoc(await Team.findOne({ name: new RegExp(`^${escapeRegex(clean)}$`, 'i') }).lean()));
     }
     const db = getSqliteDb();
     if (db) {
@@ -67,12 +90,22 @@ async function findTeamByName(name) {
 async function findTeamByUTR(utr) {
     const clean = String(utr || '').trim();
     if (!clean) return null;
+    const hmac = computeSearchableHmac(clean, 'utr');
     if (isDbMongo()) {
-        return mapMongoDoc(await Team.findOne({ transaction_id: new RegExp(`^${escapeRegex(clean)}$`, 'i') }).lean());
+        const doc = await Team.findOne({
+            $or: [
+                { transaction_id_hmac: hmac },
+                { transaction_id: new RegExp(`^${escapeRegex(clean)}$`, 'i') }
+            ]
+        }).lean();
+        return decryptTeamFields(mapMongoDoc(doc));
     }
     const db = getSqliteDb();
     if (db) {
-        return mapSqliteTeam(await db.get('SELECT * FROM teams WHERE LOWER(transaction_id) = LOWER(?)', [clean]));
+        return mapSqliteTeam(await db.get(
+            'SELECT * FROM teams WHERE transaction_id_hmac = ? OR LOWER(transaction_id) = LOWER(?)',
+            [hmac, clean]
+        ));
     }
     return null;
 }
@@ -167,12 +200,12 @@ async function getTeamMembers(team) {
     if (!team) return [];
     if (isDbMongo()) {
         const rows = await Member.find({ team_id: team.team_id }).lean();
-        return rows.map((m) => ({ ...m, id: String(m._id) }));
+        return rows.map((m) => decryptMemberFields({ ...m, id: String(m._id) }));
     }
     const db = getSqliteDb();
     if (db) {
         const rows = await db.all('SELECT * FROM members WHERE team_db_id = ? ORDER BY id ASC', [team.id]);
-        return rows.map((m) => ({ ...m, id: String(m.id) }));
+        return rows.map((m) => decryptMemberFields({ ...m, id: String(m.id) }));
     }
     return [];
 }
@@ -295,7 +328,7 @@ async function saveDraft({ draftToken, track, step, formData }) {
         terms_version: formData.termsVersion || EVENT_INFO.TERMS_VERSION,
         terms_accepted_at: formData.termsAcceptedAt ? new Date(formData.termsAcceptedAt) : null,
         team_size: parseInt(formData.teamSize || '1', 10) || 1,
-        draft_data: JSON.stringify(formData),
+        draft_data: encryptJson(formData),
         expires_at: expiresAt
     };
 
@@ -355,7 +388,7 @@ async function getDraft(draftToken) {
             track: draft.participation_type,
             step: draft.step,
             expiresAt: draft.expires_at,
-            formData: JSON.parse(draft.draft_data || '{}')
+            formData: decryptJson(draft.draft_data, {})
         };
     }
 
@@ -373,7 +406,7 @@ async function getDraft(draftToken) {
             track: row.participation_type,
             step: row.step,
             expiresAt: row.expires_at,
-            formData: JSON.parse(row.draft_data || '{}')
+            formData: decryptJson(row.draft_data, {})
         };
     }
     return null;

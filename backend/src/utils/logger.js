@@ -7,15 +7,14 @@ const { isServerless } = require('../config/env');
 const { isDbMongo, getSqliteDb } = require('../config/database');
 const { ActivityLog, TeamNotification } = require('../models/mongooseModels');
 const { getKolkataTimestamp } = require('./time');
+const { redactSensitiveText } = require('../security/audit-logging/auditLogger');
 
 if (!global.__xploitxMemoryLogs) {
     global.__xploitxMemoryLogs = [];
 }
 
 function redactSensitive(text) {
-    return String(text || '')
-        .replace(/(\b(?:otp|code|password|token|secret|pass)\s*[:=]\s*)[^\s,;]+/gi, '$1[REDACTED]')
-        .replace(/mongodb\+srv:\/\/[^@\s]+@/gi, 'mongodb+srv://[REDACTED]@');
+    return redactSensitiveText(text);
 }
 
 async function logActivity(action, details = '', meta = {}) {

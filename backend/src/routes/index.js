@@ -5,8 +5,12 @@ const fs = require('fs');
 const path = require('path');
 
 const { createProofUploader } = require('../security/uploadSecurity');
+const { getCsrfTokenHandler } = require('../security/csrf/csrfProtection');
+const { getSecurityPostureSummary } = require('../security/security-monitoring/securityStatusService');
 const {
-    verifyTeamAuth
+    verifyTeamAuth,
+    verifyAdmin,
+    requirePermission
 } = require('../middleware/authMiddleware');
 const {
     otpRequestLimiter,
@@ -106,6 +110,11 @@ function createRouter() {
     router.get('/api/auth/check-email', otpRequestLimiter, otpController.checkEmailAvailability);
     router.get('/api/auth/check-phone', otpRequestLimiter, otpController.checkPhoneAvailability);
     router.get('/api/auth/captcha-challenge', otpController.getCaptchaChallenge);
+    router.get('/api/auth/csrf-token', getCsrfTokenHandler);
+    router.get('/api/security/status', verifyAdmin, requirePermission('logs:read'), async (req, res) => {
+        const posture = await getSecurityPostureSummary();
+        return res.json({ success: true, posture });
+    });
 
     router.post(['/api/auth/send-verification-otp', '/api/auth/send-otp'], otpRequestLimiter, otpController.sendVerificationOtp);
     router.post(['/api/auth/verify-email-otp', '/api/auth/verify-otp'], otpVerifyLimiter, otpController.verifyEmailOtpHandler);

@@ -1,47 +1,26 @@
 'use strict';
 
 const crypto = require('crypto');
-const { getMessageEncryptionKey, getOtpSalt } = require('../config/env');
+const { getOtpSalt } = require('../config/env');
+const {
+    VERSIONED_ENCRYPTION_PREFIX,
+    encryptString,
+    decryptString
+} = require('./encryption');
 
-const MESSAGE_ENCRYPTION_PREFIX = 'v1:';
-
-function getMessageCryptoKeyBuffer() {
-    const rawKey = getMessageEncryptionKey();
-    return crypto.createHash('sha256').update(String(rawKey).trim()).digest();
-}
+const MESSAGE_ENCRYPTION_PREFIX = VERSIONED_ENCRYPTION_PREFIX;
 
 function encryptMessagePayload(plainText) {
     if (plainText === null || plainText === undefined) return '';
-    const textStr = String(plainText);
-    const key = getMessageCryptoKeyBuffer();
-    const iv = crypto.randomBytes(12);
-    const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
-    let encrypted = cipher.update(textStr, 'utf8', 'hex');
-    encrypted += cipher.final('hex');
-    const tag = cipher.getAuthTag().toString('hex');
-    return `${MESSAGE_ENCRYPTION_PREFIX}${iv.toString('hex')}:${tag}:${encrypted}`;
+    return encryptString(String(plainText));
 }
 
 function decryptMessagePayload(storedText) {
     if (!storedText || typeof storedText !== 'string') return '';
-    if (!storedText.startsWith(MESSAGE_ENCRYPTION_PREFIX)) {
-        return storedText;
-    }
-    try {
-        const parts = storedText.substring(MESSAGE_ENCRYPTION_PREFIX.length).split(':');
-        if (parts.length !== 3) return '[Encrypted message unavailable]';
-        const [ivHex, tagHex, cipherHex] = parts;
-        const key = getMessageCryptoKeyBuffer();
-        const iv = Buffer.from(ivHex, 'hex');
-        const tag = Buffer.from(tagHex, 'hex');
-        const decipher = crypto.createDecipheriv('aes-256-gcm', key, iv);
-        decipher.setAuthTag(tag);
-        let decrypted = decipher.update(cipherHex, 'hex', 'utf8');
-        decrypted += decipher.final('utf8');
-        return decrypted;
-    } catch {
-        return '[Encrypted message - Decryption unavailable]';
-    }
+    return decryptString(storedText, {
+        throwOnError: false,
+        fallbackText: '[Encrypted message - Decryption unavailable]'
+    });
 }
 
 function hashOtp(identifier, rawOtp, purpose = 'default') {

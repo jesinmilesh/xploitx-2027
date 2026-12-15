@@ -2,13 +2,14 @@
 
 const express = require('express');
 const cors = require('cors');
-const helmet = require('helmet');
 const path = require('path');
 const zlib = require('zlib');
 
 const { getAllowedOrigins, normalizeOriginValue, isProduction } = require('./config/env');
 const { initialiseDatabase, isDbMongo, getSqliteDb } = require('./config/database');
 const { requestSanitizerMiddleware } = require('./security/sanitize');
+const { createSecurityHeadersMiddleware } = require('./security/headers/securityHeaders');
+const { requestCorrelationMiddleware } = require('./security/audit-logging/auditLogger');
 const { apiGeneralLimiter, honeypotAndSystemFileGuard } = require('./middleware/rateLimiters');
 const { notFoundApiHandler, globalErrorHandler } = require('./middleware/errorHandler');
 const { createRouter } = require('./routes');
@@ -80,31 +81,8 @@ function createApp() {
         return next();
     });
 
-    app.use(helmet({
-        contentSecurityPolicy: prod ? {
-            directives: {
-                defaultSrc: ["'self'"],
-                scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", 'blob:', 'https://cdnjs.cloudflare.com', 'https://cdn.jsdelivr.net', 'https://unpkg.com'],
-                scriptSrcAttr: ["'unsafe-inline'"],
-                styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://cdnjs.cloudflare.com', 'https://use.fontawesome.com'],
-                fontSrc: ["'self'", 'data:', 'https://fonts.gstatic.com', 'https://cdnjs.cloudflare.com', 'https://use.fontawesome.com'],
-                imgSrc: ["'self'", 'data:', 'blob:', 'https://img.icons8.com', 'https://quickchart.io', 'https://*.google.com', 'https://*.googleapis.com'],
-                connectSrc: ["'self'", 'blob:', 'data:', 'https://quickchart.io', 'https://*.google.com', 'https://*.googleapis.com'],
-                frameSrc: ["'self'", 'https://www.google.com', 'https://maps.google.com', 'https://*.google.com'],
-                workerSrc: ["'self'", 'blob:'],
-                frameAncestors: ["'none'"],
-                objectSrc: ["'none'"],
-                baseUri: ["'self'"],
-                formAction: ["'self'"]
-            }
-        } : false,
-        crossOriginEmbedderPolicy: false,
-        crossOriginResourcePolicy: false,
-        frameguard: { action: 'deny' },
-        hsts: prod ? { maxAge: 63072000, includeSubDomains: true, preload: true } : false,
-        referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
-        permittedCrossDomainPolicies: { permittedPolicies: 'none' }
-    }));
+    app.use(requestCorrelationMiddleware);
+    app.use(createSecurityHeadersMiddleware(prod));
 
     const LOCAL_ORIGIN_RX = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i;
 

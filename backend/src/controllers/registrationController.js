@@ -5,6 +5,7 @@ const QRCode = require('qrcode');
 const { isEmailConfigured, isSmsConfigured } = require('../config/env');
 const { isDbMongo, getSqliteDb } = require('../config/database');
 const { verifyCaptchaChallenge } = require('../security/captcha');
+const { encryptFieldIfPresent, computeSearchableHmac } = require('../security/encryption');
 const { validateVerifiedPaymentProof, storeVerifiedPaymentProof } = require('../security/uploadSecurity');
 const { escapeHtml } = require('../security/sanitize');
 const { verifyEmailVerificationToken, verifyPhoneVerificationToken } = require('../services/otpService');
@@ -407,6 +408,8 @@ async function registerWithPayment(req, res) {
     const serverNow = new Date();
     const ackIso = serverNow.toISOString();
     const termsVersion = EVENT_INFO.TERMS_VERSION;
+    const encryptedUtr = utr ? encryptFieldIfPresent(utr) : '';
+    const utrHmac = utr ? computeSearchableHmac(utr, 'utr') : '';
 
     let createdTeamDbId = null;
     if (isDbMongo()) {
@@ -420,7 +423,8 @@ async function registerWithPayment(req, res) {
                 event: validData.event,
                 participation_type: isNationalOffline ? 'offline' : 'online',
                 day: validData.day,
-                transaction_id: utr || '',
+                transaction_id: encryptedUtr,
+                transaction_id_hmac: utrHmac,
                 payment_proof: storedProof ? storedProof.publicUrlPath : null,
                 payment_proof_data: null,
                 payment_verified: PAYMENT_STATUS.PENDING,
@@ -435,6 +439,7 @@ async function registerWithPayment(req, res) {
                 const memDoc = await models.Member.create({
                     team_id: teamId,
                     ...m,
+                    register_no: m.register_no ? encryptFieldIfPresent(m.register_no) : '',
                     tech_ack_timestamp: isNationalOffline ? serverNow : null,
                     tech_ack_policy_version: isNationalOffline ? EVENT_INFO.TECH_POLICY_VERSION : null
                 });
@@ -473,11 +478,11 @@ async function registerWithPayment(req, res) {
         try {
             const teamInsert = await db.run(
                 `INSERT INTO teams (
-                    team_id, name, email, event, transaction_id, payment_proof, payment_verified,
+                    team_id, name, email, event, transaction_id, transaction_id_hmac, payment_proof, payment_verified,
                     amount_inr, day, participation_type, terms_version, terms_accepted_at
-                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
                 [
-                    teamId, validData.teamName, leader.email, validData.event, utr || '',
+                    teamId, validData.teamName, leader.email, validData.event, encryptedUtr, utrHmac,
                     storedProof ? storedProof.publicUrlPath : null, PAYMENT_STATUS.PENDING,
                     expectedFee, validData.day, isNationalOffline ? 'offline' : 'online',
                     termsVersion, ackIso
@@ -494,7 +499,8 @@ async function registerWithPayment(req, res) {
                      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
                     [
                         teamInsert.lastID, m.name, m.age, m.email, m.phone, m.whatsapp,
-                        m.college, m.district, m.state, m.department, m.year, m.register_no,
+                        m.college, m.district, m.state, m.department, m.year,
+                        m.register_no ? encryptFieldIfPresent(m.register_no) : '',
                         m.country, m.role, m.laptop_ack ? 1 : 0, m.internet_ack ? 1 : 0,
                         isNationalOffline ? ackIso : null,
                         isNationalOffline ? EVENT_INFO.TECH_POLICY_VERSION : null
@@ -653,16 +659,19 @@ async function uploadTeamPaymentProof(req, res) {
         declaredMime: proofSource.mimetype
     });
 
+    const encryptedUtr = utr ? encryptFieldIfPresent(utr) : '';
+    const utrHmac = utr ? computeSearchableHmac(utr, 'utr') : '';
+
     if (isDbMongo()) {
         await models.Team.updateOne(
             { team_id: teamId },
-            { $set: { payment_proof: stored.publicUrlPath, transaction_id: utr, payment_verified: PAYMENT_STATUS.PENDING, rejection_reason: null } }
+            { $set: { payment_proof: stored.publicUrlPath, transaction_id: encryptedUtr, transaction_id_hmac: utrHmac, payment_verified: PAYMENT_STATUS.PENDING, rejection_reason: null } }
         );
     } else {
         const db = getSqliteDb();
         await db.run(
-            `UPDATE teams SET payment_proof = ?, transaction_id = ?, payment_verified = ?, rejection_reason = NULL WHERE team_id = ?`,
-            [stored.publicUrlPath, utr, PAYMENT_STATUS.PENDING, teamId]
+            `UPDATE teams SET payment_proof = ?, transaction_id = ?, transaction_id_hmac = ?, payment_verified = ?, rejection_reason = NULL WHERE team_id = ?`,
+            [stored.publicUrlPath, encryptedUtr, utrHmac, PAYMENT_STATUS.PENDING, teamId]
         );
     }
 

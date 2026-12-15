@@ -5,6 +5,7 @@ const { getAllowedOrigins, getApiKey } = require('../config/env');
 const { timingSafeEqualStr } = require('../security/crypto');
 const { hasPermission, hasAnyRole, normalizeRole } = require('../security/rbac');
 const { parseCookies, verifySessionToken, isTokenRevoked } = require('../security/secrets');
+const { validateCookieCsrf } = require('../security/csrf/csrfProtection');
 
 function extractToken(req, cookieName) {
     const authHeader = req.headers && req.headers.authorization;
@@ -19,18 +20,7 @@ function extractToken(req, cookieName) {
 }
 
 function validateCookieCsrfOrigin(req, source) {
-    if (source !== 'cookie') return true;
-    if (['GET', 'HEAD', 'OPTIONS'].includes(req.method)) return true;
-
-    const origin = req.headers.origin;
-    const referer = req.headers.referer;
-    const candidate = origin || (referer ? (() => {
-        try { return new URL(referer).origin; } catch { return ''; }
-    })() : '');
-
-    if (!candidate) return false;
-    if (candidate.startsWith('http://localhost') || candidate.startsWith('http://127.0.0.1')) return true;
-    return getAllowedOrigins().includes(candidate);
+    return validateCookieCsrf(req, source);
 }
 
 function applyNoCacheHeaders(res) {

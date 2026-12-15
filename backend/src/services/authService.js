@@ -6,6 +6,7 @@ const { AdminUser } = require('../models/mongooseModels');
 const { normalizeRole } = require('../security/rbac');
 const { signSessionToken, verifySessionToken, revokeSessionToken } = require('../security/secrets');
 const { verifyTotpToken } = require('../security/mfa');
+const { decryptFieldIfPresent } = require('../security/encryption');
 const { sendEmailOtpChallenge, verifyEmailOtp } = require('./otpService');
 const { logActivity } = require('../utils/logger');
 
@@ -19,13 +20,13 @@ async function findAdminOperator(username) {
 
     if (isDbMongo()) {
         const doc = await AdminUser.findOne({ username_lower: cleanLower }).lean();
-        return doc ? { ...doc, id: String(doc._id) } : null;
+        return doc ? { ...doc, id: String(doc._id), mfa_secret: decryptFieldIfPresent(doc.mfa_secret) } : null;
     }
 
     const db = getSqliteDb();
     if (db) {
         const row = await db.get('SELECT * FROM admin_users WHERE username_lower = ?', [cleanLower]);
-        return row ? { ...row, id: String(row.id), mfa_enabled: Boolean(row.mfa_enabled), is_active: Boolean(row.is_active) } : null;
+        return row ? { ...row, id: String(row.id), mfa_secret: decryptFieldIfPresent(row.mfa_secret), mfa_enabled: Boolean(row.mfa_enabled), is_active: Boolean(row.is_active) } : null;
     }
     return null;
 }

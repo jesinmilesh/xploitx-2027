@@ -8,6 +8,7 @@ const { ALLOWED_PROOF_EXTENSIONS, ALLOWED_PROOF_MIME_TYPES } = require('../../..
 const { getMaxProofBytes, getPrivateUploadDir } = require('../config/env');
 const { isDbMongo, getSqliteDb } = require('../config/database');
 const { PaymentProofBlob } = require('../models/mongooseModels');
+const { encryptFieldIfPresent } = require('./encryption');
 
 const DANGEROUS_TEXT_SIGNATURES = [
     '<script',
@@ -141,13 +142,14 @@ async function storeVerifiedPaymentProof({ buffer, teamId, declaredMime }) {
     }
 
     const dataBase64 = buffer.toString('base64');
+    const encryptedBlob = encryptFieldIfPresent(dataBase64);
     if (isDbMongo()) {
         await PaymentProofBlob.create({
             filename,
             team_id: teamId || '',
             mime_type: sig.mimeType,
             size_bytes: buffer.length,
-            data_base64: dataBase64,
+            data_base64: encryptedBlob,
             created_at: new Date()
         });
     }
@@ -157,7 +159,7 @@ async function storeVerifiedPaymentProof({ buffer, teamId, declaredMime }) {
         await db.run(
             `INSERT INTO payment_proof_blobs (filename, team_id, mime_type, size_bytes, data_base64)
              VALUES (?, ?, ?, ?, ?)`,
-            [filename, teamId || '', sig.mimeType, buffer.length, dataBase64]
+            [filename, teamId || '', sig.mimeType, buffer.length, encryptedBlob]
         );
     }
 

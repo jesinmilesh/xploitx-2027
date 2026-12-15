@@ -25,6 +25,7 @@ async function initSqliteSchema(db) {
         email TEXT UNIQUE,
         event TEXT,
         transaction_id TEXT,
+        transaction_id_hmac TEXT,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
         payment_proof TEXT,
         payment_proof_data TEXT,
@@ -50,6 +51,7 @@ async function initSqliteSchema(db) {
     await safeAlter(db, `ALTER TABLE teams ADD COLUMN participation_type TEXT DEFAULT 'offline'`);
     await safeAlter(db, `ALTER TABLE teams ADD COLUMN terms_version TEXT`);
     await safeAlter(db, `ALTER TABLE teams ADD COLUMN terms_accepted_at DATETIME`);
+    await safeAlter(db, `ALTER TABLE teams ADD COLUMN transaction_id_hmac TEXT`);
 
     await db.run(`CREATE TABLE IF NOT EXISTS members (
         id INTEGER PRIMARY KEY AUTOINCREMENT,

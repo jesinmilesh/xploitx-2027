@@ -12,6 +12,7 @@ const teamSchema = new mongoose.Schema({
     participation_type: { type: String, default: 'offline' },
     day: { type: String, default: 'Day 1 & 2' },
     transaction_id: { type: String, index: true },
+    transaction_id_hmac: { type: String, index: true },
     payment_proof: String,
     payment_proof_data: String,
     payment_verified: { type: Number, default: 0, index: true },

@@ -10,6 +10,7 @@ const { getBootstrapOperators, getMongoUri, getSqlitePath, isProduction } = requ
 const { AdminUser } = require('../models/mongooseModels');
 const { initSqliteSchema } = require('../models/sqliteSchema');
 const { normalizeRole } = require('../security/rbac');
+const { encryptFieldIfPresent } = require('../security/encryption');
 
 let sqliteOpen = null;
 let sqliteDriver = null;
@@ -57,7 +58,7 @@ async function seedBootstrapOperators() {
                     role,
                     password_hash: passwordHash,
                     mfa_enabled: Boolean(op.mfaEnabled),
-                    mfa_secret: op.mfaSecret || null,
+                    mfa_secret: op.mfaSecret ? encryptFieldIfPresent(op.mfaSecret) : null,
                     is_active: true
                 });
             }
@@ -70,7 +71,7 @@ async function seedBootstrapOperators() {
                 await db.run(
                     `INSERT INTO admin_users (username, username_lower, email, role, password_hash, mfa_enabled, mfa_secret, is_active)
                      VALUES (?, ?, ?, ?, ?, ?, ?, 1)`,
-                    [op.username, usernameLower, op.email || null, role, passwordHash, op.mfaEnabled ? 1 : 0, op.mfaSecret || null]
+                    [op.username, usernameLower, op.email || null, role, passwordHash, op.mfaEnabled ? 1 : 0, op.mfaSecret ? encryptFieldIfPresent(op.mfaSecret) : null]
                 );
             }
         }

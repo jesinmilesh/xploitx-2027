@@ -45,7 +45,7 @@ test('Shared validators validate emails, Indian/International phones, and fee au
 test('AES-256-GCM encryption/decryption round-trips cleanly and detects tampering', () => {
     const secretText = 'Team XCTF-26-0001 check-in verified';
     const cipher = encryptMessagePayload(secretText);
-    assert.ok(cipher.startsWith('v1:'));
+    assert.ok(cipher.startsWith('v2:') || cipher.startsWith('v1:'));
     assert.notEqual(cipher, secretText);
     assert.equal(decryptMessagePayload(cipher), secretText);
 

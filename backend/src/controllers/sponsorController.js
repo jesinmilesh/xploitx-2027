@@ -5,6 +5,8 @@ const { isDbMongo, getSqliteDb } = require('../config/database');
 const { SponsorInquiry } = require('../models/mongooseModels');
 const { sponsorInquirySchema } = require('../validators/schemas');
 const { verifyCaptchaChallenge } = require('../security/captcha');
+const { encryptFieldIfPresent } = require('../security/encryption');
+const { validateOutboundUrl } = require('../security/ssrf/ssrfGuard');
 const { extractClientIp } = require('../middleware/rateLimiters');
 const { logActivity } = require('../utils/logger');
 
@@ -27,6 +29,12 @@ async function submitSponsorInquiry(req, res, next) {
         }
 
         const data = parsed.data;
+        if (data.website) {
+            const urlCheck = await validateOutboundUrl(data.website, { resolveDns: false });
+            if (!urlCheck.valid) {
+                return res.status(400).json({ error: urlCheck.error || 'Invalid or restricted company website URL.' });
+            }
+        }
         const captchaOk = await verifyCaptchaChallenge(data.captchaToken, data.captchaAnswer);
         if (!captchaOk) {
             return res.status(400).json({
@@ -60,7 +68,7 @@ async function submitSponsorInquiry(req, res, next) {
                 sponsorship_tier: data.sponsorshipTier,
                 estimated_amount: Number(data.estimatedAmount || 0),
                 location: data.location,
-                notes: data.notes || '',
+                notes: data.notes ? encryptFieldIfPresent(data.notes) : '',
                 status: 'NEW'
             });
         } else {
@@ -95,7 +103,7 @@ async function submitSponsorInquiry(req, res, next) {
                     data.sponsorshipTier,
                     Number(data.estimatedAmount || 0),
                     data.location,
-                    data.notes || ''
+                    data.notes ? encryptFieldIfPresent(data.notes) : ''
                 ]
             );
         }
