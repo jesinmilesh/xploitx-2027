@@ -4,6 +4,7 @@ const dns = require('dns');
 const fs = require('fs');
 const path = require('path');
 const mongoose = require('mongoose');
+mongoose.set('sanitizeFilter', true);
 const bcrypt = require('bcrypt');
 const { getBootstrapOperators, getMongoUri, getSqlitePath, isProduction } = require('./env');
 const { AdminUser } = require('../models/mongooseModels');

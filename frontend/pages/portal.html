@@ -1453,7 +1453,7 @@
       toast.className = `px-3.5 py-2.5 rounded-xl shadow-xl text-xs sm:text-sm font-semibold pointer-events-auto transition-all transform duration-300 translate-y-2 opacity-0 flex items-center gap-2 ${colors[type] || colors.info}`;
       
       const icon = type === 'success' ? 'fa-check-circle text-emerald-400' : (type === 'error' ? 'fa-exclamation-circle text-rose-400' : 'fa-info-circle text-blue-400');
-      toast.innerHTML = `<i class="fas ${icon}"></i><span>${message}</span>`;
+      toast.innerHTML = `<i class="fas ${escapeHtml(icon)}"></i><span>${escapeHtml(message)}</span>`;
       container.appendChild(toast);
 
       requestAnimationFrame(() => {
