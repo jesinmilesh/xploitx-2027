@@ -1,7 +1,7 @@
 'use strict';
 
 const { COOKIE_NAMES, ROLES } = require('../../../shared/constants');
-const { getAllowedOrigins, getApiKey } = require('../config/env');
+const { getApiKey } = require('../config/env');
 const { timingSafeEqualStr } = require('../security/crypto');
 const { hasPermission, hasAnyRole, normalizeRole } = require('../security/rbac');
 const { parseCookies, verifySessionToken, isTokenRevoked } = require('../security/secrets');

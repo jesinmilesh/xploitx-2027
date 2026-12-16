@@ -5,7 +5,6 @@ const path = require('path');
 const PDFDocument = require('pdfkit');
 const QRCode = require('qrcode');
 const { PNG } = require('pngjs');
-const { getAppUrl } = require('../config/env');
 const { isDbMongo, getSqliteDb } = require('../config/database');
 const { Member, OdLetter } = require('../models/mongooseModels');
 const { buildOdVerificationHash } = require('../security/crypto');
@@ -141,9 +140,6 @@ async function generateODPdfInternal(teamObj, options = {}) {
             const parsedDate = new Date(issueDateRaw);
             const d = !isNaN(parsedDate.getTime()) ? parsedDate : new Date();
             const formattedDate = `${pad(d.getDate())}-${pad(d.getMonth() + 1)}-${d.getFullYear()}`;
-            const refId = (options && options.referenceId)
-                ? options.referenceId
-                : `XCTF-27-OD-${String(teamObj.team_id || '0001').replace(/^XCTF-(?:26|27)-/i, '')}`;
 
             if (xploitxLogoPath) {
                 try {

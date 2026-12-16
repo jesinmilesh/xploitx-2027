@@ -1,20 +1,18 @@
 'use strict';
 
-const crypto = require('crypto');
 const { isEmailConfigured } = require('../config/env');
 const { isDbMongo, getSqliteDb } = require('../config/database');
 const { COOKIE_NAMES, PAYMENT_STATUS, ROLES, TEAM_LIMITS } = require('../../../shared/constants');
 const { encryptMessagePayload, decryptMessagePayload } = require('../security/crypto');
-const { escapeRegex } = require('../security/sanitize');
 const { getCookieOptions, revokeSessionToken, signSessionToken } = require('../security/secrets');
 const { issueCsrfToken, CSRF_COOKIE_NAME } = require('../security/csrf/csrfProtection');
 const { sendEmailOtpChallenge, verifyEmailOtp } = require('../services/otpService');
 const { findTeamById, getTeamMembers, mapMongoDoc, models } = require('../services/dataAccess');
 const { generateQrWithLogo } = require('../services/odService');
 const { portalLoginSchema, changeRequestSchema, teamMessageSchema } = require('../validators/schemas');
-const { logActivity, sendTeamNotification } = require('../utils/logger');
+const { logActivity } = require('../utils/logger');
 const { extractClientIp } = require('../middleware/rateLimiters');
-const { isValidEmail, isValidPhone, normalizePhoneDigits, safeHumanName } = require('../../../shared/validators');
+const { isValidEmail, isValidPhone, safeHumanName } = require('../../../shared/validators');
 
 async function requestPortalOtp(req, res) {
     if (!isDbMongo() && !getSqliteDb()) return res.status(503).json({ error: 'Database unavailable.' });
