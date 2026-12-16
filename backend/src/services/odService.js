@@ -222,7 +222,7 @@ async function generateODPdfInternal(teamObj, options = {}) {
                     m.name || '',
                     m.register_no || m.id_no || '',
                     m.college || teamObj.college || (members[0] && members[0].college) || '',
-                    m.department || '',
+                    '',
                     m.year || ''
                 ];
 

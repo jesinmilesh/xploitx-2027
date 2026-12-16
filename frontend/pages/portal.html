@@ -3349,7 +3349,7 @@
         const roleLabel = (String(m.role || '').toUpperCase() === 'LEADER' || idx === 0) ? 'Team Leader' : 'Team Member';
         const regNo = escapeHtml(m.register_no || m.id_no || '');
         const college = escapeHtml(m.college || team.college || 'Prathyusha Engineering College');
-        const dept = escapeHtml(m.department || '');
+        const dept = '';
         const yr = escapeHtml(m.year || '');
         return `
           <tr>
