@@ -637,7 +637,7 @@
         bgAudio = new window.Audio();
         bgAudio.preload = saveDataMode ? 'none' : 'metadata';
         bgAudio.loop = true;
-        bgAudio.volume = 0.34;
+        bgAudio.volume = 0.85;
         bgAudio.src = BG_SRC;
         bgAudio.addEventListener('playing', function () {
           bgStarted = true;
@@ -646,6 +646,7 @@
         bgAudio = null;
       }
     }
+    if (bgAudio) bgAudio.volume = 0.85;
     if (bgAudio && !document.hidden && bgAudio.paused) {
       safePlayElement(bgAudio);
     }
@@ -656,7 +657,7 @@
       try {
         gunshotBaseEl = new window.Audio(GUNSHOT_SRC);
         gunshotBaseEl.preload = saveDataMode ? 'none' : 'auto';
-        gunshotBaseEl.volume = 0.62;
+        gunshotBaseEl.volume = 0.78;
       } catch (_) {}
     }
   }
@@ -706,7 +707,7 @@
       if (audioCtx && audioCtx.state === 'running' && gunshotBuffer) {
         var src = audioCtx.createBufferSource();
         var gain = audioCtx.createGain();
-        gain.gain.value = 0.62;
+        gain.gain.value = 0.78;
         src.buffer = gunshotBuffer;
         src.connect(gain);
         gain.connect(audioCtx.destination);
@@ -720,7 +721,7 @@
     if (gunshotBaseEl) {
       try {
         var shotClone = gunshotBaseEl.cloneNode();
-        shotClone.volume = 0.62;
+        shotClone.volume = 0.78;
         safePlayElement(shotClone);
       } catch (_) {
         try { gunshotBaseEl.currentTime = 0; } catch (__) {}
@@ -736,8 +737,8 @@
     ensureGunshotBuffer();
   }
 
-  // Seamless first-interaction unlock on any user gesture (avoids downloading 170+ KiB audio during initial page load)
-  ['pointerdown', 'touchstart', 'keydown', 'click'].forEach(function (evtName) {
+  // Seamless first-interaction unlock on any user gesture (avoids downloading audio during initial page load)
+  ['pointerdown', 'mousedown', 'touchstart', 'keydown', 'click'].forEach(function (evtName) {
     document.addEventListener(evtName, function () {
       if (!bgStarted || (bgAudio && bgAudio.paused && !document.hidden) || !userInteracted) {
         unlockAudioTracks();
