@@ -48,11 +48,18 @@ module.exports = async function runHomepageSpec({ page, baseUrl, results }) {
     ];
     for (const sel of regSelectors) {
         await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
+        if (sel === '#floating-reg-btn') {
+            await page.evaluate(() => window.scrollTo(0, 1400));
+            await page.waitForFunction(() => {
+                const btn = document.getElementById('floating-reg-btn');
+                return btn && !btn.classList.contains('wz-hero-dock-hidden');
+            }, { timeout: 5000 });
+        }
         await page.click(sel);
         await page.waitForURL('**/register.html', { timeout: 5000 });
         assert.ok(page.url().endsWith('/register.html'), `Expected ${sel} to navigate to /register.html, got ${page.url()}`);
         await page.reload({ waitUntil: 'domcontentloaded' });
-        assert.match(await page.locator('h1.reg-hero-title').innerText(), /CHOOSE YOUR COMPETITION TRACK/i);
+        assert.match(await page.locator('h1.reg-hero-title').innerText(), /CHOOSE YOUR COMPETITION TRACK|ENLISTMENT TERMINAL\s*\/\/\s*SELECT TRACK/i);
     }
     results.push({ id: 'HOM-04', page: 'index.html', element: 'All Register buttons & Portal footer link', scenario: 'All homepage Register CTAs navigate to /register.html, survive reload & footer routes to /portal.html', status: 'PASS' });
 };
