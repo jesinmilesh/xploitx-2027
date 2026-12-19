@@ -32,9 +32,12 @@ const uploadController = require('../controllers/uploadController');
 const upload = createProofUploader();
 const FRONTEND_DIR = path.resolve(__dirname, '../../../frontend');
 
-function sendPageFile(res, relPath) {
+function sendPageFile(res, relPath, { cachePublic = false } = {}) {
     const target = path.join(FRONTEND_DIR, relPath);
     if (fs.existsSync(target)) {
+        if (cachePublic) {
+            res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
+        }
         return res.sendFile(target);
     }
     return res.status(404).send('Page not found.');
@@ -46,7 +49,7 @@ function createRouter() {
     // ==========================================
     // FRONTEND CLEAN URLS & DOCUMENT VERIFICATION
     // ==========================================
-    router.get(['/', '/index', '/index.html', '/home'], (req, res) => sendPageFile(res, 'index.html'));
+    router.get(['/', '/index', '/index.html', '/home'], (req, res) => sendPageFile(res, 'index.html', { cachePublic: true }));
     router.get(['/robots.txt'], (req, res) => {
         res.setHeader('Cache-Control', 'public, max-age=86400');
         return sendPageFile(res, 'robots.txt');
@@ -73,7 +76,8 @@ function createRouter() {
         [['/sponsor', '/sponsor.html', '/sponsors', '/sponsors.html'], 'pages/sponsor.html']
     ];
     for (const [routes, relPath] of pageMappings) {
-        router.get(routes, (req, res) => sendPageFile(res, relPath));
+        const isStaticInfoPage = !relPath.includes('portal') && !relPath.includes('register');
+        router.get(routes, (req, res) => sendPageFile(res, relPath, { cachePublic: isStaticInfoPage }));
     }
 
     // Public OD verification view (QR scan target)
