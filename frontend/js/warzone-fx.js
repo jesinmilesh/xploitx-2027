@@ -121,10 +121,8 @@
     reticle.setAttribute('aria-hidden', 'true');
     reticle.innerHTML =
       '<svg class="wz-aim-scope" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-        '<circle class="wz-scope-ring" cx="18" cy="18" r="11.5" stroke="rgba(230, 189, 106, 0.85)" stroke-width="1.2" stroke-dasharray="5 3"/>' +
-        '<circle cx="18" cy="18" r="5.5" stroke="rgba(230, 189, 106, 0.35)" stroke-width="0.8"/>' +
-        '<path class="wz-scope-ring" d="M18 1.5v7M18 27.5v7M1.5 18h7M27.5 18h7" stroke="rgba(248, 250, 252, 0.92)" stroke-width="1.4" stroke-linecap="round"/>' +
-        '<circle class="wz-scope-dot" cx="18" cy="18" r="2.1" fill="#F6E3AA"/>' +
+        '<circle class="wz-scope-ring" cx="18" cy="18" r="13.5" stroke="rgba(230, 189, 106, 0.85)" stroke-width="1.2" stroke-dasharray="5 3"/>' +
+        '<path class="wz-scope-ring" d="M18 1v4.5M18 30.5V35M1 18h4.5M30.5 18H35" stroke="rgba(248, 250, 252, 0.9)" stroke-width="1.3" stroke-linecap="round"/>' +
       '</svg>';
     document.body.appendChild(reticle);
 
