@@ -131,32 +131,26 @@
     var rafId = 0;
     var targetX = -100;
     var targetY = -100;
-    var renderX = -100;
-    var renderY = -100;
-    var pointerInitialized = false;
-    var lastFrameAt = 0;
+    var isVisible = false;
     var hoveringInteractive = false;
+    var lastHoverState = false;
 
-    function tickPointer(now) {
-      var dt = lastFrameAt ? Math.min(50, now - lastFrameAt) : 16.6;
-      lastFrameAt = now;
-      // Frame-rate independent smooth exponential interpolation (~0.52 per 16ms)
-      var alpha = 1 - Math.pow(0.015, dt / 16.67);
-      renderX += (targetX - renderX) * alpha;
-      renderY += (targetY - renderY) * alpha;
+    function applyReticlePosition() {
+      rafId = 0;
+      reticle.style.transform = 'translate3d(' + (targetX - 18).toFixed(1) + 'px,' + (targetY - 18).toFixed(1) + 'px,0)';
+      if (!isVisible) {
+        isVisible = true;
+        reticle.style.opacity = '1';
+      }
+      if (hoveringInteractive !== lastHoverState) {
+        lastHoverState = hoveringInteractive;
+        reticle.classList.toggle('is-active', hoveringInteractive);
+      }
+    }
 
-      reticle.style.transform = 'translate3d(' + (renderX - 18).toFixed(2) + 'px,' + (renderY - 18).toFixed(2) + 'px,0)';
-      reticle.classList.toggle('is-active', hoveringInteractive);
-      reticle.style.opacity = '1';
-
-      if (Math.abs(targetX - renderX) > 0.12 || Math.abs(targetY - renderY) > 0.12) {
-        rafId = window.requestAnimationFrame(tickPointer);
-      } else {
-        renderX = targetX;
-        renderY = targetY;
-        reticle.style.transform = 'translate3d(' + (renderX - 18).toFixed(2) + 'px,' + (renderY - 18).toFixed(2) + 'px,0)';
-        rafId = 0;
-        lastFrameAt = 0;
+    function scheduleReticleFrame() {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(applyReticlePosition);
       }
     }
 
@@ -167,16 +161,8 @@
       }
       targetX = e.clientX;
       targetY = e.clientY;
-      if (!pointerInitialized) {
-        renderX = targetX;
-        renderY = targetY;
-        pointerInitialized = true;
-      }
       hoveringInteractive = !!(e.target && e.target.closest && e.target.closest('a, button, .tilt-card, .swiss-track-card, input, select, summary'));
-      if (!rafId) {
-        lastFrameAt = performance.now();
-        rafId = window.requestAnimationFrame(tickPointer);
-      }
+      scheduleReticleFrame();
     }
 
     window.addEventListener('pointermove', onPointerInput, { passive: true });
@@ -185,10 +171,12 @@
         if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
         targetX = e.clientX;
         targetY = e.clientY;
+        scheduleReticleFrame();
       }, { passive: true });
     }
 
     document.addEventListener('mouseleave', function () {
+      isVisible = false;
       reticle.style.opacity = '0';
       if (rafId) {
         window.cancelAnimationFrame(rafId);
@@ -196,6 +184,7 @@
       }
     });
     window.addEventListener('touchstart', function () {
+      isVisible = false;
       document.body.classList.remove('wz-aim-active');
       reticle.style.opacity = '0';
     }, { passive: true });
