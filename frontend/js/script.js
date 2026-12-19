@@ -31,7 +31,6 @@ document.addEventListener('DOMContentLoaded', () => {
     init3DTiltCards();
     initLogoIntroTriggers();
     initMobileSectionMarquees();
-    initVisitorCounter();
 });
 
 
@@ -2030,9 +2029,15 @@ function initXploitxMotionSuite() {
     init3DProfileCards();
     const runMotion = () => {
         if ('requestIdleCallback' in window) {
-            requestIdleCallback(() => initScrollMotionGraphics(), { timeout: 2000 });
+            requestIdleCallback(() => {
+                initVisitorCounter();
+                initScrollMotionGraphics();
+            }, { timeout: 2000 });
         } else {
-            setTimeout(() => initScrollMotionGraphics(), 120);
+            setTimeout(() => {
+                initVisitorCounter();
+                initScrollMotionGraphics();
+            }, 120);
         }
     };
     if (document.readyState === 'complete') {
