@@ -34,8 +34,8 @@
   --wz-hairline-brass: rgba(212, 168, 83, 0.28);
   --wz-mx: 50%;
   --wz-my: 35%;
-  --wz-font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-  --wz-font-military: 'Space Grotesk', 'Chakra Petch', system-ui, sans-serif;
+  --wz-font-display: 'Space Grotesk', 'Space Grotesk Fallback', 'Inter', system-ui, sans-serif;
+  --wz-font-military: 'Space Grotesk', 'Space Grotesk Fallback', 'Chakra Petch', system-ui, sans-serif;
   --wz-font-mono: 'JetBrains Mono', monospace;
   /* Legacy page token overrides */
   --rb-dark-green: #0E1115;
@@ -1133,7 +1133,7 @@ div[id].wz-anchor {
 }
 
 .wz-eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
-.wz-eq-bars span { width: 2px; height: 4px; background: var(--wz-brass); border-radius: 1px; }
+.wz-eq-bars span { width: 2px; height: 11px; background: var(--wz-brass); border-radius: 1px; transform-origin: bottom; will-change: transform, opacity; }
 @media (prefers-reduced-motion: no-preference) {
   .wz-eq-bars span:nth-child(1) { animation: wzEq 1s ease-in-out infinite alternate; }
   .wz-eq-bars span:nth-child(2) { animation: wzEq 0.7s 0.2s ease-in-out infinite alternate; }
@@ -1141,8 +1141,8 @@ div[id].wz-anchor {
   .wz-eq-bars span:nth-child(4) { animation: wzEq 0.6s 0.1s ease-in-out infinite alternate; }
 }
 @keyframes wzEq {
-  from { height: 3px; opacity: 0.45; }
-  to { height: 11px; opacity: 0.95; }
+  from { transform: scaleY(0.28); opacity: 0.45; }
+  to { transform: scaleY(1); opacity: 0.95; }
 }
 
 /* ==========================================================================
