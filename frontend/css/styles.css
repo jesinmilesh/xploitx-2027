@@ -642,7 +642,7 @@ section {
 .college-header-wrapper {
     width: 100%;
     background: linear-gradient(180deg, rgba(3, 5, 14, 0.72) 0%, rgba(3, 5, 14, 0.90) 100%),
-                url('/assets/brand/doomsday-bg.jpg') center 22% / cover no-repeat;
+                url('/assets/brand/warzone_hero_bg.webp') center 22% / cover no-repeat;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     padding: 16px 0 0 0;
     text-align: center;
@@ -847,7 +847,7 @@ section {
     z-index: 1000;
     padding: 10px 0;
     background: linear-gradient(180deg, rgba(3, 5, 14, 0.96) 0%, rgba(6, 12, 28, 0.94) 100%),
-                url('/assets/brand/doomsday-bg.jpg') center 40% / cover no-repeat !important;
+                url('/assets/brand/warzone_hero_bg.webp') center 40% / cover no-repeat !important;
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);

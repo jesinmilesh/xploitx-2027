@@ -736,33 +736,7 @@
     ensureGunshotBuffer();
   }
 
-  // Defer audio preloading until initial page render/load finishes so low networks stay instant
-  function schedulePostLoadAudio() {
-    var kick = function () {
-      if (!saveDataMode) {
-        ensureGunshotBase();
-        ensureBackgroundAudio();
-      }
-    };
-    if (document.readyState === 'complete') {
-      if (typeof window.requestIdleCallback === 'function') {
-        window.requestIdleCallback(kick, { timeout: 1500 });
-      } else {
-        window.setTimeout(kick, 450);
-      }
-    } else {
-      window.addEventListener('load', function () {
-        if (typeof window.requestIdleCallback === 'function') {
-          window.requestIdleCallback(kick, { timeout: 1500 });
-        } else {
-          window.setTimeout(kick, 450);
-        }
-      }, { once: true });
-    }
-  }
-  schedulePostLoadAudio();
-
-  // Seamless first-interaction unlock on any user gesture
+  // Seamless first-interaction unlock on any user gesture (avoids downloading 170+ KiB audio during initial page load)
   ['pointerdown', 'touchstart', 'keydown', 'click'].forEach(function (evtName) {
     document.addEventListener(evtName, function () {
       if (!bgStarted || (bgAudio && bgAudio.paused && !document.hidden) || !userInteracted) {

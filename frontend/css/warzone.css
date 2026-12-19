@@ -1167,13 +1167,13 @@ div[id].wz-anchor {
   height: 100%;
   object-fit: cover;
   object-position: center 40%;
-  opacity: 0.8;
-  filter: saturate(0.85) contrast(1.06);
+  opacity: 0.92;
+  filter: saturate(0.95) contrast(1.06);
 }
 .wz-theater-banner-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(7, 8, 10, 0.96) 0%, rgba(13, 16, 20, 0.84) 50%, rgba(7, 8, 10, 0.28) 100%);
+  background: linear-gradient(90deg, rgba(7, 8, 10, 0.62) 0%, rgba(13, 16, 20, 0.46) 50%, rgba(7, 8, 10, 0.2) 100%);
 }
 .wz-theater-banner-content {
   position: relative;
@@ -1631,7 +1631,10 @@ input:focus, select:focus, textarea:focus {
 .swiss-footer h3, .swiss-footer h4, .swiss-footer-title { color: var(--wz-brass) !important; font-family: var(--wz-font-display) !important; }
 .swiss-footer a { color: var(--wz-text-2) !important; }
 .swiss-footer a:hover { color: var(--wz-brass-bright) !important; }
-.swiss-footer-bottom, .swiss-footer-bottom span { color: var(--wz-text-2) !important; }
+.swiss-footer-bottom, .swiss-footer-bottom span, .swiss-footer-tagline { color: var(--wz-text-2) !important; }
+@media (min-width: 768px) {
+  .swiss-college-details { min-height: 76px; font-family: var(--wz-font-display); }
+}
 .swiss-social-icons a {
   background: var(--wz-graphite) !important;
   color: var(--wz-text-2) !important;
