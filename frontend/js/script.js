@@ -1913,7 +1913,28 @@ function initThreeMotionBackdrop() {
     } catch (e) {}
 }
 
-function initScrollMotionGraphics() {
+function loadExternalScript(src) {
+    return new Promise((resolve, reject) => {
+        const existing = document.querySelector(`script[src="${src}"]`);
+        if (existing) {
+            if (existing.dataset.loaded === '1') return resolve();
+            existing.addEventListener('load', () => resolve(), { once: true });
+            existing.addEventListener('error', reject, { once: true });
+            return;
+        }
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        s.onload = () => {
+            s.dataset.loaded = '1';
+            resolve();
+        };
+        s.onerror = reject;
+        document.head.appendChild(s);
+    });
+}
+
+async function initScrollMotionGraphics() {
     if (isLowBandwidthOrReducedMotion()) return;
     if (window.innerWidth < 1024) return;
 
@@ -1937,6 +1958,17 @@ function initScrollMotionGraphics() {
 
     if (!targets.length) return;
 
+    try {
+        if (typeof gsap === 'undefined') {
+            await loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js');
+        }
+        if (typeof ScrollTrigger === 'undefined') {
+            await loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js');
+        }
+    } catch (_) {
+        return;
+    }
+
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         gsap.registerPlugin(ScrollTrigger);
         targets.forEach((el) => {
@@ -1953,7 +1985,11 @@ function initScrollMotionGraphics() {
                 }
             });
         });
-        window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+        if (document.readyState === 'complete') {
+            ScrollTrigger.refresh();
+        } else {
+            window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+        }
     }
 }
 
