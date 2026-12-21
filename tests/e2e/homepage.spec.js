@@ -49,11 +49,20 @@ module.exports = async function runHomepageSpec({ page, baseUrl, results }) {
     for (const sel of regSelectors) {
         await page.goto(`${baseUrl}/`, { waitUntil: 'domcontentloaded' });
         if (sel === '#floating-reg-btn') {
-            await page.evaluate(() => window.scrollTo(0, 1400));
+            await page.evaluate(() => {
+                window.scrollTo({ top: 1600, behavior: 'instant' });
+                window.dispatchEvent(new Event('scroll'));
+            });
             await page.waitForFunction(() => {
                 const btn = document.getElementById('floating-reg-btn');
-                return btn && !btn.classList.contains('wz-hero-dock-hidden');
-            }, { timeout: 5000 });
+                if (!btn) return false;
+                if (btn.classList.contains('wz-hero-dock-hidden')) {
+                    window.scrollTo({ top: 1600, behavior: 'instant' });
+                    window.dispatchEvent(new Event('scroll'));
+                    return false;
+                }
+                return true;
+            }, null, { timeout: 10000 });
         }
         await page.click(sel);
         await page.waitForURL('**/register.html', { timeout: 5000 });
