@@ -454,8 +454,8 @@
       </div>
 
       <!-- ==================== MOBILE SLIDE-OVER DRAWER ==================== -->
-      <div id="mobile-drawer-overlay" onclick="toggleMobileDrawer(false)" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs transition-opacity duration-300 hidden" aria-hidden="true"></div>
-      <aside id="mobile-drawer-panel" class="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] bg-white shadow-2xl flex flex-col p-5 overflow-y-auto transform -translate-x-full transition-transform duration-300 ease-in-out" aria-label="Mobile Navigation Drawer">
+      <div id="mobile-drawer-overlay" onclick="toggleMobileDrawer(false)" class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs transition-opacity duration-300 hidden lg:hidden" aria-hidden="true"></div>
+      <aside id="mobile-drawer-panel" class="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] bg-white shadow-2xl flex flex-col p-5 overflow-y-auto transform -translate-x-full transition-transform duration-300 ease-in-out hidden lg:hidden" aria-label="Mobile Navigation Drawer">
         
         <!-- Mobile Drawer Header -->
         <div class="flex items-center justify-between pb-4 border-b border-slate-100">
@@ -1070,36 +1070,36 @@
               </a>
             </div>
 
-            <div class="space-y-4 text-xs sm:text-sm text-slate-700">
-              <div class="rounded-xl border border-cyan-200 bg-cyan-50/40 overflow-hidden">
+            <div class="space-y-4 text-xs sm:text-sm">
+              <div class="rounded-xl border border-cyan-500/40 overflow-hidden" style="background:#0F172A;">
                 <div class="bg-cyan-700 text-white font-bold px-4 py-2 text-xs uppercase tracking-wider">DO</div>
-                <ul class="p-4 space-y-1.5 list-disc list-inside text-slate-700">
-                  <li>Play only on the <strong>official platform</strong> and the targets given.</li>
-                  <li>Work only with your <strong>own team (max 4 people)</strong>.</li>
-                  <li>Submit flags <strong>only on the platform</strong>.</li>
-                  <li>Report bugs and problems to the <strong>organizers</strong>.</li>
-                  <li>Be <strong>respectful</strong> to everyone.</li>
+                <ul class="p-4 space-y-1.5 list-disc list-inside" style="color:#E2E8F0;">
+                  <li>Play only on the <strong style="color:#FFFFFF;">official platform</strong> and the targets given.</li>
+                  <li>Work only with your <strong style="color:#FFFFFF;">own team (max 4 people)</strong>.</li>
+                  <li>Submit flags <strong style="color:#FFFFFF;">only on the platform</strong>.</li>
+                  <li>Report bugs and problems to the <strong style="color:#FFFFFF;">organizers</strong>.</li>
+                  <li>Be <strong style="color:#FFFFFF;">respectful</strong> to everyone.</li>
                 </ul>
               </div>
 
-              <div class="rounded-xl border border-rose-200 bg-rose-50/40 overflow-hidden">
+              <div class="rounded-xl border border-rose-500/40 overflow-hidden" style="background:#0F172A;">
                 <div class="bg-rose-700 text-white font-bold px-4 py-2 text-xs uppercase tracking-wider">DON'T</div>
-                <ul class="p-4 space-y-1.5 list-disc list-inside text-slate-700">
-                  <li>Don't share <strong>flags or solutions</strong> with other teams.</li>
-                  <li>Don't attack the <strong>platform, website or other people's devices</strong>.</li>
-                  <li>Don't use <strong>DoS, flooding or heavy brute force</strong>.</li>
-                  <li>Don't use <strong>another team's account</strong>.</li>
-                  <li>Don't cheat. <strong>It means disqualification.</strong></li>
+                <ul class="p-4 space-y-1.5 list-disc list-inside" style="color:#E2E8F0;">
+                  <li>Don't share <strong style="color:#FFFFFF;">flags or solutions</strong> with other teams.</li>
+                  <li>Don't attack the <strong style="color:#FFFFFF;">platform, website or other people's devices</strong>.</li>
+                  <li>Don't use <strong style="color:#FFFFFF;">DoS, flooding or heavy brute force</strong>.</li>
+                  <li>Don't use <strong style="color:#FFFFFF;">another team's account</strong>.</li>
+                  <li>Don't cheat. <strong style="color:#FFFFFF;">It means disqualification.</strong></li>
                 </ul>
               </div>
 
-              <div class="rounded-xl border border-slate-200 bg-slate-50/60 overflow-hidden">
+              <div class="rounded-xl border border-slate-600/60 overflow-hidden" style="background:#0F172A;">
                 <div class="bg-slate-800 text-white font-bold px-4 py-2 text-xs uppercase tracking-wider">ADDITIONAL RULES</div>
-                <ul class="p-4 space-y-1.5 list-disc list-inside text-slate-700">
-                  <li>Judges' decisions are <strong>final</strong>.</li>
-                  <li>Usage of <strong>AI is allowed</strong>, but usage of <strong>MCP servers is not allowed</strong>.</li>
-                  <li>If participants leave halfway in the event, <strong>certificates will not be provided</strong>.</li>
-                  <li>If you face any issues raise complaints to the coordinators <strong>immediately</strong>; complaints raised after the event concludes will not be considered.</li>
+                <ul class="p-4 space-y-1.5 list-disc list-inside" style="color:#E2E8F0;">
+                  <li>Judges' decisions are <strong style="color:#FFFFFF;">final</strong>.</li>
+                  <li>Usage of <strong style="color:#FFFFFF;">AI is allowed</strong>, but usage of <strong style="color:#FFFFFF;">MCP servers is not allowed</strong>.</li>
+                  <li>If participants leave halfway in the event, <strong style="color:#FFFFFF;">certificates will not be provided</strong>.</li>
+                  <li>If you face any issues raise complaints to the coordinators <strong style="color:#FFFFFF;">immediately</strong>; complaints raised after the event concludes will not be considered.</li>
                 </ul>
               </div>
             </div>
@@ -1548,6 +1548,7 @@
       if (!overlay || !panel) return;
       if (open) {
         overlay.classList.remove('hidden');
+        panel.classList.remove('hidden');
         requestAnimationFrame(() => {
           panel.classList.remove('-translate-x-full');
         });
@@ -1556,6 +1557,7 @@
         panel.classList.add('-translate-x-full');
         setTimeout(() => {
           overlay.classList.add('hidden');
+          panel.classList.add('hidden');
         }, 300);
         document.body.style.overflow = '';
       }
@@ -3494,20 +3496,20 @@
         pill.innerHTML = '<i class="fas fa-lock text-rose-600"></i><span>PAYMENT NOT VERIFIED</span>';
 
         container.innerHTML = `
-          <div class="p-6 rounded-2xl bg-amber-50/70 border border-amber-200 text-slate-800 space-y-4">
+          <div class="p-6 rounded-2xl border border-amber-500/40 space-y-4" style="background:#0F172A;">
             <div class="flex items-start gap-3">
-              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(245,158,11,0.16);color:#FBBF24;">
                 <i class="fas fa-lock text-base"></i>
               </div>
               <div class="space-y-1">
-                <h4 class="font-bold text-amber-950 text-sm sm:text-base">Payment is Not Verified</h4>
-                <p class="text-xs text-slate-700 leading-relaxed">
+                <h4 class="font-bold text-sm sm:text-base" style="color:#FBBF24;">Payment is Not Verified</h4>
+                <p class="text-xs leading-relaxed" style="color:#E2E8F0;">
                   Your team's payment is not verified yet. Once your payment is verified by the organizers, the On-Duty (OD) Letter and Print button will be unlocked.
                 </p>
               </div>
             </div>
             <div class="flex items-center justify-end pt-1">
-              <button type="button" id="od-print-btn" disabled class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-200 text-slate-500 font-bold text-xs sm:text-sm cursor-not-allowed opacity-75" title="Locked until payment is verified">
+              <button type="button" id="od-print-btn" disabled class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-600 font-bold text-xs sm:text-sm cursor-not-allowed" style="background:#1E293B;color:#CBD5E1;" title="Locked until payment is verified">
                 <i class="fas fa-lock"></i>
                 <span>Print OD Letter (Locked)</span>
               </button>
