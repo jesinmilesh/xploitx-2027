@@ -810,29 +810,51 @@ function initNavbarScroll() {
     const navLinks = document.querySelectorAll('.nav-link');
     const sections = document.querySelectorAll('section[id]');
 
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 40) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
+    let sectionOffsets = [];
+    const computeSectionOffsets = () => {
+        sectionOffsets = Array.from(sections).map((section) => ({
+            id: section.getAttribute('id'),
+            top: section.offsetTop - 120
+        }));
+    };
+    computeSectionOffsets();
+    window.addEventListener('resize', computeSectionOffsets, { passive: true });
+    window.addEventListener('load', computeSectionOffsets, { once: true });
+
+    let lastScrolled = null;
+    let lastActiveSection = null;
+    let scrollTicking = false;
+
+    const updateNavOnScroll = () => {
+        scrollTicking = false;
+        const y = window.scrollY || 0;
+        const isScrolled = y > 40;
+        if (isScrolled !== lastScrolled) {
+            lastScrolled = isScrolled;
+            navbar.classList.toggle('scrolled', isScrolled);
         }
 
-
         let currentSection = '';
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop - 120;
-            if (window.scrollY >= sectionTop) {
-                currentSection = section.getAttribute('id');
+        for (let i = 0; i < sectionOffsets.length; i++) {
+            if (y >= sectionOffsets[i].top) {
+                currentSection = sectionOffsets[i].id;
             }
-        });
+        }
 
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${currentSection}`) {
-                link.classList.add('active');
-            }
-        });
-    });
+        if (currentSection !== lastActiveSection) {
+            lastActiveSection = currentSection;
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${currentSection}`);
+            });
+        }
+    };
+
+    window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+            scrollTicking = true;
+            window.requestAnimationFrame(updateNavOnScroll);
+        }
+    }, { passive: true });
 }
 
 
@@ -1554,14 +1576,22 @@ function initSwissCyberGlobe() {
     let targetTiltX = 0.22;
     let targetTiltY = -0.65;
 
+    let cachedCanvasRect = canvas.getBoundingClientRect();
+    const refreshCanvasRect = () => {
+        cachedCanvasRect = canvas.getBoundingClientRect();
+    };
+
     canvas.addEventListener('mousedown', (e) => {
         isDragging = true;
+        refreshCanvasRect();
         previousPointer = { x: e.clientX, y: e.clientY };
-    });
+    }, { passive: true });
+
+    canvas.addEventListener('mouseenter', refreshCanvasRect, { passive: true });
 
     window.addEventListener('mouseup', () => {
         isDragging = false;
-    });
+    }, { passive: true });
 
     window.addEventListener('mousemove', (e) => {
         if (isDragging) {
@@ -1571,14 +1601,14 @@ function initSwissCyberGlobe() {
             globeGroup.rotation.y += dragVelocity.x;
             globeGroup.rotation.x += dragVelocity.y;
             previousPointer = { x: e.clientX, y: e.clientY };
-        } else {
-            const rect = canvas.getBoundingClientRect();
+        } else if (isGlobeVisible) {
+            const rect = cachedCanvasRect;
             const x = ((e.clientX - rect.left) / (rect.width || 1)) * 2 - 1;
             const y = -(((e.clientY - rect.top) / (rect.height || 1)) * 2 - 1);
             mouseX = x * 0.35;
             mouseY = y * 0.25;
         }
-    });
+    }, { passive: true });
 
     // Touch controls for mobile
     canvas.addEventListener('touchstart', (e) => {
@@ -1590,7 +1620,7 @@ function initSwissCyberGlobe() {
 
     window.addEventListener('touchend', () => {
         isDragging = false;
-    });
+    }, { passive: true });
 
     window.addEventListener('touchmove', (e) => {
         if (isDragging && e.touches.length === 1) {
@@ -1612,16 +1642,48 @@ function initSwissCyberGlobe() {
             camera.updateProjectionMatrix();
             renderer.setSize(w, h);
         }
+        refreshCanvasRect();
     };
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
 
-    // 10. Animation Loop
+    // 10. Animation Loop (automatically pauses offscreen / background tab)
     let clock = new THREE.Clock();
     let ripplePhase = 0;
+    let isGlobeVisible = true;
+    let isTabVisible = !document.hidden;
+    let globeRafId = 0;
+
+    const scheduleGlobe = () => {
+        if (!globeRafId && isGlobeVisible && isTabVisible) {
+            clock.getDelta();
+            globeRafId = requestAnimationFrame(animate);
+        }
+    };
+
+    document.addEventListener('visibilitychange', () => {
+        isTabVisible = !document.hidden;
+        if (isTabVisible) scheduleGlobe();
+    });
+
+    if ('IntersectionObserver' in window && container) {
+        try {
+            const globeIo = new IntersectionObserver((entries) => {
+                for (let i = 0; i < entries.length; i++) {
+                    isGlobeVisible = entries[i].isIntersecting;
+                    if (isGlobeVisible) {
+                        refreshCanvasRect();
+                        scheduleGlobe();
+                    }
+                }
+            }, { threshold: 0.01 });
+            globeIo.observe(container);
+        } catch (_) {}
+    }
 
     const animate = () => {
-        requestAnimationFrame(animate);
-        const delta = clock.getDelta();
+        globeRafId = 0;
+        if (!isGlobeVisible || !isTabVisible) return;
+        const delta = Math.min(0.05, clock.getDelta());
         const time = clock.getElapsedTime();
 
         if (!isDragging) {
@@ -1660,9 +1722,10 @@ function initSwissCyberGlobe() {
         camera.lookAt(0, 0, 0);
 
         renderer.render(scene, camera);
+        scheduleGlobe();
     };
 
-    animate();
+    scheduleGlobe();
 }
 
 /**
@@ -1694,19 +1757,42 @@ function init3DTiltCards() {
     cards.forEach((card) => {
         if (card.dataset.tiltInitialized) return;
         card.dataset.tiltInitialized = 'true';
+        let cachedRect = null;
+        let tiltRaf = 0;
+        let lastClientX = 0;
+        let lastClientY = 0;
+
+        card.addEventListener('mouseenter', () => {
+            cachedRect = card.getBoundingClientRect();
+        }, { passive: true });
+
         card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-            const rotateX = ((y - centerY) / centerY) * -7;
-            const rotateY = ((x - centerX) / centerX) * 7;
-            card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-        });
+            lastClientX = e.clientX;
+            lastClientY = e.clientY;
+            if (!cachedRect) cachedRect = card.getBoundingClientRect();
+            if (!tiltRaf) {
+                tiltRaf = window.requestAnimationFrame(() => {
+                    tiltRaf = 0;
+                    if (!cachedRect) return;
+                    const x = lastClientX - cachedRect.left;
+                    const y = lastClientY - cachedRect.top;
+                    const centerX = cachedRect.width / 2 || 1;
+                    const centerY = cachedRect.height / 2 || 1;
+                    const rotateX = ((y - centerY) / centerY) * -7;
+                    const rotateY = ((x - centerX) / centerX) * 7;
+                    card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+                });
+            }
+        }, { passive: true });
+
         card.addEventListener('mouseleave', () => {
+            cachedRect = null;
+            if (tiltRaf) {
+                window.cancelAnimationFrame(tiltRaf);
+                tiltRaf = 0;
+            }
             card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-        });
+        }, { passive: true });
     });
 }
 
@@ -2010,16 +2096,36 @@ function init3DProfileCards() {
             }
         });
 
-        if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        if (window.matchMedia && !(window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(hover: none)').matches)) {
+            let cachedRect = null;
+            let flipTiltRaf = 0;
+            let lastX = 0;
+            let lastY = 0;
+            card.addEventListener('mouseenter', () => {
+                cachedRect = card.getBoundingClientRect();
+            }, { passive: true });
             card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const rx = (((e.clientY - rect.top) / rect.height) - 0.5) * -12;
-                const ry = (((e.clientX - rect.left) / rect.width) - 0.5) * 12;
-                card.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
-            });
+                lastX = e.clientX;
+                lastY = e.clientY;
+                if (!cachedRect) cachedRect = card.getBoundingClientRect();
+                if (!flipTiltRaf) {
+                    flipTiltRaf = window.requestAnimationFrame(() => {
+                        flipTiltRaf = 0;
+                        if (!cachedRect) return;
+                        const rx = (((lastY - cachedRect.top) / (cachedRect.height || 1)) - 0.5) * -12;
+                        const ry = (((lastX - cachedRect.left) / (cachedRect.width || 1)) - 0.5) * 12;
+                        card.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+                    });
+                }
+            }, { passive: true });
             card.addEventListener('mouseleave', () => {
+                cachedRect = null;
+                if (flipTiltRaf) {
+                    window.cancelAnimationFrame(flipTiltRaf);
+                    flipTiltRaf = 0;
+                }
                 card.style.transform = '';
-            });
+            }, { passive: true });
         }
     });
 }

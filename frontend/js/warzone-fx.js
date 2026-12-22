@@ -84,20 +84,51 @@
   var bgImgEl = document.getElementById('wz-theater-img');
   var floatingRegBtn = document.getElementById('floating-reg-btn');
   var heroHomeEl = document.getElementById('home');
+  var cachedMaxScroll = 0;
+  var lastScrollPct = -1;
+  var lastParallaxShift = -1;
   var scrollTick = false;
-  function updateScrollBar() {
+
+  function refreshScrollMetrics() {
     var doc = document.documentElement;
-    var max = doc.scrollHeight - window.innerHeight;
-    var y = window.scrollY;
-    var pct = max > 0 ? Math.min(100, Math.max(0, (y / max) * 100)) : 0;
-    bar.style.transform = 'scaleX(' + (pct / 100).toFixed(4) + ')';
-    if (bgImgEl && !reducedMotion && isDesktop) {
-      var shift = Math.min(36, y * 0.035);
-      bgImgEl.style.transform = 'scale(1.06) translate3d(0,' + (-shift).toFixed(1) + 'px,0)';
+    cachedMaxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+  }
+  refreshScrollMetrics();
+  window.addEventListener('resize', refreshScrollMetrics, { passive: true });
+  window.addEventListener('load', refreshScrollMetrics, { once: true });
+  if ('ResizeObserver' in window && document.documentElement) {
+    try {
+      new ResizeObserver(refreshScrollMetrics).observe(document.documentElement);
+    } catch (_) {}
+  }
+
+  if (floatingRegBtn && heroHomeEl) {
+    if ('IntersectionObserver' in window) {
+      var heroDockIo = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          floatingRegBtn.classList.toggle('wz-hero-dock-hidden', entries[i].isIntersecting);
+        }
+      }, { rootMargin: '-180px 0px 0px 0px', threshold: 0 });
+      heroDockIo.observe(heroHomeEl);
+    } else {
+      floatingRegBtn.classList.toggle('wz-hero-dock-hidden', heroHomeEl.getBoundingClientRect().bottom > 180);
     }
-    if (floatingRegBtn && heroHomeEl) {
-      var heroRect = heroHomeEl.getBoundingClientRect();
-      floatingRegBtn.classList.toggle('wz-hero-dock-hidden', heroRect.bottom > 180);
+  }
+
+  function updateScrollBar() {
+    var y = window.scrollY || 0;
+    var pct = cachedMaxScroll > 0 ? Math.min(100, Math.max(0, (y / cachedMaxScroll) * 100)) : 0;
+    var pctRounded = Math.round(pct * 200) / 200;
+    if (pctRounded !== lastScrollPct) {
+      lastScrollPct = pctRounded;
+      bar.style.transform = 'scaleX(' + (pct / 100).toFixed(4) + ')';
+    }
+    if (bgImgEl && !reducedMotion && isDesktop) {
+      var shift = Math.min(36, Math.round(y * 0.035 * 10) / 10);
+      if (shift !== lastParallaxShift) {
+        lastParallaxShift = shift;
+        bgImgEl.style.transform = 'scale(1.06) translate3d(0,' + (-shift).toFixed(1) + 'px,0)';
+      }
     }
     scrollTick = false;
   }
@@ -129,20 +160,24 @@
     var rafId = 0;
     var targetX = -100;
     var targetY = -100;
-    var isVisible = false;
-    var hoveringInteractive = false;
+    var reticleVisible = false;
+    var aimActiveAdded = false;
+    var lastPointerTarget = null;
     var lastHoverState = false;
 
     function applyReticlePosition() {
       rafId = 0;
       reticle.style.transform = 'translate3d(' + (targetX - 18).toFixed(1) + 'px,' + (targetY - 18).toFixed(1) + 'px,0)';
-      if (!isVisible) {
-        isVisible = true;
+      if (!reticleVisible) {
+        reticleVisible = true;
         reticle.style.opacity = '1';
       }
-      if (hoveringInteractive !== lastHoverState) {
-        lastHoverState = hoveringInteractive;
-        reticle.classList.toggle('is-active', hoveringInteractive);
+      if (lastPointerTarget && typeof lastPointerTarget.closest === 'function') {
+        var hoveringInteractive = !!lastPointerTarget.closest('a, button, .tilt-card, .swiss-track-card, input, select, summary');
+        if (hoveringInteractive !== lastHoverState) {
+          lastHoverState = hoveringInteractive;
+          reticle.classList.toggle('is-active', hoveringInteractive);
+        }
       }
     }
 
@@ -154,12 +189,13 @@
 
     function onPointerInput(e) {
       if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
-      if (!document.body.classList.contains('wz-aim-active')) {
+      if (!aimActiveAdded) {
+        aimActiveAdded = true;
         document.body.classList.add('wz-aim-active');
       }
       targetX = e.clientX;
       targetY = e.clientY;
-      hoveringInteractive = !!(e.target && e.target.closest && e.target.closest('a, button, .tilt-card, .swiss-track-card, input, select, summary'));
+      lastPointerTarget = e.target;
       scheduleReticleFrame();
     }
 
@@ -174,7 +210,7 @@
     }
 
     document.addEventListener('mouseleave', function () {
-      isVisible = false;
+      reticleVisible = false;
       reticle.style.opacity = '0';
       if (rafId) {
         window.cancelAnimationFrame(rafId);
@@ -182,10 +218,28 @@
       }
     });
     window.addEventListener('touchstart', function () {
-      isVisible = false;
+      reticleVisible = false;
+      aimActiveAdded = false;
       document.body.classList.remove('wz-aim-active');
       reticle.style.opacity = '0';
     }, { passive: true });
+  }
+
+  function makeRadialSprite(size, stops) {
+    var sc = document.createElement('canvas');
+    sc.width = size;
+    sc.height = size;
+    var sctx = sc.getContext('2d');
+    if (sctx) {
+      var half = size * 0.5;
+      var rg = sctx.createRadialGradient(half, half, 0, half, half, half);
+      for (var i = 0; i < stops.length; i++) {
+        rg.addColorStop(stops[i][0], stops[i][1]);
+      }
+      sctx.fillStyle = rg;
+      sctx.fillRect(0, 0, size, size);
+    }
+    return sc;
   }
 
   // Dedicated Overlay Click Muzzle-Smoke & Gunpowder Flash Engine (Above all content)
@@ -207,6 +261,17 @@
       resizeFx();
       window.addEventListener('resize', resizeFx, { passive: true });
 
+      var flashSprite = makeRadialSprite(64, [
+        [0, 'rgba(255, 244, 214, 1)'],
+        [0.45, 'rgba(230, 148, 56, 0.6)'],
+        [1, 'rgba(230, 148, 56, 0)']
+      ]);
+      var smokeSprites = [
+        makeRadialSprite(128, [[0, 'rgba(220, 224, 230, 1)'], [0.32, 'rgba(220, 224, 230, 0.62)'], [0.68, 'rgba(220, 224, 230, 0.2)'], [1, 'rgba(220, 224, 230, 0)']]),
+        makeRadialSprite(128, [[0, 'rgba(176, 186, 198, 1)'], [0.32, 'rgba(176, 186, 198, 0.62)'], [0.68, 'rgba(176, 186, 198, 0.2)'], [1, 'rgba(176, 186, 198, 0)']]),
+        makeRadialSprite(128, [[0, 'rgba(132, 144, 158, 1)'], [0.32, 'rgba(132, 144, 158, 0.62)'], [0.68, 'rgba(132, 144, 158, 0.2)'], [1, 'rgba(132, 144, 158, 0)']])
+      ];
+
       var smokePuffs = [];
       var muzzleFlashes = [];
       var corditeSparks = [];
@@ -225,30 +290,24 @@
             clickRings.splice(r, 1);
             continue;
           }
-          fctx.strokeStyle = 'rgba(238, 213, 139, ' + cr.alpha + ')';
+          fctx.strokeStyle = 'rgba(238, 213, 139, ' + cr.alpha.toFixed(3) + ')';
           fctx.lineWidth = 1.25;
           fctx.beginPath();
           fctx.arc(cr.x, cr.y, cr.r, 0, Math.PI * 2);
           fctx.stroke();
         }
 
-        // Brief incandescent muzzle flash flare
+        // Brief incandescent muzzle flash flare (sprite blit, zero per-frame gradient)
         for (var m = muzzleFlashes.length - 1; m >= 0; m--) {
           var mf = muzzleFlashes[m];
-          var mg = fctx.createRadialGradient(mf.x, mf.y, 1, mf.x, mf.y, mf.r);
-          mg.addColorStop(0, 'rgba(255, 244, 214, ' + mf.alpha + ')');
-          mg.addColorStop(0.45, 'rgba(230, 148, 56, ' + (mf.alpha * 0.6) + ')');
-          mg.addColorStop(1, 'rgba(230, 148, 56, 0)');
-          fctx.fillStyle = mg;
-          fctx.beginPath();
-          fctx.arc(mf.x, mf.y, mf.r, 0, Math.PI * 2);
-          fctx.fill();
+          fctx.globalAlpha = mf.alpha;
+          fctx.drawImage(flashSprite, mf.x - mf.r, mf.y - mf.r, mf.r * 2, mf.r * 2);
           mf.r += 2.6;
           mf.alpha *= 0.72;
           if (mf.alpha < 0.02) muzzleFlashes.splice(m, 1);
         }
 
-        // Realistic curling rising steam / chamber vapor plumes
+        // Realistic curling rising steam / chamber vapor plumes (pre-rendered sprites)
         for (var s = smokePuffs.length - 1; s >= 0; s--) {
           var sm = smokePuffs[s];
           sm.age += 1;
@@ -257,13 +316,11 @@
             smokePuffs.splice(s, 1);
             continue;
           }
-          // Smooth bell curve: crisp bloom-in then slow airy fade
           var fadeIn = Math.min(1, sm.age / 7);
           var fadeOut = Math.pow(1 - t, 1.85);
           var a = sm.peakAlpha * fadeIn * fadeOut;
           if (a <= 0.004) continue;
 
-          // Sinuous turbulent upward thermal curl + crosswind drift
           sm.vx *= 0.97;
           sm.vy = sm.vy * 0.985 - 0.024;
           sm.x += sm.vx + Math.sin(sm.age * sm.freq + sm.phase) * sm.curl;
@@ -272,20 +329,14 @@
           sm.r = sm.startR + (sm.maxR - sm.startR) * Math.pow(t, 0.58);
 
           fctx.save();
+          fctx.globalAlpha = a;
           fctx.translate(sm.x, sm.y);
           fctx.rotate(sm.rot);
           fctx.scale(sm.stretchX, sm.stretchY);
-          var sg = fctx.createRadialGradient(0, 0, 0, 0, 0, sm.r);
-          sg.addColorStop(0, 'rgba(' + sm.rgb + ', ' + a.toFixed(3) + ')');
-          sg.addColorStop(0.32, 'rgba(' + sm.rgb + ', ' + (a * 0.62).toFixed(3) + ')');
-          sg.addColorStop(0.68, 'rgba(' + sm.rgb + ', ' + (a * 0.2).toFixed(3) + ')');
-          sg.addColorStop(1, 'rgba(' + sm.rgb + ', 0)');
-          fctx.fillStyle = sg;
-          fctx.beginPath();
-          fctx.arc(0, 0, sm.r, 0, Math.PI * 2);
-          fctx.fill();
+          fctx.drawImage(sm.sprite, -sm.r, -sm.r, sm.r * 2, sm.r * 2);
           fctx.restore();
         }
+        fctx.globalAlpha = 1;
 
         // Fast cordite embers / sparks
         for (var k = corditeSparks.length - 1; k >= 0; k--) {
@@ -299,7 +350,7 @@
             corditeSparks.splice(k, 1);
             continue;
           }
-          fctx.fillStyle = 'rgba(255, 212, 128, ' + sp.life + ')';
+          fctx.fillStyle = 'rgba(255, 212, 128, ' + sp.life.toFixed(3) + ')';
           fctx.beginPath();
           fctx.arc(sp.x, sp.y, 1.4, 0, Math.PI * 2);
           fctx.fill();
@@ -314,12 +365,12 @@
 
       clickSmokeController = {
         fireAt: function (x, y) {
-          if (smokePuffs.length > 140) smokePuffs.splice(0, smokePuffs.length - 110);
+          if (smokePuffs.length > 96) smokePuffs.splice(0, smokePuffs.length - 72);
           muzzleFlashes.push({ x: x, y: y, r: 8, alpha: 0.36 });
           clickRings.push({ x: x, y: y, r: 4, maxR: 26, alpha: 0.3 });
 
-          for (var p = 0; p < 22; p++) {
-            var isCore = p < 7;
+          for (var p = 0; p < 14; p++) {
+            var isCore = p < 5;
             var ang = -Math.PI * 0.5 + (Math.random() - 0.5) * 2.1;
             var spd = isCore ? (0.45 + Math.random() * 1.1) : (0.65 + Math.random() * 1.9);
             smokePuffs.push({
@@ -328,11 +379,11 @@
               vx: Math.cos(ang) * spd + (Math.random() - 0.38) * 0.55,
               vy: Math.sin(ang) * spd - (0.55 + Math.random() * 0.85),
               age: 0,
-              maxAge: isCore ? (78 + Math.random() * 38) : (96 + Math.random() * 52),
+              maxAge: isCore ? (74 + Math.random() * 34) : (90 + Math.random() * 44),
               startR: isCore ? (8 + Math.random() * 6) : (12 + Math.random() * 9),
               r: 10,
               maxR: isCore ? (42 + Math.random() * 24) : (56 + Math.random() * 40),
-              peakAlpha: isCore ? (0.1 + Math.random() * 0.06) : (0.075 + Math.random() * 0.055),
+              peakAlpha: isCore ? (0.11 + Math.random() * 0.06) : (0.08 + Math.random() * 0.055),
               rot: Math.random() * Math.PI * 2,
               vRot: (Math.random() - 0.5) * 0.028,
               stretchX: 1.45 + Math.random() * 0.85,
@@ -340,7 +391,7 @@
               freq: 0.055 + Math.random() * 0.05,
               phase: Math.random() * Math.PI * 2,
               curl: 0.45 + Math.random() * 0.65,
-              rgb: p < 6 ? '220, 224, 230' : (p < 14 ? '176, 186, 198' : '132, 144, 158')
+              sprite: p < 4 ? smokeSprites[0] : (p < 9 ? smokeSprites[1] : smokeSprites[2])
             });
           }
 
@@ -397,14 +448,48 @@
     var blasts = [];
     var impactSparks = [];
 
+    var blastSprite = makeRadialSprite(192, [
+      [0, 'rgba(255, 142, 48, 1)'],
+      [0.45, 'rgba(255, 48, 40, 0.55)'],
+      [1, 'rgba(255, 48, 40, 0)']
+    ]);
+    var tracerFlashAmber = makeRadialSprite(64, [[0, 'rgba(224, 122, 48, 1)'], [1, 'rgba(224, 122, 48, 0)']]);
+    var tracerFlashBrass = makeRadialSprite(64, [[0, 'rgba(212, 168, 83, 1)'], [1, 'rgba(212, 168, 83, 0)']]);
+
     var now0 = performance.now();
     var nextTracerAt = now0 + (density === 'hero' ? 750 : 2200);
     var nextBlastAt = now0 + (density === 'hero' ? 2600 : 4800);
 
-    var isVisible = true;
+    var isTabVisible = !document.hidden;
+    var isInViewport = true;
+    var bfRafId = 0;
+
+    function canRunLoop() {
+      return isTabVisible && isInViewport;
+    }
+
+    function scheduleLoop() {
+      if (!bfRafId && canRunLoop()) {
+        bfRafId = window.requestAnimationFrame(step);
+      }
+    }
+
     document.addEventListener('visibilitychange', function () {
-      isVisible = !document.hidden;
+      isTabVisible = !document.hidden;
+      if (isTabVisible) scheduleLoop();
     });
+
+    if (density === 'hero' && 'IntersectionObserver' in window) {
+      try {
+        var bfIo = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            isInViewport = entries[i].isIntersecting;
+            if (isInViewport) scheduleLoop();
+          }
+        }, { threshold: 0.01 });
+        bfIo.observe(canvasEl);
+      } catch (_) {}
+    }
 
     function spawnBlast(x, y, maxR) {
       blasts.push({
@@ -415,20 +500,20 @@
         alpha: 0.34,
         ringAlpha: 0.42
       });
-        for (var k = 0; k < 10; k++) {
-          var ang = Math.random() * Math.PI * 2;
-          var spd = 1.6 + Math.random() * 3.4;
-          impactSparks.push({
-            x: x,
-            y: y,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 0.8,
-            life: 1,
-            c: Math.random() > 0.35 ? '255, 138, 42' : '255, 62, 40'
-          });
-        }
-        if (impactSparks.length > 48) impactSparks.splice(0, impactSparks.length - 48);
+      for (var k = 0; k < 10; k++) {
+        var ang = Math.random() * Math.PI * 2;
+        var spd = 1.6 + Math.random() * 3.4;
+        impactSparks.push({
+          x: x,
+          y: y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 0.8,
+          life: 1,
+          c: Math.random() > 0.35 ? '255, 138, 42' : '255, 62, 40'
+        });
       }
+      if (impactSparks.length > 48) impactSparks.splice(0, impactSparks.length - 48);
+    }
 
     function spawnTracer() {
       var fromLeft = Math.random() > 0.52;
@@ -436,7 +521,8 @@
       var oy = canvasEl.height * (0.14 + Math.random() * 0.42);
       var speed = 15 + Math.random() * 8;
       var angle = fromLeft ? (0.06 + Math.random() * 0.2) : (Math.PI - 0.08 - Math.random() * 0.2);
-      var col = Math.random() > 0.4 ? '224, 122, 48' : '212, 168, 83';
+      var isAmber = Math.random() > 0.4;
+      var col = isAmber ? '224, 122, 48' : '212, 168, 83';
 
       tracers.push({
         x: ox,
@@ -446,117 +532,113 @@
         life: 1,
         c: col
       });
-      // Brief muzzle-flash bloom at origin
-      flashes.push({ x: ox, y: oy, r: 22 + Math.random() * 14, alpha: 0.42, c: col });
+      flashes.push({ x: ox, y: oy, r: 22 + Math.random() * 14, alpha: 0.42, sprite: isAmber ? tracerFlashAmber : tracerFlashBrass });
     }
 
     function step(ts) {
-      if (isVisible) {
-        ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+      bfRafId = 0;
+      if (!canRunLoop()) return;
 
-        // Background Horizon Explosion Blooms & Expanding Shockwaves
-        if (ts > nextBlastAt && blasts.length < 2) {
-          spawnBlast(
-            canvasEl.width * (0.2 + Math.random() * 0.68),
-            canvasEl.height * (0.58 + Math.random() * 0.24),
-            density === 'hero' ? 230 : 190
-          );
-          nextBlastAt = ts + (density === 'hero' ? 3800 : 5800) + Math.random() * 3500;
-        }
-        for (var b = blasts.length - 1; b >= 0; b--) {
-          var bl = blasts[b];
-          var bg = ctx.createRadialGradient(bl.x, bl.y, 4, bl.x, bl.y, bl.r * 1.4);
-          bg.addColorStop(0, 'rgba(255, 142, 48, ' + bl.alpha + ')');
-          bg.addColorStop(0.45, 'rgba(255, 48, 40, ' + (bl.alpha * 0.55) + ')');
-          bg.addColorStop(1, 'rgba(255, 48, 40, 0)');
-          ctx.fillStyle = bg;
-          ctx.fillRect(0, 0, canvasEl.width, canvasEl.height);
+      ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
 
-          ctx.strokeStyle = 'rgba(255, 175, 84, ' + bl.ringAlpha + ')';
-          ctx.lineWidth = 1.4;
-          ctx.beginPath();
-          ctx.arc(bl.x, bl.y, bl.r, 0, Math.PI * 2);
-          ctx.stroke();
-
-          bl.r += (bl.maxR - bl.r) * 0.08 + 2.5;
-          bl.alpha *= 0.9;
-          bl.ringAlpha *= 0.88;
-          if (bl.alpha < 0.01 && bl.ringAlpha < 0.01) blasts.splice(b, 1);
-        }
-
-        // Animated Bullet Tracer Streaks
-        if (ts > nextTracerAt && tracers.length < 3) {
-          spawnTracer();
-          nextTracerAt = ts + (density === 'hero' ? 1150 : 2400) + Math.random() * 2000;
-        }
-        for (var f = flashes.length - 1; f >= 0; f--) {
-          var fl = flashes[f];
-          var fg = ctx.createRadialGradient(fl.x, fl.y, 1, fl.x, fl.y, fl.r);
-          fg.addColorStop(0, 'rgba(' + fl.c + ', ' + fl.alpha + ')');
-          fg.addColorStop(1, 'rgba(' + fl.c + ', 0)');
-          ctx.fillStyle = fg;
-          ctx.beginPath();
-          ctx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2);
-          ctx.fill();
-          fl.alpha *= 0.78;
-          if (fl.alpha < 0.02) flashes.splice(f, 1);
-        }
-        for (var t = tracers.length - 1; t >= 0; t--) {
-          var tr = tracers[t];
-          var tx2 = tr.x - tr.vx * 3.8;
-          var ty2 = tr.y - tr.vy * 3.8;
-          var tg = ctx.createLinearGradient(tx2, ty2, tr.x, tr.y);
-          tg.addColorStop(0, 'rgba(' + tr.c + ', 0)');
-          tg.addColorStop(0.7, 'rgba(' + tr.c + ', ' + (tr.life * 0.75) + ')');
-          tg.addColorStop(1, 'rgba(255, 250, 225, ' + tr.life + ')');
-          ctx.strokeStyle = tg;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(tx2, ty2);
-          ctx.lineTo(tr.x, tr.y);
-          ctx.stroke();
-
-          tr.x += tr.vx;
-          tr.y += tr.vy;
-          tr.life -= 0.028;
-          if (tr.life <= 0) tracers.splice(t, 1);
-        }
-
-        // Impact Spark Scatter Particles
-        for (var p = impactSparks.length - 1; p >= 0; p--) {
-          var sp = impactSparks[p];
-          sp.x += sp.vx;
-          sp.y += sp.vy;
-          sp.vy += 0.09;
-          sp.life -= 0.032;
-          if (sp.life <= 0) {
-            impactSparks.splice(p, 1);
-            continue;
-          }
-          ctx.fillStyle = 'rgba(' + sp.c + ', ' + sp.life + ')';
-          ctx.beginPath();
-          ctx.arc(sp.x, sp.y, 1.5, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        // Rising Embers & Glowing Heat Sparks
-        for (var e = 0; e < embers.length; e++) {
-          var em = embers[e];
-          em.x += em.vx;
-          em.y += em.vy;
-          if (em.y < -12 || em.x > canvasEl.width + 12 || em.x < -12) {
-            em.x = Math.random() * canvasEl.width;
-            em.y = canvasEl.height + 10;
-          }
-          ctx.beginPath();
-          ctx.arc(em.x, em.y, em.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(' + em.hue + ', ' + em.a + ')';
-          ctx.fill();
-        }
+      // Background Horizon Explosion Blooms & Expanding Shockwaves (bounded sprite blit)
+      if (ts > nextBlastAt && blasts.length < 2) {
+        spawnBlast(
+          canvasEl.width * (0.2 + Math.random() * 0.68),
+          canvasEl.height * (0.58 + Math.random() * 0.24),
+          density === 'hero' ? 230 : 190
+        );
+        nextBlastAt = ts + (density === 'hero' ? 3800 : 5800) + Math.random() * 3500;
       }
-      window.requestAnimationFrame(step);
+      for (var b = blasts.length - 1; b >= 0; b--) {
+        var bl = blasts[b];
+        var blastRad = bl.r * 1.4;
+        ctx.globalAlpha = bl.alpha;
+        ctx.drawImage(blastSprite, bl.x - blastRad, bl.y - blastRad, blastRad * 2, blastRad * 2);
+        ctx.globalAlpha = 1;
+
+        ctx.strokeStyle = 'rgba(255, 175, 84, ' + bl.ringAlpha.toFixed(3) + ')';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(bl.x, bl.y, bl.r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        bl.r += (bl.maxR - bl.r) * 0.08 + 2.5;
+        bl.alpha *= 0.9;
+        bl.ringAlpha *= 0.88;
+        if (bl.alpha < 0.01 && bl.ringAlpha < 0.01) blasts.splice(b, 1);
+      }
+
+      // Animated Bullet Tracer Streaks
+      if (ts > nextTracerAt && tracers.length < 3) {
+        spawnTracer();
+        nextTracerAt = ts + (density === 'hero' ? 1150 : 2400) + Math.random() * 2000;
+      }
+      for (var f = flashes.length - 1; f >= 0; f--) {
+        var fl = flashes[f];
+        ctx.globalAlpha = fl.alpha;
+        ctx.drawImage(fl.sprite, fl.x - fl.r, fl.y - fl.r, fl.r * 2, fl.r * 2);
+        fl.alpha *= 0.78;
+        if (fl.alpha < 0.02) flashes.splice(f, 1);
+      }
+      ctx.globalAlpha = 1;
+
+      for (var t = tracers.length - 1; t >= 0; t--) {
+        var tr = tracers[t];
+        var tx2 = tr.x - tr.vx * 3.8;
+        var ty2 = tr.y - tr.vy * 3.8;
+        var tg = ctx.createLinearGradient(tx2, ty2, tr.x, tr.y);
+        tg.addColorStop(0, 'rgba(' + tr.c + ', 0)');
+        tg.addColorStop(0.7, 'rgba(' + tr.c + ', ' + (tr.life * 0.75).toFixed(3) + ')');
+        tg.addColorStop(1, 'rgba(255, 250, 225, ' + tr.life.toFixed(3) + ')');
+        ctx.strokeStyle = tg;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(tx2, ty2);
+        ctx.lineTo(tr.x, tr.y);
+        ctx.stroke();
+
+        tr.x += tr.vx;
+        tr.y += tr.vy;
+        tr.life -= 0.028;
+        if (tr.life <= 0) tracers.splice(t, 1);
+      }
+
+      // Impact Spark Scatter Particles
+      for (var p = impactSparks.length - 1; p >= 0; p--) {
+        var sp = impactSparks[p];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vy += 0.09;
+        sp.life -= 0.032;
+        if (sp.life <= 0) {
+          impactSparks.splice(p, 1);
+          continue;
+        }
+        ctx.fillStyle = 'rgba(' + sp.c + ', ' + sp.life.toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Rising Embers & Glowing Heat Sparks
+      for (var e = 0; e < embers.length; e++) {
+        var em = embers[e];
+        em.x += em.vx;
+        em.y += em.vy;
+        if (em.y < -12 || em.x > canvasEl.width + 12 || em.x < -12) {
+          em.x = Math.random() * canvasEl.width;
+          em.y = canvasEl.height + 10;
+        }
+        ctx.beginPath();
+        ctx.arc(em.x, em.y, em.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + em.hue + ', ' + em.a + ')';
+        ctx.fill();
+      }
+
+      scheduleLoop();
     }
-    window.requestAnimationFrame(step);
+    scheduleLoop();
 
     return {
       burst: function (x, y) {
@@ -746,9 +828,42 @@
     }, { passive: true });
   });
 
-  // Fire crisp gunshot MP3 on every primary pointer click / tap across the UI
-  document.addEventListener('pointerdown', function (e) {
-    if (e && e.button === 2) return;
+  // Fire crisp gunshot MP3 strictly when clicking interactive buttons & button CTAs
+  var BUTTON_SOUND_SELECTOR = [
+    'button',
+    '[role="button"]:not([data-3d-flip-card]):not(.swiss-gallery-item)',
+    'input[type="submit"]',
+    'input[type="button"]',
+    'input[type="reset"]',
+    '.wz-cta-primary',
+    '.wz-cta-secondary',
+    '.wz-cta-ghost',
+    '.swiss-btn-register',
+    '.swiss-btn-login',
+    '.swiss-btn-hero-primary',
+    '.swiss-btn-hero-secondary',
+    '.swiss-btn-outline-green',
+    '.btn-reg-primary',
+    '.btn-reg-back',
+    '.btn-draft-resume',
+    '.btn-draft-dismiss',
+    '#floating-reg-btn',
+    'header a[href="/portal.html"]:not(.swiss-nav-pill)',
+    'a[class*="bg-[#D4A853]"]',
+    'a[class*="bg-[#00e659]"]',
+    'a[class*="bg-[#00D979]"]',
+    'a.bg-emerald-600',
+    'a.bg-blue-600',
+    'a.bg-xGreen:not(.rounded-full)'
+  ].join(', ');
+
+  document.addEventListener('click', function (e) {
+    var target = e && e.target;
+    if (!target || typeof target.closest !== 'function') return;
+    var btn = target.closest(BUTTON_SOUND_SELECTOR);
+    if (!btn) return;
+    if (btn.disabled || btn.getAttribute('aria-disabled') === 'true') return;
+    if (btn.closest('#desktop-navbar-links, .swiss-footer')) return;
     unlockAudioTracks();
     playGunshot();
   }, { passive: true });

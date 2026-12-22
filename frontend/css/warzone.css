@@ -118,19 +118,24 @@ body[data-wz-theater="register"] #wz-theater-img { opacity: 0.28; }
   background-size: 72px 72px, 72px 72px, 100% 100%, 100% 100%, 100% 100%;
 }
 
+#wz-theater-backdrop {
+  contain: layout style;
+}
+
 #wz-smoke-layer-a,
 #wz-smoke-layer-b {
   position: absolute;
   inset: -12% -20%;
   pointer-events: none;
-  opacity: 0.26;
-  mix-blend-mode: screen;
+  opacity: 0.24;
+  will-change: transform;
+  backface-visibility: hidden;
   background:
     radial-gradient(ellipse 46% 32% at 24% 72%, rgba(139, 149, 161, 0.14), transparent 72%),
     radial-gradient(ellipse 52% 28% at 74% 62%, rgba(224, 122, 48, 0.06), transparent 72%);
 }
 #wz-smoke-layer-b {
-  opacity: 0.2;
+  opacity: 0.18;
   background:
     radial-gradient(ellipse 48% 36% at 68% 32%, rgba(100, 116, 139, 0.12), transparent 72%),
     radial-gradient(ellipse 44% 26% at 22% 28%, rgba(212, 168, 83, 0.05), transparent 72%);
@@ -181,6 +186,7 @@ header.sticky { position: sticky !important; z-index: 40 !important; }
   pointer-events: none;
   transform-origin: left center;
   transform: scaleX(0);
+  will-change: transform;
   background: linear-gradient(90deg, var(--wz-brass) 0%, var(--wz-amber) 100%);
 }
 
@@ -380,11 +386,12 @@ header.sticky { position: sticky !important; z-index: 40 !important; }
 
 /* Sticky Command Bar */
 header.sticky {
-  background: rgba(7, 8, 10, 0.9) !important;
-  backdrop-filter: blur(18px) !important;
-  -webkit-backdrop-filter: blur(18px) !important;
+  background: rgba(7, 8, 10, 0.92) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
   border-bottom: 1px solid var(--wz-hairline) !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48) !important;
+  transform: translateZ(0);
 }
 #desktop-navbar-links {
   background: rgba(17, 21, 27, 0.78) !important;
@@ -754,9 +761,9 @@ div.bg-blue-600.rounded-bl-xl {
   margin-bottom: 1.05rem;
   padding: 5px 12px;
   border-radius: 9999px;
-  background: rgba(17, 21, 27, 0.72);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(17, 21, 27, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(212, 168, 83, 0.28);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   color: #E6BD6A;
@@ -847,9 +854,9 @@ div[id].wz-anchor {
   margin-top: 1.25rem;
   width: 100%;
   max-width: 37rem;
-  background: linear-gradient(180deg, rgba(20, 25, 32, 0.78) 0%, rgba(11, 14, 18, 0.88) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: linear-gradient(180deg, rgba(20, 25, 32, 0.84) 0%, rgba(11, 14, 18, 0.92) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
   overflow: hidden;
@@ -933,9 +940,9 @@ div[id].wz-anchor {
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-left: 2px solid var(--wz-brass);
-  background: linear-gradient(180deg, rgba(20, 25, 32, 0.78) 0%, rgba(11, 14, 18, 0.9) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: linear-gradient(180deg, rgba(20, 25, 32, 0.84) 0%, rgba(11, 14, 18, 0.92) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   padding: 11px 16px;
   font-variant-numeric: tabular-nums;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -1026,9 +1033,9 @@ div[id].wz-anchor {
   box-shadow: 0 12px 30px rgba(212, 168, 83, 0.38);
 }
 .wz-cta-secondary {
-  background: rgba(20, 24, 30, 0.78);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(20, 24, 30, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   color: #F8FAFC !important;
   border: 1px solid rgba(212, 168, 83, 0.32);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -1052,9 +1059,9 @@ div[id].wz-anchor {
 
 /* Harmonized Right Telemetry Card */
 .wz-squad-hud {
-  background: linear-gradient(180deg, rgba(20, 25, 32, 0.82) 0%, rgba(11, 14, 18, 0.9) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: linear-gradient(180deg, rgba(20, 25, 32, 0.86) 0%, rgba(11, 14, 18, 0.92) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 14px;
   padding: 14px 17px;
@@ -1911,6 +1918,17 @@ input:focus, select:focus, textarea:focus {
   background: rgba(20, 24, 30, 0.94) !important;
   color: var(--wz-brass) !important;
   border: 1px solid var(--wz-hairline-brass) !important;
+}
+
+.register-floating-btn {
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  will-change: transform, opacity;
+}
+.tilt-card:hover,
+.swiss-track-card:hover,
+[data-3d-flip-card]:hover {
+  will-change: transform;
 }
 
 /* Reduced Motion & High Contrast Safeguards */
