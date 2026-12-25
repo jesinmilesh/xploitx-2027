@@ -8,9 +8,12 @@
   <meta name="description" content="Explore XPLOITX 2027 participation options, eligibility requirements and registration information for online international and on-campus national teams." />
   <meta name="author" content="Department of Cyber Security, Prathyusha Engineering College" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <link rel="canonical" href="https://www.xploitxctf.me/register" />
-
-  <!-- Open Graph / Social Sharing -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://www.xploitxctf.me/register" />
+  <meta name="twitter:title" content="XPLOITX 2027 Registration | National and International CTF" />
+  <meta name="twitter:description" content="Explore XPLOITX 2027 participation options, eligibility requirements and registration information for online international and on-campus national teams." />
+  <meta name="twitter:image" content="https://www.xploitxctf.me/assets/brand/og-xploitx-2027.jpg" />
+  <meta name="twitter:image:alt" content="XPLOITX 2027 — International 24-Hour Cybersecurity CTF, 10–11 February 2027, 720 simultaneous challenges across 8 tracks" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.xploitxctf.me/register" />
   <meta property="og:title" content="XPLOITX 2027 Registration | National and International CTF" />
@@ -23,16 +26,7 @@
   <meta property="og:image:alt" content="XPLOITX 2027 — International 24-Hour Cybersecurity CTF, 10–11 February 2027, 720 simultaneous challenges across 8 tracks" />
   <meta property="og:site_name" content="XPLOITX 2027" />
   <meta property="og:locale" content="en_US" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://www.xploitxctf.me/register" />
-  <meta name="twitter:title" content="XPLOITX 2027 Registration | National and International CTF" />
-  <meta name="twitter:description" content="Explore XPLOITX 2027 participation options, eligibility requirements and registration information for online international and on-campus national teams." />
-  <meta name="twitter:image" content="https://www.xploitxctf.me/assets/brand/og-xploitx-2027.jpg" />
-  <meta name="twitter:image:alt" content="XPLOITX 2027 — International 24-Hour Cybersecurity CTF, 10–11 February 2027, 720 simultaneous challenges across 8 tracks" />
-
-  <!-- Structured Data (JSON-LD) -->
+  <link rel="canonical" href="https://www.xploitxctf.me/register" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -81,7 +75,8 @@
     <script src="/js/tailwind.min.js"></script>
   <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/css/warzone.css?v=10.1" />
-  <link rel="stylesheet" href="/css/field-guide.css?v=1" media="screen" />
+  <link rel="stylesheet" href="/css/field-guide.css?v=4" media="screen" />
+  <link rel="stylesheet" href="/css/event-ui.css?v=4" media="screen" />
 </head>
 
 <body data-page="register" class="reg-page-body antialiased selection:bg-[#00D979] selection:text-slate-950 relative">
@@ -154,6 +149,7 @@
         <a href="/rules.html" class="swiss-nav-pill">Rulebook<span class="nav-active-indicator"></span></a>
         <a href="/gallery.html" class="swiss-nav-pill">Gallery<span class="nav-active-indicator"></span></a>
         <a href="/prizes.html" class="swiss-nav-pill">Prizes<span class="nav-active-indicator"></span></a>
+        <a href="/sponsor.html" class="swiss-nav-pill">Sponsors<span class="nav-active-indicator"></span></a>
         <a href="/faq.html" class="swiss-nav-pill">FAQ<span class="nav-active-indicator"></span></a>
       </nav>
 
@@ -209,6 +205,7 @@
           <a href="/prizes.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
             <i class="fas fa-trophy text-amber-500 text-xs"></i> Prizes
           </a>
+          <a href="/sponsor.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50"><i class="fas fa-handshake text-xs" aria-hidden="true"></i> Sponsors</a>
           <a href="/faq.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
             <i class="fas fa-question-circle text-teal-500 text-xs"></i> FAQ
           </a>
@@ -249,8 +246,8 @@
   <!-- ==================== MAIN TRACK SELECTION CONTAINER ==================== -->
   <main class="max-w-6xl mx-auto px-4 pb-24">
 
-    <!-- TWO DISTINCT TRACK CARDS -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+    <!-- Both entry routes remain visible above the optional benefits. -->
+    <div class="grid track-options grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
 
       <!-- CARD 1: NATIONAL — OFFLINE -->
       <div class="bg-white border-2 border-emerald-500/80 rounded-2xl p-6 sm:p-8 shadow-[0_8px_30px_rgba(0,217,121,0.08)] flex flex-col justify-between hover:shadow-[0_12px_40px_rgba(0,217,121,0.15)] transition-all relative overflow-hidden group">
@@ -299,6 +296,20 @@
             </div>
           </div>
 
+        </div>
+
+        <!-- Action Button -->
+        <div>
+          <a href="/register-national.html" class="w-full py-3.5 px-6 rounded-xl bg-[#00D979] hover:bg-[#00B355] text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(0,217,121,0.25)] hover:shadow-[0_6px_22px_rgba(0,217,121,0.35)] transition-all">
+            <span>START NATIONAL REGISTRATION</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <span class="block text-center text-[11px] font-medium text-slate-400 mt-2">
+            Indian colleges &amp; universities eligible • Solo &amp; Squads
+          </span>
+        </div>
+        <details class="track-includes">
+          <summary>What’s included <i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
           <!-- Feature Highlights Checklist -->
           <ul class="space-y-2.5 text-xs text-slate-700 font-medium mb-8">
             <li class="flex items-center gap-2.5">
@@ -322,18 +333,7 @@
               <span>Direct networking with industry mentors and recruiters</span>
             </li>
           </ul>
-        </div>
-
-        <!-- Action Button -->
-        <div>
-          <a href="/register-national.html" class="w-full py-3.5 px-6 rounded-xl bg-[#00D979] hover:bg-[#00B355] text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(0,217,121,0.25)] hover:shadow-[0_6px_22px_rgba(0,217,121,0.35)] transition-all">
-            <span>START NATIONAL REGISTRATION</span>
-            <span aria-hidden="true">&rarr;</span>
-          </a>
-          <span class="block text-center text-[11px] font-medium text-slate-400 mt-2">
-            Indian colleges &amp; universities eligible • Solo &amp; Squads
-          </span>
-        </div>
+        </details>
 
       </div>
 
@@ -385,6 +385,20 @@
             </div>
           </div>
 
+        </div>
+
+        <!-- Action Button -->
+        <div>
+          <a href="/register-international.html" class="w-full py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(57,133,255,0.25)] hover:shadow-[0_6px_22px_rgba(57,133,255,0.35)] transition-all">
+            <span>VIEW INTERNATIONAL TRACK DETAILS</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <span class="block text-center text-[11px] font-medium text-slate-400 mt-2">
+            Configurable pending organizer announcement • Global eligibility
+          </span>
+        </div>
+        <details class="track-includes">
+          <summary>What’s included <i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
           <!-- Feature Highlights Checklist -->
           <ul class="space-y-2.5 text-xs text-slate-700 font-medium mb-8">
             <li class="flex items-center gap-2.5">
@@ -408,18 +422,7 @@
               <span>Dedicated online challenge support &amp; ticket desk</span>
             </li>
           </ul>
-        </div>
-
-        <!-- Action Button -->
-        <div>
-          <a href="/register-international.html" class="w-full py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(57,133,255,0.25)] hover:shadow-[0_6px_22px_rgba(57,133,255,0.35)] transition-all">
-            <span>VIEW INTERNATIONAL TRACK DETAILS</span>
-            <span aria-hidden="true">&rarr;</span>
-          </a>
-          <span class="block text-center text-[11px] font-medium text-slate-400 mt-2">
-            Configurable pending organizer announcement • Global eligibility
-          </span>
-        </div>
+        </details>
 
       </div>
 
@@ -540,6 +543,6 @@
   </footer>
 
   <script src="/js/script.js?v=5.0"></script>
-  <script src="/js/warzone-fx.js?v=5.9" defer></script>
+  <script src="/js/warzone-fx.js?v=6.0" defer></script>
 </body>
 </html>

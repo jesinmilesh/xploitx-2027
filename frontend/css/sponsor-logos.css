@@ -1,88 +1,112 @@
-/* One visible entry per sponsor, with the same attribution across all directories. */
+/* The same partner directory appears on Home, About and Sponsors. */
 .partner-directory {
   display: grid;
-  gap: clamp(12px,1.45vw,21px);
   grid-template-columns: repeat(6,minmax(0,1fr));
+  gap: 1px;
+  background: #2a3036;
+  border: 1px solid #2a3036;
+  border-radius: 10px;
+  overflow: hidden;
 }
-.partner-directory.featured { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.partner-directory.featured {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  background: transparent;
+  gap: clamp(12px,1.45vw,22px);
+  border: 0;
+}
 .partner-directory .community-partner-card {
   display: flex;
+  min-width: 0;
   flex-direction: column;
-  text-align: center;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 18px;
-  padding: 22px 10px;
-  background: #11151a !important;
-  border: 1px solid #2a3037 !important;
-  box-shadow: none !important;
-  border-radius: 6px !important;
+  padding: 24px 10px;
+  text-align: center;
+  background: #101419 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
   transform: none !important;
+  box-shadow: none !important;
 }
 .partner-directory.featured .community-partner-card {
-  flex-direction: row;
-  text-align: left;
-  gap: clamp(16px,2vw,30px);
-  padding: clamp(16px,2.2vw,32px);
-  border-left: 3px solid var(--signal) !important;
+  background: linear-gradient(140deg,#171c22,#101317 74%) !important;
+  border: 1px solid #30353e !important;
+  border-radius: 10px !important;
+  padding: clamp(22px,2.2vw,32px) 18px 22px;
+  gap: 22px;
 }
 .partner-directory .partner-mark {
   display: grid;
   place-items: center;
-  width: 100%;
-  max-width: 156px;
-  height: 100px;
+  width: min(100%,132px);
+  height: 78px;
 }
-.partner-directory.featured .partner-mark { width: 112px; height: 112px; }
 .partner-directory .partner-mark img {
   display: block;
+  max-width: 100%;
   width: 100%;
-  height: 100px;
+  height: 78px;
   object-fit: contain;
   padding: 0;
   background: transparent !important;
-  border-radius: 4px;
+  border-radius: 6px;
 }
-.partner-directory.featured .partner-mark img { height: 112px; border-radius: 7px; }
+.partner-directory.featured .partner-mark { width: min(100%,100px); height: 94px; }
+.partner-directory.featured .partner-mark img { height: 94px; border-radius: 8px; }
+.partner-directory.featured .hackviser-mark { width: min(100%,238px); }
 .partner-directory .light-mark.wide-mark {
+  padding: 0 8px;
+  border-radius: 6px;
   background: #fff;
-  border-radius: 5px;
-  padding-inline: 10px;
 }
 .partner-directory .eventopia-mark.wide-mark { background: #f7f7f7; padding-inline: 0; }
-.partner-directory .partner-caption { display: grid; gap: 6px; }
+.partner-directory .partner-caption { display: grid; gap: 5px; }
 .partner-directory .partner-caption strong {
   color: #f3f5f7;
-  font: 700 clamp(16px,1.35vw,20px)/1.25 var(--wz-font-display);
-  letter-spacing: -.015em;
+  font: 650 clamp(15px,1.2vw,18px)/1.25 var(--wz-font-display);
+  letter-spacing: -.02em;
 }
-.partner-directory.featured .partner-caption strong { font-size: clamp(20px,1.8vw,27px); }
+.partner-directory.featured .partner-caption strong { font-size: clamp(20px,1.55vw,24px); }
 .partner-directory .partner-caption span {
-  color: #ff9a65;
-  font: 600 12px/1.45 var(--wz-font-mono);
-  letter-spacing: .045em;
-  text-transform: uppercase;
+  font: 500 13px/1.4 var(--wz-font-display);
+  color: #b5bfc9;
 }
-.sponsor-directory { margin-top: 52px; }
-main .sponsor-directory .swiss-section-title { margin: 36px 0 20px; }
-@media (max-width: 1140px) {
+.partner-directory.featured .partner-caption span { font-size: 14px; color: #ff9a65; }
+body[data-page="sponsor"] .sponsor-directory .swiss-section-title { margin: 0 0 18px; }
+body[data-page="sponsor"] .sponsor-directory .featured + h2 { margin-top: 36px; }
+#sponsorship-tiers { scroll-margin-top: calc(var(--nav-height) + 22px); }
+[data-page="sponsor"] .sponsor-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  min-height: 36px;
+  font: 650 15px/1.4 var(--wz-font-display);
+  color: #ffa16e !important;
+}
+.sponsor-jump:hover { text-decoration: underline; text-underline-offset: 4px; }
+#sponsors, #community-partners { scroll-margin-top: calc(var(--nav-height) + 18px); }
+@media (max-width: 1060px) {
   .partner-directory.community { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
-@media (max-width: 1000px) {
-  .partner-directory.featured .partner-mark { width: 82px; height: 82px; }
-  .partner-directory.featured .partner-mark img { height: 82px; }
+@media (max-width: 760px) {
+  .partner-directory.featured { grid-template-columns: 1fr; gap: 10px; }
+  .partner-directory.featured .community-partner-card {
+    flex-direction: row;
+    text-align: left;
+    justify-content: flex-start;
+    gap: clamp(12px,4vw,26px);
+    padding: 17px clamp(12px,4vw,26px);
+  }
+  .partner-directory.featured .partner-caption strong { font-size: clamp(16px,4vw,20px); }
+  .partner-directory.featured .partner-mark { width: min(41%,168px); height: 64px; }
+  .partner-directory.featured .partner-mark img { width: 100%; height: 64px; }
+  .partner-directory.featured .partner-caption span { font-size: 13px; }
+  .partner-directory.community .community-partner-card { padding: 18px 9px; gap: 14px; }
+  .partner-directory.community .partner-mark, .partner-directory.community .partner-mark img { height: 68px; }
+  .partner-directory.community .partner-caption span { font-size: 12px; }
 }
-@media (max-width: 730px) {
-  .partner-directory.featured .community-partner-card { flex-direction: column; text-align: center; padding-inline: 8px; }
-  .partner-directory.featured .partner-caption strong { font-size: clamp(15px,4vw,19px); }
-  .partner-directory .partner-caption span { font-size: 11px; }
-}
-@media (max-width: 600px) {
+@media (max-width: 560px) {
   .partner-directory.community { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .partner-directory .community-partner-card { padding: 16px 10px; gap: 14px; }
-  .partner-directory .partner-mark, .partner-directory .partner-mark img { height: 76px; }
-}
-@media (max-width: 365px) {
-  .partner-directory.featured { grid-template-columns: 1fr; }
-  .partner-directory.featured .community-partner-card { flex-direction: row; text-align: left; padding: 14px; }
 }

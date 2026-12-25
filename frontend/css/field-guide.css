@@ -564,27 +564,76 @@ body .reg-hero .reg-pill-tag {
 }
 body .reg-hero .reg-pill-tag > span:first-child { flex-shrink: 0; }
 body .reg-hero .reg-pill-tag > span:last-child { min-width: 0; }
-body .reg-hero-title { max-width: min(72vw, 970px); font-size: clamp(34px, 3.45vw, 53px) !important; }
+body .reg-hero-title {
+  max-width: min(72vw, 970px);
+  font-size: clamp(34px, 3.45vw, 53px) !important;
+}
+body .reg-hero-title .title-black {
+  font: 600 .52em/1.35 var(--wz-font-military);
+  letter-spacing: .03em;
+  color: #c4cdd5 !important;
+  vertical-align: .15em;
+}
+body .reg-hero-title span:last-child { color: white !important; }
+.reg-page-body .reg-hero .reg-pill-tag { letter-spacing: .035em; }
 [data-page="register"] .reg-hero-subtitle + div {
   width: fit-content;
   max-width: 760px;
-  padding: 10px 14px;
+  padding: 0;
+  background: transparent !important;
+  border: none !important;
+  color: #c4cdd5 !important;
   line-height: 1.55;
   font-size: 13px;
   gap: 12px;
   text-align: left;
-  border-left: 2px solid var(--signal) !important;
 }
 body .reg-hero + main { margin-top: var(--block-space); padding-bottom: 48px; }
 [data-page="register"] main > .grid { gap: 24px; }
 [data-page="register"] main > .grid > div {
   position: relative;
-  padding: 38px var(--inset) var(--inset);
+  padding: 38px var(--inset) 0;
   transform: none;
 }
 [data-page="register"] main > .grid > div:first-child { border-top: 2px solid #ff7730 !important; }
 [data-page="register"] main > .grid > div:last-child { border-top: 2px solid #95aabb !important; }
-[data-page="register"] main > .grid > div > .absolute { font-size: 11px; padding: 5px 12px; }
+[data-page="register"] main > .grid > div > .absolute {
+  font-size: 11px;
+  padding: 5px 12px;
+  background: transparent !important;
+  color: var(--muted) !important;
+}
+.track-includes { border-top: 1px solid var(--line); margin-top: 20px; }
+.track-includes summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 54px;
+  cursor: pointer;
+  list-style: none;
+  font: 600 14px/1.4 var(--wz-font-display);
+  color: #d4dae1;
+}
+.track-includes summary::-webkit-details-marker { display: none; }
+.track-includes summary:hover, .track-includes i { color: var(--signal-light); }
+.track-includes summary i { font-size: 12px; }
+.track-includes[open] summary i { transform: rotate(180deg); }
+.track-options .track-includes ul { margin: 0 0 24px; }
+.track-options .track-includes li { color: #c4cdd5; }
+[data-page="register"] main .track-options > div:last-child a {
+  background: #edf1f5 !important;
+  color: #10151a !important;
+}
+[data-page="register"] main .track-options > div:last-child a:hover { background: white !important; }
+[data-page="register"] main .track-options a {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .015em;
+  border-radius: 6px !important;
+}
+[data-page="register"] main .track-options h2 { font-weight: 700; letter-spacing: -.025em; }
+[data-page="register"] main .track-options .w-14 { border-radius: 8px !important; }
 [data-page="register"] main > .grid > div > div:nth-child(2) > p {
   font-size: 15px;
   color: var(--copy) !important;
@@ -615,6 +664,7 @@ body .reg-hero + main { margin-top: var(--block-space); padding-bottom: 48px; }
     }
     [data-page="register"] main > .grid > div > div:nth-child(2) { display: contents; }
     [data-page="register"] main .grid-cols-2 { align-self: stretch; }
+    [data-page="register"] main .track-includes { align-self: start; }
   }
 }
 .reg-page-body main :is(.reg-card,.reg-stepper-wrap,.reg-sidebar-card) {
@@ -667,27 +717,91 @@ body[data-page] main form :is(input,textarea)::placeholder { color: #929eae !imp
   text-transform: none;
   margin-bottom: 7px;
 }
-[data-page="register-international"] main > div:first-child {
-  padding: var(--inset);
-  background: #141a21 !important;
-  border: 1px solid var(--line) !important;
-  border-left: 3px solid var(--signal) !important;
-  margin-bottom: 24px;
+/* Read the registration status and sign up for updates without leaving the page. */
+.international-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1.37fr) minmax(0,1fr);
+  grid-template-areas: "form status" "form info" "switch info";
+  grid-template-rows: auto 1fr auto;
+  gap: 22px;
+  align-items: start;
 }
-[data-page="register-international"] main > div:first-child p { max-width: 86ch; font-size: 15px; }
-[data-page="register-international"] main > div:first-child .space-y-2 > div {
+.international-layout .international-status {
+  grid-area: status;
+  padding: var(--inset);
+  background: linear-gradient(135deg,#211912,#14171c 68%);
+  border: 1px solid #4b3325;
+  border-radius: 10px;
+}
+.international-status > div { display: block; }
+.international-status .w-12 { display: none; }
+.international-status .space-y-2 > span {
   background: transparent !important;
-  border: 0 !important;
+  margin: 0 0 5px;
+  border: none !important;
+  padding: 0;
+  border-radius: 0;
+  font: 600 11px/1.5 var(--wz-font-mono) !important;
+  letter-spacing: .045em;
+  color: var(--signal-light) !important;
+}
+.international-status h2 { font-size: 21px; font-weight: 700; line-height: 1.32; letter-spacing: -.02em; }
+.international-status .space-y-2 > div {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid #ffffff25 !important;
   box-shadow: none !important;
-  padding: 4px 0 0;
+  border-radius: 0 !important;
+  margin-top: 15px;
+  padding: 14px 0 0;
   font-size: 14px;
   line-height: 1.6;
+  color: #d4d9df !important;
   align-items: baseline;
 }
-[data-page="register-international"] main > .grid { gap: 24px; }
-[data-page="register-international"] main div.bg-white { padding: var(--inset); }
-[data-page="register-international"] main p.text-xs { font-size: 14px; line-height: 1.6; }
-[data-page="register-international"] main h3 { font-size: 20px; line-height: 1.35; }
+.international-form { grid-area: form; padding: var(--inset); }
+.international-info { display: contents; }
+.international-info > div:first-child { grid-area: info; align-self: stretch; }
+.international-info > div { padding: var(--inset); }
+.international-info > div:last-child {
+  grid-area: switch;
+  padding: 21px var(--inset) 12px;
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 10px !important;
+}
+.international-info > div:last-child a {
+  min-height: 40px;
+  color: var(--signal-light) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0;
+}
+.international-layout .international-info > div:last-child a span { color: var(--signal-light) !important; font-size: 14px; }
+.international-info > div:last-child p { margin-bottom: 4px; }
+.international-info > div:last-child h4 { font-size: 16px; line-height: 1.45; }
+.international-info > div:last-child a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.international-layout :is(p,li) { color: #c4cdd5 !important; font-size: 14px; line-height: 1.55; }
+.international-layout li strong { font-weight: 600; margin-bottom: 2px; }
+.international-layout li i { margin-top: 5px; width: 20px; text-align: center; color: var(--signal-light) !important; }
+.international-layout h3 { font-size: 19px; line-height: 1.35; letter-spacing: -.02em; }
+.international-form h3 { font-size: clamp(20px,1.55vw,24px); }
+.international-form h3 i { margin-right: 4px; }
+.international-form > div:first-child { border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+.international-form > div:first-child p { margin-top: 10px; font-size: 15px; }
+.international-form .reg-input { min-height: 48px; }
+.international-form :is(.reg-input,button[type=submit]) { border-radius: 6px !important; }
+.international-form .reg-input::placeholder { color: #929da9 !important; font-size: 14px; }
+.international-form .reg-input:placeholder-shown { text-overflow: ellipsis; }
+@media (max-width: 940px) {
+  .international-layout {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "status" "form" "info" "switch";
+    gap: 18px;
+  }
+}
 @media (max-width: 767px) {
   body .reg-hero-title { max-width: 100%; font-size: clamp(30px,7.8vw,38px) !important; }
   body .reg-hero .reg-pill-tag { gap: 8px; }
@@ -697,8 +811,10 @@ body[data-page] main form :is(input,textarea)::placeholder { color: #929eae !imp
   [data-page="register"] main .grid-cols-2 { padding: 13px; gap: 13px 8px; }
   [data-page="register"] main .grid-cols-2 span:last-child { font-size: 13px; line-height: 1.45; }
   [data-page="register"] main .w-14 { width: 44px; height: 44px; }
-  [data-page="register-international"] main > div:first-child > div { display: block; }
-  [data-page="register-international"] main > div:first-child .w-12 { display: none; }
+  body .reg-hero-title .title-black { display: block; margin-bottom: 6px; }
+  .international-form h3 i { display: none; }
+  .international-status h2 { font-size: 19px; }
+  .international-status .space-y-2 > span { font-size: 10px !important; }
   .reg-page-body main .reg-stepper-wrap { margin-bottom: 16px; padding: 14px 16px 10px; }
   .reg-page-body main .reg-stepper-mobile-summary { margin-bottom: 6px; padding-bottom: 6px; font-size: 15px; }
   .reg-page-body main .reg-card-title { font-size: 23px !important; }

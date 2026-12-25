@@ -8,9 +8,12 @@
   <meta name="description" content="Compete online solo or in a team of up to four. Get registration updates for the 24-hour XPLOITX CTF starting 10 February 2027 at 04:30 UTC." />
   <meta name="author" content="Department of Cyber Security, Prathyusha Engineering College" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <link rel="canonical" href="https://www.xploitxctf.me/register-international" />
-
-  <!-- Open Graph / Social Sharing -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://www.xploitxctf.me/register-international" />
+  <meta name="twitter:title" content="International Online CTF for Students | XPLOITX 2027" />
+  <meta name="twitter:description" content="Compete online solo or in a team of up to four. Get registration updates for the 24-hour XPLOITX CTF starting 10 February 2027 at 04:30 UTC." />
+  <meta name="twitter:image" content="https://www.xploitxctf.me/assets/brand/og-xploitx-2027.jpg" />
+  <meta name="twitter:image:alt" content="XPLOITX 2027 — International 24-Hour Cybersecurity CTF, 10–11 February 2027, 720 simultaneous challenges across 8 tracks" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.xploitxctf.me/register-international" />
   <meta property="og:title" content="International Online CTF for Students | XPLOITX 2027" />
@@ -23,16 +26,7 @@
   <meta property="og:image:alt" content="XPLOITX 2027 — International 24-Hour Cybersecurity CTF, 10–11 February 2027, 720 simultaneous challenges across 8 tracks" />
   <meta property="og:site_name" content="XPLOITX 2027" />
   <meta property="og:locale" content="en_US" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://www.xploitxctf.me/register-international" />
-  <meta name="twitter:title" content="International Online CTF for Students | XPLOITX 2027" />
-  <meta name="twitter:description" content="Compete online solo or in a team of up to four. Get registration updates for the 24-hour XPLOITX CTF starting 10 February 2027 at 04:30 UTC." />
-  <meta name="twitter:image" content="https://www.xploitxctf.me/assets/brand/og-xploitx-2027.jpg" />
-  <meta name="twitter:image:alt" content="XPLOITX 2027 — International 24-Hour Cybersecurity CTF, 10–11 February 2027, 720 simultaneous challenges across 8 tracks" />
-
-  <!-- Structured Data (JSON-LD) -->
+  <link rel="canonical" href="https://www.xploitxctf.me/register-international" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -87,7 +81,8 @@
     <script src="/js/tailwind.min.js"></script>
   <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/css/warzone.css?v=10.1" />
-  <link rel="stylesheet" href="/css/field-guide.css?v=1" media="screen" />
+  <link rel="stylesheet" href="/css/field-guide.css?v=4" media="screen" />
+  <link rel="stylesheet" href="/css/event-ui.css?v=4" media="screen" />
 </head>
 
 <body data-page="register-international" class="reg-page-body antialiased selection:bg-blue-600 selection:text-white relative" data-mode="international">
@@ -160,6 +155,7 @@
         <a href="/rules.html" class="swiss-nav-pill">Rulebook<span class="nav-active-indicator"></span></a>
         <a href="/gallery.html" class="swiss-nav-pill">Gallery<span class="nav-active-indicator"></span></a>
         <a href="/prizes.html" class="swiss-nav-pill">Prizes<span class="nav-active-indicator"></span></a>
+        <a href="/sponsor.html" class="swiss-nav-pill">Sponsors<span class="nav-active-indicator"></span></a>
         <a href="/faq.html" class="swiss-nav-pill">FAQ<span class="nav-active-indicator"></span></a>
       </nav>
 
@@ -206,6 +202,7 @@
           <a href="/portal.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
             <i class="fas fa-id-card-clip text-emerald-600 text-xs"></i> Team Portal
           </a>
+          <a href="/sponsor.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50"><i class="fas fa-handshake text-xs" aria-hidden="true"></i> Sponsors</a>
           <a href="/faq.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
             <i class="fas fa-question-circle text-teal-500 text-xs"></i> FAQ
           </a>
@@ -237,10 +234,10 @@
   </section>
 
   <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
-  <main class="max-w-5xl mx-auto px-4 pb-24">
+  <main class="international-layout">
 
     <!-- ORGANIZER NOTICE CARD (Configurable Status Announcement) -->
-    <div class="p-6 sm:p-8 rounded-2xl bg-blue-50/80 border-2 border-blue-300 shadow-sm mb-8">
+    <div class="international-status">
       <div class="flex items-start gap-4">
         <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center text-xl flex-shrink-0 shadow-sm">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -263,165 +260,162 @@
       </div>
     </div>
 
-    <!-- TWO COLUMN GRID: LEFT = EARLY ACCESS FORM, RIGHT = TRACK INTEL -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <!-- The interest form and online track details share the available space on wide screens. -->
 
-      <!-- LEFT: EXPRESSION OF INTEREST FORM (7 Cols) -->
-      <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-        <div class="pb-4 mb-6 border-b border-slate-100">
-          <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2.5">
-            <i class="fas fa-bell text-blue-600"></i> Register for Priority Launch Notification
-          </h3>
-          <p class="text-xs text-slate-500 mt-1">
-            Submit your team's interest below to receive direct notification and early access the moment international online registration goes live.
-          </p>
-        </div>
-
-        <form id="intl-interest-form" onsubmit="handleInternationalInterest(event)">
-          <div id="intl-alert-banner" class="p-3 mb-4 rounded-xl text-xs font-semibold hidden"></div>
-
-          <div class="space-y-4">
-            <div class="reg-field-group">
-              <label for="intlTeamName" class="reg-label">
-                <span>Team Name</span> <span class="req">*</span>
-              </label>
-              <div class="reg-input-wrap">
-                <i class="fas fa-users reg-input-icon"></i>
-                <input type="text" id="intlTeamName" class="reg-input" placeholder="e.g. GlobalCyberNinjas" required autocomplete="off" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="reg-field-group">
-                <label for="intlLeaderName" class="reg-label">
-                  <span>Leader Full Name</span> <span class="req">*</span>
-                </label>
-                <div class="reg-input-wrap">
-                  <i class="fas fa-user reg-input-icon"></i>
-                  <input type="text" id="intlLeaderName" class="reg-input" placeholder="Primary contact name" required autocomplete="off" />
-                </div>
-              </div>
-
-              <div class="reg-field-group">
-                <label for="intlCountry" class="reg-label">
-                  <span>Country</span> <span class="req">*</span>
-                </label>
-                <div class="reg-input-wrap">
-                  <i class="fas fa-earth-americas reg-input-icon text-blue-600"></i>
-                  <input type="text" id="intlCountry" class="reg-input" placeholder="e.g. United States, Germany, Japan" required autocomplete="off" />
-                </div>
-              </div>
-            </div>
-
-            <div class="reg-field-group">
-              <label for="intlEmail" class="reg-label">
-                <span>Contact Email Address</span> <span class="req">*</span>
-              </label>
-              <div class="reg-input-wrap">
-                <i class="fas fa-envelope reg-input-icon"></i>
-                <input type="email" id="intlEmail" class="reg-input" placeholder="team@domain.com" required autocomplete="off" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="reg-field-group">
-                <label for="intlTeamSize" class="reg-label">
-                  <span>Estimated Team Size</span>
-                </label>
-                <div class="reg-input-wrap">
-                  <i class="fas fa-user-group reg-input-icon"></i>
-                  <select id="intlTeamSize" class="reg-select">
-                    <option value="1">1 Member (Solo Operator)</option>
-                    <option value="2">2 Members</option>
-                    <option value="3">3 Members</option>
-                    <option value="4" selected>4 Members (Full Squad)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="reg-field-group">
-                <label for="intlDiscord" class="reg-label">
-                  <span>Discord Handle (Optional)</span>
-                </label>
-                <div class="reg-input-wrap">
-                  <i class="fab fa-discord reg-input-icon text-indigo-500"></i>
-                  <input type="text" id="intlDiscord" class="reg-input" placeholder="username#1234" autocomplete="off" />
-                </div>
-              </div>
-            </div>
-
-            <button type="submit" id="btn-submit-intl" class="w-full py-3 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
-              <i class="fas fa-paper-plane"></i>
-              <span>NOTIFY ME WHEN REGISTRATION OPENS</span>
-            </button>
-          </div>
-        </form>
-
-        <div id="intl-success-msg" class="p-4 mt-4 bg-emerald-50 border border-emerald-200 rounded-xl text-center hidden">
-          <i class="fas fa-circle-check text-emerald-600 text-2xl mb-1 block"></i>
-          <h4 class="text-sm font-bold text-emerald-950">Thank you for registering your interest!</h4>
-          <p class="text-xs text-emerald-800 mt-1">We have logged your email. You will receive exclusive early access notification when international registration opens.</p>
-        </div>
+    <!-- Expression of interest -->
+    <div class="international-form bg-white">
+      <div class="pb-4 mb-6 border-b border-slate-100">
+        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2.5">
+          <i class="fas fa-bell text-blue-600"></i> Register for Priority Launch Notification
+        </h3>
+        <p class="text-xs text-slate-500 mt-1">
+          Submit your team's interest below to receive direct notification and early access the moment international online registration goes live.
+        </p>
       </div>
 
-      <!-- RIGHT: INTERNATIONAL TRACK INTEL & SWITCHER (5 Cols) -->
-      <div class="lg:col-span-5 space-y-6">
+      <form id="intl-interest-form" onsubmit="handleInternationalInterest(event)">
+        <div id="intl-alert-banner" class="p-3 mb-4 rounded-xl text-xs font-semibold hidden"></div>
 
-        <!-- Track Specifications -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-          <h3 class="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-600 flex-shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Virtual Arena Intel
-          </h3>
-
-          <ul class="space-y-3 text-xs text-slate-600">
-            <li class="flex items-start gap-2.5">
-              <i class="fas fa-server text-blue-600 mt-0.5"></i>
-              <div>
-                <strong class="text-slate-900 block">Encrypted WireGuard VPN</strong>
-                Isolated virtual network per team for secure challenge interaction.
-              </div>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <i class="fas fa-clock text-blue-600 mt-0.5"></i>
-              <div>
-                <strong class="text-slate-900 block">24-Hour Non-Stop Action</strong>
-                All 720 challenges across 8 tracks open at the start of the competition.
-              </div>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <i class="fas fa-certificate text-blue-600 mt-0.5"></i>
-              <div>
-                <strong class="text-slate-900 block">Digital Verification</strong>
-                Cryptographically signed e-certificates for all verified participants.
-              </div>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <i class="fab fa-discord text-indigo-600 mt-0.5"></i>
-              <div>
-                <strong class="text-slate-900 block">Official Discord Arena</strong>
-                Direct ticket support and real-time announcement broadcasting.
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Campus Switcher Card -->
-        <div class="bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-6 shadow-sm">
-          <div class="flex items-center gap-2 text-emerald-800 text-xs font-bold uppercase mb-2">
-            <i class="fas fa-building-columns"></i>
-            <span>Indian Student Operatives</span>
+        <div class="space-y-4">
+          <div class="reg-field-group">
+            <label for="intlTeamName" class="reg-label">
+              <span>Team Name</span> <span class="req">*</span>
+            </label>
+            <div class="reg-input-wrap">
+              <i class="fas fa-users reg-input-icon"></i>
+              <input type="text" id="intlTeamName" class="reg-input" placeholder="e.g. GlobalCyberNinjas" required autocomplete="off" />
+            </div>
           </div>
-          <h4 class="text-sm font-extrabold text-slate-900 mb-2">
-            Looking for the On-Campus Competition in Chennai?
-          </h4>
-          <p class="text-xs text-slate-600 leading-relaxed mb-4">
-            If you are a student at an Indian college and can travel to Prathyusha Engineering College, register for the <strong>National Offline Track</strong>. Registration is live now!
-          </p>
-          <a href="/register-national.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00D979] hover:bg-[#00B355] text-slate-950 font-bold text-xs shadow-sm transition">
-            <span>Go to National Registration →</span>
-          </a>
-        </div>
 
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="reg-field-group">
+              <label for="intlLeaderName" class="reg-label">
+                <span>Leader Full Name</span> <span class="req">*</span>
+              </label>
+              <div class="reg-input-wrap">
+                <i class="fas fa-user reg-input-icon"></i>
+                <input type="text" id="intlLeaderName" class="reg-input" placeholder="Primary contact name" required autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="reg-field-group">
+              <label for="intlCountry" class="reg-label">
+                <span>Country</span> <span class="req">*</span>
+              </label>
+              <div class="reg-input-wrap">
+                <i class="fas fa-earth-americas reg-input-icon text-blue-600"></i>
+                <input type="text" id="intlCountry" class="reg-input" placeholder="e.g. United States, Germany, Japan" required autocomplete="off" />
+              </div>
+            </div>
+          </div>
+
+          <div class="reg-field-group">
+            <label for="intlEmail" class="reg-label">
+              <span>Contact Email Address</span> <span class="req">*</span>
+            </label>
+            <div class="reg-input-wrap">
+              <i class="fas fa-envelope reg-input-icon"></i>
+              <input type="email" id="intlEmail" class="reg-input" placeholder="team@domain.com" required autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="reg-field-group">
+              <label for="intlTeamSize" class="reg-label">
+                <span>Estimated Team Size</span>
+              </label>
+              <div class="reg-input-wrap">
+                <i class="fas fa-user-group reg-input-icon"></i>
+                <select id="intlTeamSize" class="reg-select">
+                  <option value="1">1 Member (Solo Operator)</option>
+                  <option value="2">2 Members</option>
+                  <option value="3">3 Members</option>
+                  <option value="4" selected>4 Members (Full Squad)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="reg-field-group">
+              <label for="intlDiscord" class="reg-label">
+                <span>Discord Handle (Optional)</span>
+              </label>
+              <div class="reg-input-wrap">
+                <i class="fab fa-discord reg-input-icon text-indigo-500"></i>
+                <input type="text" id="intlDiscord" class="reg-input" placeholder="username#1234" autocomplete="off" />
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-submit-intl" class="w-full py-3 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+            <i class="fas fa-paper-plane"></i>
+            <span>NOTIFY ME WHEN REGISTRATION OPENS</span>
+          </button>
+        </div>
+      </form>
+
+      <div id="intl-success-msg" class="p-4 mt-4 bg-emerald-50 border border-emerald-200 rounded-xl text-center hidden">
+        <i class="fas fa-circle-check text-emerald-600 text-2xl mb-1 block"></i>
+        <h4 class="text-sm font-bold text-emerald-950">Thank you for registering your interest!</h4>
+        <p class="text-xs text-emerald-800 mt-1">We have logged your email. You will receive exclusive early access notification when international registration opens.</p>
+      </div>
+    </div>
+
+    <!-- Online track details and national registration link -->
+    <div class="international-info">
+
+      <!-- Track Specifications -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+        <h3 class="text-sm font-bold text-slate-900 mb-4 flex items-center gap-2">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-600 flex-shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Virtual Arena Intel
+        </h3>
+
+        <ul class="space-y-3 text-xs text-slate-600">
+          <li class="flex items-start gap-2.5">
+            <i class="fas fa-server text-blue-600 mt-0.5"></i>
+            <div>
+              <strong class="text-slate-900 block">Encrypted WireGuard VPN</strong>
+              Isolated virtual network per team for secure challenge interaction.
+            </div>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i class="fas fa-clock text-blue-600 mt-0.5"></i>
+            <div>
+              <strong class="text-slate-900 block">24-Hour Non-Stop Action</strong>
+              All 720 challenges across 8 tracks open at the start of the competition.
+            </div>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i class="fas fa-certificate text-blue-600 mt-0.5"></i>
+            <div>
+              <strong class="text-slate-900 block">Digital Verification</strong>
+              Cryptographically signed e-certificates for all verified participants.
+            </div>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i class="fab fa-discord text-indigo-600 mt-0.5"></i>
+            <div>
+              <strong class="text-slate-900 block">Official Discord Arena</strong>
+              Direct ticket support and real-time announcement broadcasting.
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Campus Switcher Card -->
+      <div class="bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center gap-2 text-emerald-800 text-xs font-bold uppercase mb-2">
+          <i class="fas fa-building-columns"></i>
+          <span>Indian Student Operatives</span>
+        </div>
+        <h4 class="text-sm font-extrabold text-slate-900 mb-2">
+          Looking for the On-Campus Competition in Chennai?
+        </h4>
+        <p class="text-xs text-slate-600 leading-relaxed mb-4">
+          If you are a student at an Indian college and can travel to Prathyusha Engineering College, register for the <strong>National Offline Track</strong>. Registration is live now!
+        </p>
+        <a href="/register-national.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00D979] hover:bg-[#00B355] text-slate-950 font-bold text-xs shadow-sm transition">
+          <span>Go to National Registration →</span>
+        </a>
       </div>
 
     </div>
@@ -573,6 +567,6 @@
       }
     }
   </script>
-  <script src="/js/warzone-fx.js?v=5.9" defer></script>
+  <script src="/js/warzone-fx.js?v=6.0" defer></script>
 </body>
 </html>

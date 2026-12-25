@@ -8,9 +8,12 @@
   <meta name="description" content="Meet the organizations supporting XPLOITX 2027 and explore sponsorship and community partnership opportunities for the international CTF." />
   <meta name="author" content="Department of Cyber Security, Prathyusha Engineering College" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
-  <link rel="canonical" href="https://www.xploitxctf.me/sponsor" />
-
-  <!-- Open Graph / Social Sharing -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://www.xploitxctf.me/sponsor" />
+  <meta name="twitter:title" content="XPLOITX 2027 Sponsors | Cybersecurity Event Partnerships" />
+  <meta name="twitter:description" content="Meet the organizations supporting XPLOITX 2027 and explore sponsorship and community partnership opportunities for the international CTF." />
+  <meta name="twitter:image" content="https://www.xploitxctf.me/assets/brand/og-xploitx-2027.jpg" />
+  <meta name="twitter:image:alt" content="XPLOITX 2027 — International 24-Hour Cybersecurity CTF, 10–11 February 2027, 720 simultaneous challenges across 8 tracks" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.xploitxctf.me/sponsor" />
   <meta property="og:title" content="XPLOITX 2027 Sponsors | Cybersecurity Event Partnerships" />
@@ -23,16 +26,7 @@
   <meta property="og:image:alt" content="XPLOITX 2027 — International 24-Hour Cybersecurity CTF, 10–11 February 2027, 720 simultaneous challenges across 8 tracks" />
   <meta property="og:site_name" content="XPLOITX 2027" />
   <meta property="og:locale" content="en_US" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://www.xploitxctf.me/sponsor" />
-  <meta name="twitter:title" content="XPLOITX 2027 Sponsors | Cybersecurity Event Partnerships" />
-  <meta name="twitter:description" content="Meet the organizations supporting XPLOITX 2027 and explore sponsorship and community partnership opportunities for the international CTF." />
-  <meta name="twitter:image" content="https://www.xploitxctf.me/assets/brand/og-xploitx-2027.jpg" />
-  <meta name="twitter:image:alt" content="XPLOITX 2027 — International 24-Hour Cybersecurity CTF, 10–11 February 2027, 720 simultaneous challenges across 8 tracks" />
-
-  <!-- Structured Data (JSON-LD) -->
+  <link rel="canonical" href="https://www.xploitxctf.me/sponsor" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -79,8 +73,9 @@
   <script src="/js/tailwind.min.js"></script>
   <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/css/warzone.css?v=10.1" />
-  <link rel="stylesheet" href="/css/sponsor-logos.css?v=2" />
+  <link rel="stylesheet" href="/css/sponsor-logos.css?v=4" />
   <link rel="stylesheet" href="/css/field-guide.css?v=1" media="screen" />
+  <link rel="stylesheet" href="/css/event-ui.css?v=4" media="screen" />
 </head>
 
 <body data-page="sponsor" class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
@@ -200,13 +195,107 @@
       <p class="swiss-page-subtitle">
         Partner with XPLOITX 2027 to connect your organization with elite student cybersecurity operators, ethical hackers, and university engineering leaders across India and worldwide.
       </p>
+      <a class="sponsor-jump" href="#sponsorship-tiers">Become a Sponsor <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
     </div>
   </header>
 
   <!-- MAIN CONTENT -->
   <main class="max-w-7xl mx-auto px-4 sm:px-8 py-10">
+    <section class="sponsor-directory" aria-labelledby="official-title">
+      <h2 class="swiss-section-title" id="official-title">Official <span class="cyber-text-green">Sponsors</span></h2>
+      <div class="partner-directory featured" aria-label="Official Sponsors">
+          <div class="community-partner-card" title="CyberDefenders">
+              <picture class="partner-mark">
+                  <source srcset="/assets/sponsors/CyberDefenders.webp" type="image/webp" />
+                  <img src="/assets/sponsors/CyberDefenders.png" alt="CyberDefenders" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
+              </picture>
+              <div class="partner-caption">
+                  <strong aria-hidden="true">CyberDefenders</strong>
+                  <span>Official Sponsor</span>
+              </div>
+          </div>
+          <div class="community-partner-card" title="ThunderCipher">
+              <picture class="partner-mark">
+                  <img src="/assets/sponsors/ThunderCipher.png" alt="ThunderCipher" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
+              </picture>
+              <div class="partner-caption">
+                  <strong aria-hidden="true">ThunderCipher</strong>
+                  <span>Voucher Sponsor</span>
+              </div>
+          </div>
+          <div class="community-partner-card" title="Hackviser">
+              <picture class="partner-mark hackviser-mark">
+                  <img src="/assets/sponsors/hackviser.svg" alt="Hackviser" class="community-partner-logo" width="201" height="36" decoding="async" loading="lazy" />
+              </picture>
+              <div class="partner-caption">
+                  <strong aria-hidden="true">Hackviser</strong>
+                  <span>Sponsor</span>
+              </div>
+          </div>
+      </div>
+      <h2 class="swiss-section-title">Community <span class="cyber-text-green">Partners</span></h2>
+      <div class="partner-directory community" aria-label="Community Partners">
+          <div class="community-partner-card" title="Secure Worldz">
+              <picture class="partner-mark">
+                  <source srcset="/assets/sponsors/secure_worldz.webp" type="image/webp" />
+                  <img src="/assets/sponsors/secure_worldz.jpg" alt="Secure Worldz" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
+              </picture>
+              <div class="partner-caption">
+                  <strong aria-hidden="true">Secure Worldz</strong>
+                  <span>Community Partner</span>
+              </div>
+          </div>
+          <div class="community-partner-card" title="DragoZ">
+              <picture class="partner-mark">
+                  <source srcset="/assets/sponsors/dragoz.webp" type="image/webp" />
+                  <img src="/assets/sponsors/dragoz.jpg" alt="DragoZ" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
+              </picture>
+              <div class="partner-caption">
+                  <strong aria-hidden="true">DragoZ</strong>
+                  <span>Community Partner</span>
+              </div>
+          </div>
+          <div class="community-partner-card" title="White Hat Hub">
+              <picture class="partner-mark light-mark">
+                  <img src="/assets/sponsors/White-Hub.jpeg" alt="White Hat Hub" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
+              </picture>
+              <div class="partner-caption">
+                  <strong aria-hidden="true">White Hat Hub</strong>
+                  <span>Community Sponsor</span>
+              </div>
+          </div>
+          <div class="community-partner-card" title="Knowafest">
+              <picture class="partner-mark light-mark wide-mark">
+                  <img src="/assets/sponsors/Knowafest.png" alt="Knowafest" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
+              </picture>
+              <div class="partner-caption">
+                  <strong aria-hidden="true">Knowafest</strong>
+                  <span>Community Sponsor</span>
+              </div>
+          </div>
+          <div class="community-partner-card" title="Unstop">
+              <picture class="partner-mark light-mark wide-mark">
+                  <img src="/assets/sponsors/unstop.svg" alt="Unstop" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
+              </picture>
+              <div class="partner-caption">
+                  <strong aria-hidden="true">Unstop</strong>
+                  <span>Community Sponsor</span>
+              </div>
+          </div>
+          <div class="community-partner-card" title="Eventopia">
+              <picture class="partner-mark light-mark wide-mark eventopia-mark">
+                  <img src="/assets/sponsors/Eventopia.jpeg" alt="Eventopia" class="community-partner-logo" width="300" height="100" decoding="async" loading="lazy" />
+              </picture>
+              <div class="partner-caption">
+                  <strong aria-hidden="true">Eventopia</strong>
+                  <span>Community Sponsor</span>
+              </div>
+          </div>
+      </div>
+    </section>
+
     <!-- SPONSORSHIP TIERS -->
-    <section class="mb-12">
+    <section id="sponsorship-tiers" class="mb-12">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
         <div>
           <span class="font-mono font-bold text-[11px] tracking-widest uppercase text-blue-700">PARTNERSHIP TIERS</span>
@@ -432,90 +521,6 @@
         </div>
       </aside>
     </div>
-
-    <section class="sponsor-directory" aria-labelledby="official-title">
-      <h2 class="swiss-section-title" id="official-title">Official <span class="cyber-text-green">Sponsors</span></h2>
-      <div class="partner-directory featured" aria-label="Official Sponsors">
-          <div class="community-partner-card" title="CyberDefenders">
-              <picture class="partner-mark">
-                  <source srcset="/assets/sponsors/CyberDefenders.webp" type="image/webp" />
-                  <img src="/assets/sponsors/CyberDefenders.png" alt="CyberDefenders" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
-              </picture>
-              <div class="partner-caption">
-                  <strong aria-hidden="true">CyberDefenders</strong>
-                  <span>Official Sponsor</span>
-              </div>
-          </div>
-          <div class="community-partner-card" title="ThunderCipher">
-              <picture class="partner-mark">
-                  <img src="/assets/sponsors/ThunderCipher.png" alt="ThunderCipher" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
-              </picture>
-              <div class="partner-caption">
-                  <strong aria-hidden="true">ThunderCipher</strong>
-                  <span>Voucher Sponsor</span>
-              </div>
-          </div>
-      </div>
-      <h2 class="swiss-section-title">Community <span class="cyber-text-green">Partners</span></h2>
-      <div class="partner-directory community" aria-label="Community Partners">
-          <div class="community-partner-card" title="Secure Worldz">
-              <picture class="partner-mark">
-                  <source srcset="/assets/sponsors/secure_worldz.webp" type="image/webp" />
-                  <img src="/assets/sponsors/secure_worldz.jpg" alt="Secure Worldz" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
-              </picture>
-              <div class="partner-caption">
-                  <strong aria-hidden="true">Secure Worldz</strong>
-                  <span>Community Partner</span>
-              </div>
-          </div>
-          <div class="community-partner-card" title="DragoZ">
-              <picture class="partner-mark">
-                  <source srcset="/assets/sponsors/dragoz.webp" type="image/webp" />
-                  <img src="/assets/sponsors/dragoz.jpg" alt="DragoZ" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
-              </picture>
-              <div class="partner-caption">
-                  <strong aria-hidden="true">DragoZ</strong>
-                  <span>Community Partner</span>
-              </div>
-          </div>
-          <div class="community-partner-card" title="White Hat Hub">
-              <picture class="partner-mark light-mark">
-                  <img src="/assets/sponsors/White-Hub.jpeg" alt="White Hat Hub" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
-              </picture>
-              <div class="partner-caption">
-                  <strong aria-hidden="true">White Hat Hub</strong>
-                  <span>Community Sponsor</span>
-              </div>
-          </div>
-          <div class="community-partner-card" title="Knowafest">
-              <picture class="partner-mark light-mark wide-mark">
-                  <img src="/assets/sponsors/Knowafest.png" alt="Knowafest" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
-              </picture>
-              <div class="partner-caption">
-                  <strong aria-hidden="true">Knowafest</strong>
-                  <span>Community Sponsor</span>
-              </div>
-          </div>
-          <div class="community-partner-card" title="Unstop">
-              <picture class="partner-mark light-mark wide-mark">
-                  <img src="/assets/sponsors/unstop.svg" alt="Unstop" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
-              </picture>
-              <div class="partner-caption">
-                  <strong aria-hidden="true">Unstop</strong>
-                  <span>Community Sponsor</span>
-              </div>
-          </div>
-          <div class="community-partner-card" title="Eventopia">
-              <picture class="partner-mark light-mark wide-mark eventopia-mark">
-                  <img src="/assets/sponsors/Eventopia.jpeg" alt="Eventopia" class="community-partner-logo" width="300" height="100" decoding="async" loading="lazy" />
-              </picture>
-              <div class="partner-caption">
-                  <strong aria-hidden="true">Eventopia</strong>
-                  <span>Community Sponsor</span>
-              </div>
-          </div>
-      </div>
-    </section>
   </main>
 
   <div class="swiss-event-ticker" role="region" aria-label="Event Announcements">
@@ -632,7 +637,7 @@
   <script src="/js/config.js"></script>
   <script src="/js/script.js?v=5.0"></script>
   <script src="/js/sponsor.js?v=1.0"></script>
-  <script src="/js/warzone-fx.js?v=5.9" defer></script>
+  <script src="/js/warzone-fx.js?v=6.0" defer></script>
 </body>
 
 </html>

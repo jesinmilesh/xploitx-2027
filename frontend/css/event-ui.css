@@ -1,0 +1,109 @@
+/* Shared reading and interaction styles. Retain the campaign artwork and brand palette. */
+:root { --signal-light: #ff9459; }
+body { -webkit-font-smoothing: antialiased; }
+body :is(button,a,input,select,textarea,summary):focus-visible {
+  outline: 2px solid #ff9b68 !important;
+  outline-offset: 3px;
+}
+body :is(h1,h2,h3) { text-wrap: balance; }
+body :is(main,footer) p { text-wrap: pretty; }
+header.sticky { border-bottom-color: #272c32 !important; }
+#desktop-navbar-links {
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: clamp(15px,1.65vw,29px);
+}
+#desktop-navbar-links a, header.sticky > div:first-child > div :is(a,button) {
+  font: 600 clamp(13px,1vw,15px)/1.35 var(--wz-font-display) !important;
+  letter-spacing: -.015em;
+  text-transform: none;
+}
+#desktop-navbar-links a { color: #d4d9df !important; }
+#desktop-navbar-links a:is(.active,[aria-current="page"],:hover) { color: var(--signal-light) !important; }
+#desktop-navbar-links a .nav-active-indicator { height: 2px; }
+header.sticky > div:first-child > div :is(a,button) { border-radius: 5px; }
+header.sticky a.bg-xGreen { clip-path: none; gap: 9px; }
+#mobile-nav-drawer nav a { font: 600 15px/1.5 var(--wz-font-display); text-transform: none; letter-spacing: 0; min-height: 44px; }
+#mobile-nav-drawer > div:last-child { overscroll-behavior: contain; overflow-y: auto; }
+#mobile-nav-drawer :is(#mobile-nav-close, #mobile-menu-close) { width: 40px; height: 40px; }
+#mobile-nav-menu { max-height: 70dvh; overflow-y: auto; }
+@media (min-width: 1024px) and (max-width: 1250px) {
+  header.sticky { padding-inline: 2.1vw !important; }
+  #desktop-navbar-links { gap: 1.28vw; }
+  header.sticky > div:first-child { gap: 10px; }
+  header.sticky > div:first-child > div :is(a,button) { padding-inline: 10px; }
+}
+@media (max-width: 639px) {
+  header.sticky > div:first-child > div :is(a,button) { font-size: 12px !important; padding-inline: 9px; }
+  header.sticky a.bg-xGreen::after { display: none; }
+  #hamburger-btn, #mobile-menu-toggle { min-width: 40px; }
+}
+@media (max-width: 375px) {
+  header.sticky a[href="/portal.html"]:not(.swiss-nav-pill) { display: none; }
+}
+/* Keep the battlefield in the lead photography and the text clear of the background. */
+#home .wz-hero-title span {
+  max-width: 100%;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+#home .wz-hero-lead { color: #e1e4e8; line-height: 1.6; }
+.wz-hero-title { letter-spacing: -.005em; }
+#home .wz-classification { color: #ff985e; }
+#home .wz-cta-row > a {
+  text-transform: none;
+  font: 650 clamp(14px,1.06vw,17px)/1.4 var(--wz-font-display) !important;
+  letter-spacing: -.015em;
+  border-radius: 6px;
+  clip-path: none;
+}
+#home .wz-cta-row > .wz-cta-secondary { border-color: #ffffff61; }
+#home .wz-cta-ghost { color: #e5e9ed !important; }
+#home .wz-squad-hud { background: #0b0e12cf; border: 1px solid #ffffff30; border-radius: 6px; }
+#home .wz-squad-hud::before, #home .wz-squad-hud::after { display: none; }
+#home .wz-mission-strip { background: #0c0f13; }
+#home .wz-stat-label { letter-spacing: .06em; }
+#home .wz-stat-sub, #home .wz-cd-unit { color: #b8c0ca; }
+#main-content :is(#sponsors,#community-partners) h2 { font-size: clamp(31px,2.8vw,44px) !important; }
+#main-content :is(#sponsors,#community-partners) p { color: #bac4cf !important; line-height: 1.55; font-size: 15px; }
+#main-content :is(#sponsors,#community-partners) a { font-weight: 650; }
+#main-content .tilt-card { transform: none !important; }
+body .swiss-event-ticker {
+  background: #0d1014 !important;
+  border-block: 1px solid #242930;
+}
+.swiss-event-ticker :is(.swiss-ticker-track) { animation-duration: 84s; }
+.swiss-event-ticker:is(:hover,:focus-within) .swiss-ticker-track { animation-play-state: paused; }
+body .swiss-footer { background: #090b0e !important; }
+body .swiss-footer :is(.swiss-footer-brand p,.swiss-footer-links-col li a) { font-size: 14px; line-height: 1.65; }
+body .swiss-footer .swiss-footer-links-col h4 { letter-spacing: .015em; }
+.swiss-footer .event-sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c6cfd9;
+  font: 550 13px/1.5 var(--wz-font-display);
+  min-height: 40px;
+  margin-top: 10px;
+}
+.event-sound[aria-pressed=true] i, .swiss-footer .event-sound:hover { color: var(--signal-light); }
+body[data-page] #wz-theater-backdrop { opacity: .14; }
+body[data-page] .swiss-page-header .wz-squad-hud, .guide-search input { border-radius: 6px; }
+body[data-page] .swiss-page-header .wz-squad-hud::before,
+body[data-page] .swiss-page-header .wz-squad-hud::after { display: none; }
+body[data-page] .swiss-page-header .swiss-page-subtitle { line-height: 1.65 !important; }
+body[data-page] .swiss-page-header .swiss-page-title { letter-spacing: -.004em !important; }
+body[data-page] main :is(.swiss-track-card,.swiss-card-white,.swiss-podium-card,.rb-detail-item,.rb-overview-card,.bg-white,.reg-card,.reg-sidebar-card,.swiss-accordion-item) {
+  border-radius: 10px !important;
+}
+[data-page="prizes"] main .prize-summary .cash-breakdown { display: block; color: #bdc7d2; font-size: 15px; }
+.cash-breakdown strong { display: block; color: white; font-weight: 600; }
+.cash-breakdown + .cash-breakdown { margin-top: 12px; }
+@media (max-width: 760px) {
+  #home .wz-hero-title { font-size: 8.65vw; }
+  #home .wz-cta-row > a { font-size: clamp(12px,3.4vw,15px) !important; }
+  #home .wz-stat-label { font-size: clamp(9px,2.35vw,11px); gap: 4px; letter-spacing: .015em; }
+  #home .wz-stat-label svg { width: 14px; }
+  #home .wz-stat-sub { line-height: 1.5; }
+  .reg-page-body input:not([type="checkbox"]):not([type="radio"]), .reg-page-body select { font-size: 16px !important; }
+}
