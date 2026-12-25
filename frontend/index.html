@@ -91,25 +91,12 @@
   </script>
 
   <!-- Preload LCP Hero Backdrop & Brand Logo -->
-  <link rel="preload" as="image" href="/assets/brand/warzone_hero_bg.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="/assets/brand/cyber-front.webp" type="image/webp" fetchpriority="high" />
   <link rel="preload" as="image" href="/assets/brand/xploitx_logo.webp" type="image/webp" />
   <link rel="stylesheet" href="/css/tailwind.css?v=4.5" />
   <link rel="stylesheet" href="/css/styles.min.css?v=4.5" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="/css/styles.min.css?v=4.5" /></noscript>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /></noscript>
-
-  <!-- Google Fonts & CDN Preconnect -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap"
-    rel="stylesheet"
-    media="print"
-    onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" /></noscript>
-
+  <link rel="stylesheet" href="/css/fontawesome.min.css?v=6.4.0" />
   <link rel="icon" type="image/jpeg" href="/assets/brand/Favicon.jpeg" />
   <link rel="apple-touch-icon" href="/assets/brand/Favicon.jpeg" />
 
@@ -290,75 +277,6 @@
       }
       .community-marquee-dup {
         display: none;
-      }
-    }
-
-    /* Mobile Infinite Scrolling Marquee for Challenge Tracks & Five Phases (matches Community Partners) */
-    .mobile-marquee-dup {
-      display: none;
-    }
-    @media (max-width: 639px) {
-      .mobile-marquee-wrap {
-        position: relative;
-        overflow: hidden;
-        width: 100%;
-        padding: 8px 0 12px;
-        -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
-        mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
-      }
-      .mobile-marquee-track {
-        display: flex;
-        width: max-content;
-        animation: communityPartnerScroll 30s linear infinite;
-        will-change: transform;
-      }
-      .mobile-marquee-phases .mobile-marquee-track {
-        animation-duration: 24s;
-      }
-      .mobile-marquee-wrap:hover .mobile-marquee-track,
-      .mobile-marquee-wrap:active .mobile-marquee-track {
-        animation-play-state: paused;
-      }
-      .mobile-marquee-group,
-      .mobile-marquee-dup {
-        display: flex !important;
-        flex-wrap: nowrap;
-        align-items: stretch;
-        gap: 16px;
-        padding-right: 16px;
-        flex-shrink: 0;
-      }
-      .mobile-marquee-tracks .tilt-card {
-        width: 248px;
-        min-height: 176px;
-        flex-shrink: 0;
-      }
-      .mobile-marquee-phases .tilt-card {
-        width: 210px;
-        min-height: 148px;
-        flex-shrink: 0;
-      }
-    }
-    @media (max-width: 639px) and (prefers-reduced-motion: reduce) {
-      .mobile-marquee-wrap {
-        -webkit-mask-image: none;
-        mask-image: none;
-      }
-      .mobile-marquee-track {
-        animation: none;
-        width: 100%;
-      }
-      .mobile-marquee-group {
-        display: grid !important;
-        width: 100%;
-        padding-right: 0;
-      }
-      .mobile-marquee-tracks .tilt-card,
-      .mobile-marquee-phases .tilt-card {
-        width: auto;
-      }
-      .mobile-marquee-dup {
-        display: none !important;
       }
     }
 
@@ -550,13 +468,14 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="/css/warzone.min.css?v=9.7" />
+  <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/warzone.min.css?v=10.1" />
 </head>
 
 <body class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
 
   <!-- ==================== XPLOITX DETERMINISTIC 4-SECOND INTRO TRANSITION ==================== -->
-  <div id="xploitx-intro-overlay" class="xploitx-intro-overlay" role="dialog" aria-label="XPLOITX Intro" aria-modal="true">
+  <div id="xploitx-intro-overlay" class="xploitx-intro-overlay" style="display:none" role="dialog" aria-label="XPLOITX Intro" aria-modal="true">
     <canvas id="intro-canvas" class="intro-canvas"></canvas>
 
     <!-- Subtle X-shaped Light Effect -->
@@ -587,25 +506,6 @@
       <span class="intro-skip-arrow">→</span>
     </button>
   </div>
-  <script>
-    (function() {
-      try {
-        var forceIntro = sessionStorage.getItem('xploitx_force_intro') === 'true' || 
-                         (window.location.search && window.location.search.indexOf('intro=1') !== -1);
-        if (!forceIntro) {
-          if (sessionStorage.getItem('xploitx_intro_seen') === 'true' || 
-              (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-            var intro = document.getElementById('xploitx-intro-overlay');
-            if (intro) {
-              intro.style.display = 'none';
-              intro.remove();
-            }
-          }
-        }
-      } catch (e) {}
-    })();
-  </script>
-
   <!-- DECORATIVE SWISS GRID CROSSHAIRS (+) -->
   <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
     <span aria-hidden="true" class="absolute top-28 left-6 sm:left-10 text-slate-300 font-mono text-sm select-none">+</span>
@@ -616,7 +516,7 @@
     <span aria-hidden="true" class="absolute bottom-72 right-6 sm:right-10 text-blue-500/60 font-mono text-base select-none">+</span>
   </div>
 
-  <!-- FLOATING REGISTER CTA (03 ESPORTS GRADIENT EDITION) -->
+  <!-- Persistent registration link -->
   <a href="/register.html" class="register-floating-btn" id="floating-reg-btn" title="Join The CTF - Register Now">
     <div class="esports-btn-inner">
       <div class="esports-main-body">
@@ -647,8 +547,8 @@
     </div>
   </a>
 
-  <!-- TOP INSTITUTIONAL COLLEGE HEADER (CLEAN SWISS LIGHT 3-TIER ARCHITECTURE) -->
-  <header class="swiss-institutional-header" role="banner">
+  <!-- Host institution and accreditations -->
+  <section class="swiss-institutional-header" aria-label="Prathyusha Engineering College">
     <!-- Tier 1: College Branding Strip -->
     <div class="swiss-college-branding">
       <div class="swiss-branding-container">
@@ -676,39 +576,9 @@
         </picture>
       </div>
     </div>
+  </section>
 
-    <!-- Tier 3: XPLOITX Event Ticker -->
-    <div class="swiss-event-ticker" role="region" aria-label="Event Announcements">
-      <div class="swiss-ticker-track">
-        <div class="swiss-ticker-group">
-          <span>NATIONAL &amp; INTERNATIONAL HYBRID CTF</span>
-          <span class="ticker-dot">•</span>
-          <span>NATIONAL OFFLINE @ PRATHYUSHA ENGINEERING COLLEGE</span>
-          <span class="ticker-dot">•</span>
-          <span>INTERNATIONAL ONLINE TRACK</span>
-          <span class="ticker-dot">•</span>
-          <span>24-HOUR CYBERSECURITY ARENA</span>
-          <span class="ticker-dot">•</span>
-          <span>XPLOITX 2027 NATIONAL</span>
-          <span class="ticker-dot">•</span>
-        </div>
-        <div class="swiss-ticker-group" aria-hidden="true">
-          <span>NATIONAL &amp; INTERNATIONAL HYBRID CTF</span>
-          <span class="ticker-dot">•</span>
-          <span>NATIONAL OFFLINE @ PRATHYUSHA ENGINEERING COLLEGE</span>
-          <span class="ticker-dot">•</span>
-          <span>INTERNATIONAL ONLINE TRACK</span>
-          <span class="ticker-dot">•</span>
-          <span>24-HOUR CYBERSECURITY ARENA</span>
-          <span class="ticker-dot">•</span>
-          <span>XPLOITX 2027 NATIONAL</span>
-          <span class="ticker-dot">•</span>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- SWISS LIGHT TOP NAVIGATION (RESPONSIVE WHITE NAVBAR) -->
+  <!-- Event navigation -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.05)] py-2 sm:py-3 px-3 sm:px-8">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
       <!-- Left: XPLOITX Logo -->
@@ -731,7 +601,7 @@
       <!-- Right: Team Portal, Register, & Mobile Hamburger -->
       <div class="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
         <a href="/portal.html" class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-[11px] xs:text-xs sm:text-sm transition shadow-sm whitespace-nowrap min-h-[38px]">
-          <svg class="w-3.5 h-3.5 shrink-0" style="color: #D4A853;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
             <circle cx="9" cy="11" r="2.2"></circle>
             <path stroke-linecap="round" d="M6.5 16.5c.8-1.5 4.2-1.5 5 0M14 10h4M14 14h3"></path>
@@ -810,12 +680,12 @@
   <!-- MAIN CONTENT CONTAINER (ACCESSIBILITY LANDMARK) -->
   <main id="main-content">
 
-  <!-- 2. HERO SECTION (FULL-BLEED 35MM WW3 CYBER MOBILIZATION BATTLEFIELD) -->
+  <!-- Event briefing -->
   <section id="home" class="wz-hero-bleed">
-    <!-- Full-Bleed Tactical Battlefield Soldiers Backdrop + Scrim -->
+    <!-- Battlefield artwork -->
     <div class="wz-hero-bg-wrap" aria-hidden="true">
       <picture class="block w-full h-full">
-        <source srcset="/assets/brand/warzone_hero_bg.webp" type="image/webp" />
+        <source srcset="/assets/brand/cyber-front.webp" type="image/webp" />
         <img src="/assets/brand/warzone_hero_bg.jpg" alt="" class="wz-hero-bg-img" width="1600" height="894" fetchpriority="high" decoding="async" />
       </picture>
       <div class="wz-hero-scrim"></div>
@@ -827,28 +697,86 @@
     <!-- Layered Foreground Composition -->
     <div class="wz-hero-inner">
       <div class="wz-hero-grid">
-        <!-- Left Column: Crisp Editorial WW3 Briefing & Actions -->
+        <!-- Mission and actions -->
         <div class="wz-hero-copy">
-          <div class="wz-classification-pill wz-seq wz-seq-1">
+          <div class="wz-classification">
             <span class="wz-pulse-dot" aria-hidden="true"></span>
             <span>XPLOITX 3RD EDITION &middot; WWIII CYBER WARFARE CTF</span>
           </div>
 
           <h1 class="sr-only">XPLOITX 2.0 (3rd Edition / 2027) National &amp; International Cyber Security Capture The Flag Competition</h1>
 
-          <div class="wz-seq wz-seq-2">
+          <div class="wz-briefing">
             <h2 class="wz-hero-title">
-              The Battlefield Is Digital.<br />
-              <span class="wz-title-brass">Soldiers Deploy Here.</span>
+              <span>The Battlefield Is Digital.</span>
+              <span class="wz-title-signal">Soldiers Deploy Here.</span>
             </h2>
             <p class="wz-hero-lead">
               The mission is real &mdash; only the prepared prevail. Enlisted cyber squads operate for 24 continuous hours at <strong>Prathyusha Engineering College</strong> and allied global sectors.
             </p>
           </div>
 
-          <!-- Clean Architectural Telemetry Strip -->
-          <div class="wz-stat-grid wz-seq wz-seq-3">
-            <article class="wz-stat-card wz-accent-amber">
+          <!-- Primary Hero CTAs -->
+          <div class="wz-cta-row">
+            <a href="/register.html" class="wz-cta-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="8"/><path d="M12 0v7M12 17v7M0 12h7M17 12h7"/><circle cx="12" cy="12" r="1"/>
+              </svg>
+              <span>Enlist Your Squad</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="/portal.html" class="wz-cta-secondary">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+                <circle cx="9" cy="11" r="2.2"></circle>
+                <path stroke-linecap="round" d="M6.5 16.5c.8-1.5 4.2-1.5 5 0M14 10h4M14 14h3"></path>
+              </svg>
+              <span>Command Portal</span>
+            </a>
+            <a href="/challenges.html" class="wz-cta-ghost">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M5 3h9l5 5v13H5zM14 3v6h5M8 12h8M8 16h6"/>
+              </svg>
+              <span>Mission Briefings</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Sector telemetry -->
+        <div class="wz-hero-visual-col">
+          <div class="wz-squad-hud">
+            <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-white/10">
+              <span class="flex items-center gap-2 font-semibold tracking-wider"><span class="wz-pulse-dot is-neon" aria-hidden="true"></span>SECTOR TELEMETRY</span>
+              <span class="tracking-widest">3RD EDITION</span>
+            </div>
+            <div class="flex items-center gap-3.5">
+              <div class="wz-radar-scope" aria-hidden="true">
+                <div class="wz-radar-sweep"></div>
+              </div>
+              <picture class="wz-globe-chip">
+                <source srcset="/assets/brand/cyber_globe_art.webp" type="image/webp" />
+                <img src="/assets/brand/cyber_globe_art.png" alt="Global Cyber CTF Network" class="w-full h-full object-contain animate-float-globe" width="40" height="40" />
+              </picture>
+              <div class="grid grid-cols-2 gap-3 flex-1 min-w-0">
+                <div>
+                  <div class="text-[9.5px] tracking-wider">ON-SITE SECTOR</div>
+                  <div class="text-white font-semibold mt-0.5">PEC CHENNAI</div>
+                </div>
+                <div>
+                  <div class="text-[9.5px] tracking-wider">REMOTE SECTOR</div>
+                  <div class="font-semibold mt-0.5">GLOBAL ONLINE</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wz-mission-strip">
+        <div class="wz-mission-data">
+          <!-- Mission statistics -->
+          <div class="wz-stat-grid">
+            <article class="wz-stat-card">
               <div class="wz-stat-label">
                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <circle cx="12" cy="12" r="9"></circle>
@@ -860,7 +788,7 @@
               <div class="wz-stat-sub">Feb 10&ndash;11 &middot; Non-Stop</div>
             </article>
 
-            <article class="wz-stat-card wz-accent-emerald">
+            <article class="wz-stat-card">
               <div class="wz-stat-label">
                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9a5 5 0 0010 0V4H7v8zM7 6H4v2a3 3 0 003 3m10-5h3v2a3 3 0 01-3 3"></path>
@@ -871,7 +799,7 @@
               <div class="wz-stat-sub">Cash &amp; Bounties</div>
             </article>
 
-            <article class="wz-stat-card wz-accent-cyan">
+            <article class="wz-stat-card">
               <div class="wz-stat-label">
                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3.5v5.5c0 4.9-3.4 9.2-8 10.5-4.6-1.3-8-5.6-8-10.5V6.5L12 3z"></path>
@@ -883,8 +811,8 @@
             </article>
           </div>
 
-          <!-- Unified Live Launch Chronometer -->
-          <div id="launch-countdown-hud" class="wz-countdown-shell wz-seq wz-seq-3">
+          <!-- Countdown -->
+          <div id="launch-countdown-hud" class="wz-countdown-shell">
             <div class="wz-countdown-panel">
               <div class="wz-countdown-row">
                 <div class="wz-cd-cell">
@@ -912,60 +840,41 @@
               </div>
             </div>
           </div>
-
-          <!-- Primary Hero CTAs -->
-          <div class="wz-cta-row wz-seq wz-seq-4">
-            <a href="/register.html" class="wz-cta-primary">
-              <span>Enlist Your Squad</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-            <a href="/portal.html" class="wz-cta-secondary">
-              <svg class="w-4 h-4 shrink-0" style="color: #D4A853;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
-                <circle cx="9" cy="11" r="2.2"></circle>
-                <path stroke-linecap="round" d="M6.5 16.5c.8-1.5 4.2-1.5 5 0M14 10h4M14 14h3"></path>
-              </svg>
-              <span>Command Portal</span>
-            </a>
-            <a href="/challenges.html" class="wz-cta-ghost">
-              <span>Mission Briefings</span>
-            </a>
-          </div>
         </div>
-
-        <!-- Right Column: Tactical Soldiers + Harmonized Sector Telemetry -->
-        <div class="wz-hero-visual-col wz-seq wz-seq-4">
-          <div class="wz-squad-hud w-full">
-            <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-white/10">
-              <span class="flex items-center gap-2 font-semibold tracking-wider" style="color: #E6BD6A;"><span class="wz-pulse-dot is-neon" aria-hidden="true"></span>SECTOR TELEMETRY</span>
-              <span class="tracking-widest" style="color: #8B95A1;">3RD EDITION</span>
-            </div>
-            <div class="flex items-center gap-3.5">
-              <div class="wz-radar-scope" aria-hidden="true">
-                <div class="wz-radar-sweep"></div>
-              </div>
-              <picture class="wz-globe-chip shrink-0 w-10 h-10 flex items-center justify-center">
-                <source srcset="/assets/brand/cyber_globe_art.webp" type="image/webp" />
-                <img src="/assets/brand/cyber_globe_art.png" alt="Global Cyber CTF Network" class="w-full h-full object-contain animate-float-globe" width="40" height="40" />
-              </picture>
-              <div class="grid grid-cols-2 gap-3 flex-1 min-w-0">
-                <div>
-                  <div class="text-[9.5px] tracking-wider" style="color: #8B95A1;">ON-SITE SECTOR</div>
-                  <div class="text-white font-semibold mt-0.5">PEC CHENNAI</div>
-                </div>
-                <div>
-                  <div class="text-[9.5px] tracking-wider" style="color: #8B95A1;">REMOTE SECTOR</div>
-                  <div class="font-semibold mt-0.5" style="color: #E6BD6A;">GLOBAL ONLINE</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- 3. 5-COLUMN FLOATING INFO STRIP -->
+    <!-- XPLOITX event announcements -->
+    <div class="swiss-event-ticker" role="region" aria-label="Event Announcements">
+      <div class="swiss-ticker-track">
+        <div class="swiss-ticker-group">
+          <span>NATIONAL &amp; INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>NATIONAL OFFLINE @ PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
+          <span>INTERNATIONAL ONLINE TRACK</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY ARENA</span>
+          <span class="ticker-dot">•</span>
+          <span>XPLOITX 2027 NATIONAL</span>
+          <span class="ticker-dot">•</span>
+        </div>
+        <div class="swiss-ticker-group" aria-hidden="true">
+          <span>NATIONAL &amp; INTERNATIONAL HYBRID CTF</span>
+          <span class="ticker-dot">•</span>
+          <span>NATIONAL OFFLINE @ PRATHYUSHA ENGINEERING COLLEGE</span>
+          <span class="ticker-dot">•</span>
+          <span>INTERNATIONAL ONLINE TRACK</span>
+          <span class="ticker-dot">•</span>
+          <span>24-HOUR CYBERSECURITY ARENA</span>
+          <span class="ticker-dot">•</span>
+          <span>XPLOITX 2027 NATIONAL</span>
+          <span class="ticker-dot">•</span>
+        </div>
+      </div>
+    </div>
+
+  <!-- Participation details -->
   <section id="about" class="max-w-7xl mx-auto px-4 sm:px-8 mt-2">
     <div class="bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/90 shadow-[0_12px_35px_rgba(15,23,42,0.06)] p-5 sm:p-6">
       <div class="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 lg:gap-0 lg:divide-x divide-slate-200">
@@ -1069,8 +978,8 @@
       </a>
     </div>
 
-    <!-- 8 Challenge Cards Grid (2 Rows of 4 on Desktop/Tablet, Marquee on Mobile) -->
-    <div class="mobile-marquee-wrap mobile-marquee-tracks" data-mobile-marquee>
+    <!-- 8 Challenge Cards Grid (2 Rows of 4 on Desktop/Tablet, Swipe on Mobile) -->
+    <div class="mobile-marquee-wrap mobile-marquee-tracks">
       <div class="mobile-marquee-track">
         <div class="mobile-marquee-group grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       
@@ -1092,7 +1001,7 @@
           </svg>
         </div>
         <div class="tilt-card-inner relative z-10 max-w-[56%]">
-          <div class="font-mono text-[9.5px] uppercase tracking-wider mb-0.5" style="color: #D4A853;">Infiltration Zone</div>
+          <div class="font-mono text-[9.5px] uppercase tracking-wider mb-0.5 text-emerald-600">Infiltration Zone</div>
           <h3 class="font-display font-bold text-[15px] sm:text-base text-slate-950 group-hover:text-emerald-600 transition-colors leading-tight">Web</h3>
           <p class="text-[11.5px] sm:text-xs text-slate-600 leading-snug mt-1">Exploit web vulnerabilities</p>
         </div>
@@ -1138,7 +1047,7 @@
           </svg>
         </div>
         <div class="tilt-card-inner relative z-10 max-w-[56%]">
-          <div class="font-mono text-[9.5px] uppercase tracking-wider mb-0.5" style="color: #D4A853;">Network Warfare</div>
+          <div class="font-mono text-[9.5px] uppercase tracking-wider mb-0.5 text-emerald-600">Network Warfare</div>
           <h3 class="font-display font-bold text-[15px] sm:text-base text-slate-950 group-hover:text-blue-600 transition-colors leading-tight">Network</h3>
           <p class="text-[11.5px] sm:text-xs text-slate-600 leading-snug mt-1">Protocols & traffic analysis</p>
         </div>
@@ -1162,7 +1071,7 @@
           </svg>
         </div>
         <div class="tilt-card-inner relative z-10 max-w-[56%]">
-          <div class="font-mono text-[9.5px] uppercase tracking-wider mb-0.5" style="color: #D4A853;">Evidence Recovery</div>
+          <div class="font-mono text-[9.5px] uppercase tracking-wider mb-0.5 text-emerald-600">Evidence Recovery</div>
           <h3 class="font-display font-bold text-[13.5px] sm:text-[14.5px] text-slate-950 group-hover:text-emerald-600 transition-colors leading-tight">Digital Forensics</h3>
           <p class="text-[11.5px] sm:text-xs text-slate-600 leading-snug mt-1">Investigate digital evidence</p>
         </div>
@@ -1186,7 +1095,7 @@
           </svg>
         </div>
         <div class="tilt-card-inner relative z-10 max-w-[56%]">
-          <div class="font-mono text-[9.5px] uppercase tracking-wider mb-0.5" style="color: #D4A853;">Reconnaissance</div>
+          <div class="font-mono text-[9.5px] uppercase tracking-wider mb-0.5 text-emerald-600">Reconnaissance</div>
           <h3 class="font-display font-bold text-[15px] sm:text-base text-slate-950 group-hover:text-blue-600 transition-colors leading-tight">OSINT</h3>
           <p class="text-[11.5px] sm:text-xs text-slate-600 leading-snug mt-1">Open source intelligence</p>
         </div>
@@ -1210,7 +1119,7 @@
           </svg>
         </div>
         <div class="tilt-card-inner relative z-10 max-w-[56%]">
-          <div class="font-mono text-[9.5px] uppercase tracking-wider mb-0.5" style="color: #D4A853;">Cipher Intelligence</div>
+          <div class="font-mono text-[9.5px] uppercase tracking-wider mb-0.5 text-emerald-600">Cipher Intelligence</div>
           <h3 class="font-display font-bold text-[14px] sm:text-[15px] text-slate-950 group-hover:text-red-600 transition-colors leading-tight">Cryptography</h3>
           <p class="text-[11.5px] sm:text-xs text-slate-600 leading-snug mt-1">Break, analyse & build ciphers</p>
         </div>
@@ -1233,7 +1142,7 @@
           </svg>
         </div>
         <div class="tilt-card-inner relative z-10 max-w-[56%]">
-          <div class="font-mono text-[9.5px] uppercase tracking-wider mb-0.5" style="color: #D4A853;">Covert Operations</div>
+          <div class="font-mono text-[9.5px] uppercase tracking-wider mb-0.5 text-emerald-600">Covert Operations</div>
           <h3 class="font-display font-bold text-[14px] sm:text-[15px] text-slate-950 group-hover:text-emerald-600 transition-colors leading-tight">Steganography</h3>
           <p class="text-[11.5px] sm:text-xs text-slate-600 leading-snug mt-1">Hidden payloads & deep analysis</p>
         </div>
@@ -1259,7 +1168,7 @@
           </svg>
         </div>
         <div class="tilt-card-inner relative z-10 max-w-[56%]">
-          <div class="font-mono text-[9.5px] uppercase tracking-wider mb-0.5" style="color: #D4A853;">Special Operations</div>
+          <div class="font-mono text-[9.5px] uppercase tracking-wider mb-0.5 text-emerald-600">Special Operations</div>
           <h3 class="font-display font-bold text-[15px] sm:text-base text-slate-950 group-hover:text-blue-600 transition-colors leading-tight">Misc</h3>
           <p class="text-[11.5px] sm:text-xs text-slate-600 leading-snug mt-1">Unexpected puzzles & AI hacks</p>
         </div>
@@ -1285,8 +1194,8 @@
       Progress through five carefully designed phases with increasing difficulty, culminating in the final release before the event closes.
     </p>
 
-    <!-- 5 Horizontal Phase Cards with Chevron Connectors (Marquee on Mobile) -->
-    <div class="mobile-marquee-wrap mobile-marquee-phases" data-mobile-marquee>
+    <!-- 5 Horizontal Phase Cards with Chevron Connectors (Swipe on Mobile) -->
+    <div class="mobile-marquee-wrap mobile-marquee-phases">
       <div class="mobile-marquee-track">
         <div class="mobile-marquee-group grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-5 gap-4 relative items-stretch">
       
@@ -1404,7 +1313,7 @@
           <span>WW3 HYBRID OPERATIONS // ACTIVE SECTORS</span>
         </div>
         <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-tight">
-          TWO ARENAS. ONE <span style="color: #E6BD6A;">GLOBAL WARZONE.</span>
+          TWO ARENAS. ONE <span class="cyber-text-green">GLOBAL WARZONE.</span>
         </h2>
         <p class="text-slate-300 text-xs sm:text-sm mt-2 leading-relaxed">
           From hardened campus stations at Prathyusha Engineering College to remote global squads worldwide, deployed cyber soldiers fight side-by-side through 24 uninterrupted hours of live exploitation and defense.
@@ -1891,7 +1800,7 @@
     });
   </script>
 
-  <script src="/js/script.min.js?v=4.8" defer></script>
+  <script src="/js/script.min.js?v=5.0" defer></script>
   <script src="/js/warzone-fx.min.js?v=5.9" defer></script>
 </body>
 </html>

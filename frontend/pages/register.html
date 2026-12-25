@@ -7,17 +7,15 @@
     <title>Registration Hub | XPLOITX 2027 - National &amp; International Hybrid CTF</title>
     <meta name="description" content="Select your competition track for XPLOITX 2027: National On-Campus Offline Track at Prathyusha Engineering College, Chennai or International Online Track.">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Share+Tech+Mono&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" /></noscript>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'" /><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" /></noscript>
+  <link rel="stylesheet" href="/css/fontawesome.min.css?v=6.4.0" />
     
     <link rel="stylesheet" href="/css/styles.css?v=4.2">
     <link rel="stylesheet" href="/css/register.css?v=3.2">
     <link rel="icon" type="image/jpeg" href="/assets/brand/Favicon.jpeg">
     <link rel="apple-touch-icon" href="/assets/brand/Favicon.jpeg">
     <script src="/js/tailwind.min.js"></script>
-  <link rel="stylesheet" href="/css/warzone.css?v=9.5" />
+  <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/warzone.css?v=10.1" />
 </head>
 
 <body class="reg-page-body antialiased selection:bg-[#00D979] selection:text-slate-950 relative">
@@ -45,8 +43,8 @@
         </picture>
     </div>
 
-  <!-- ==================== TOP INSTITUTIONAL COLLEGE HEADER (3-TIER ARCHITECTURE) ==================== -->
-  <header class="swiss-institutional-header" role="banner">
+  <!-- Host institution and accreditations -->
+  <section class="swiss-institutional-header" aria-label="Prathyusha Engineering College">
     <!-- Tier 1: College Branding Strip -->
     <div class="swiss-college-branding">
       <div class="swiss-branding-container">
@@ -54,7 +52,7 @@
           <img src="/assets/brand/PEC Logo.webp" alt="Prathyusha Engineering College Seal" class="swiss-college-seal" width="105" height="105" decoding="async" />
         </a>
         <div class="swiss-college-details">
-          <h1 class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</h1>
+          <p class="swiss-college-name">PRATHYUSHA ENGINEERING COLLEGE</p>
           <div class="swiss-college-autonomous">[AN AUTONOMOUS INSTITUTION]</div>
           <div class="swiss-college-accreditation">
             <span class="accred-line">Approved by AICTE &amp; Affiliated to Anna University, NAAC "A" Grade Accredited Institution</span>
@@ -71,35 +69,9 @@
         <img src="/assets/brand/Header(2nd).webp" alt="Institutional Accreditations &amp; Recognitions: Autonomous, IIC, Anna University, NAAC, AICTE, NBA, IdeaLab, GDG, IEEE, Rotaract" class="swiss-partner-logos-img" decoding="async" />
       </div>
     </div>
+  </section>
 
-    <!-- Tier 3: XPLOITX Event Ticker -->
-    <div class="swiss-event-ticker" role="region" aria-label="Event Announcements">
-      <div class="swiss-ticker-track">
-        <div class="swiss-ticker-group">
-          <span>XPLOITX 2027 NATIONAL &amp; INTERNATIONAL HYBRID CTF</span>
-          <span class="ticker-dot">•</span>
-          <span>NATIONAL OFFLINE @ PRATHYUSHA ENGINEERING COLLEGE</span>
-          <span class="ticker-dot">•</span>
-          <span>INTERNATIONAL ONLINE TRACK</span>
-          <span class="ticker-dot">•</span>
-          <span>24-HOUR CYBERSECURITY ARENA</span>
-          <span class="ticker-dot">•</span>
-        </div>
-        <div class="swiss-ticker-group" aria-hidden="true">
-          <span>XPLOITX 2027 NATIONAL &amp; INTERNATIONAL HYBRID CTF</span>
-          <span class="ticker-dot">•</span>
-          <span>NATIONAL OFFLINE @ PRATHYUSHA ENGINEERING COLLEGE</span>
-          <span class="ticker-dot">•</span>
-          <span>INTERNATIONAL ONLINE TRACK</span>
-          <span class="ticker-dot">•</span>
-          <span>24-HOUR CYBERSECURITY ARENA</span>
-          <span class="ticker-dot">•</span>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ==================== SWISS LIGHT TOP NAVIGATION (RESPONSIVE WHITE NAVBAR) ==================== -->
+  <!-- Event navigation -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.05)] py-2 sm:py-3 px-3 sm:px-8">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
       <!-- Left: XPLOITX Logo -->
@@ -410,6 +382,31 @@
 
   </main>
 
+  <div class="swiss-event-ticker" role="region" aria-label="Event Announcements">
+    <div class="swiss-ticker-track">
+      <div class="swiss-ticker-group">
+        <span>XPLOITX 2027 NATIONAL &amp; INTERNATIONAL HYBRID CTF</span>
+        <span class="ticker-dot">•</span>
+        <span>NATIONAL OFFLINE @ PRATHYUSHA ENGINEERING COLLEGE</span>
+        <span class="ticker-dot">•</span>
+        <span>INTERNATIONAL ONLINE TRACK</span>
+        <span class="ticker-dot">•</span>
+        <span>24-HOUR CYBERSECURITY ARENA</span>
+        <span class="ticker-dot">•</span>
+      </div>
+      <div class="swiss-ticker-group" aria-hidden="true">
+        <span>XPLOITX 2027 NATIONAL &amp; INTERNATIONAL HYBRID CTF</span>
+        <span class="ticker-dot">•</span>
+        <span>NATIONAL OFFLINE @ PRATHYUSHA ENGINEERING COLLEGE</span>
+        <span class="ticker-dot">•</span>
+        <span>INTERNATIONAL ONLINE TRACK</span>
+        <span class="ticker-dot">•</span>
+        <span>24-HOUR CYBERSECURITY ARENA</span>
+        <span class="ticker-dot">•</span>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== SWISS LIGHT FOOTER ==================== -->
   <footer class="swiss-footer">
     <div class="container">
@@ -476,9 +473,7 @@
     </div>
   </footer>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="/js/script.js?v=4.3"></script>
+  <script src="/js/script.js?v=5.0"></script>
   <script src="/js/warzone-fx.js?v=5.9" defer></script>
 </body>
 </html>

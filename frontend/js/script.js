@@ -30,7 +30,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initSwissCrosshairs();
     init3DTiltCards();
     initLogoIntroTriggers();
-    initMobileSectionMarquees();
 });
 
 
@@ -75,7 +74,6 @@ function ensureIntroOverlay() {
 }
 
 function initDeterministicIntro(forceReplay = false) {
-    const SESSION_KEY = 'xploitx_intro_seen';
     const FORCE_KEY = 'xploitx_force_intro';
 
     // Check if force replay requested via flag or URL parameter
@@ -91,18 +89,10 @@ function initDeterministicIntro(forceReplay = false) {
         isForced = true;
     }
 
-    // 1. Safe session storage check
-    let hasSeenIntro = false;
-    try {
-        hasSeenIntro = sessionStorage.getItem(SESSION_KEY) === 'true';
-    } catch (e) {
-        hasSeenIntro = false;
-    }
-
-    // 2. Accessibility: Reduced motion check
+    // Respect the motion preference, including on replay.
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 3. Route check: Only eligible on the homepage (index.html)
+    // Route check: Only eligible on the homepage (index.html)
     const rawPath = window.location.pathname.toLowerCase();
     let pageName = rawPath.split('/').filter(Boolean).pop() || 'index.html';
     if (pageName === '' || pageName === '/' || rawPath.endsWith('/')) {
@@ -114,17 +104,14 @@ function initDeterministicIntro(forceReplay = false) {
     }
     const isHomePage = (pageName === 'index.html');
 
-    // If subpage, or (already seen and not forced), or reduced motion:
-    if (!isHomePage || (!isForced && hasSeenIntro) || prefersReducedMotion) {
+    // Show the intro on request via the brand logo or ?intro=1.
+    if (!isHomePage || !isForced || prefersReducedMotion) {
         const existingOverlay = document.getElementById('xploitx-intro-overlay');
         if (existingOverlay && existingOverlay.parentNode) {
             existingOverlay.remove();
         }
         document.documentElement.classList.remove('intro-locked');
         document.body.classList.remove('intro-locked');
-        try {
-            sessionStorage.setItem(SESSION_KEY, 'true');
-        } catch (e) {}
         window.dispatchEvent(new CustomEvent('xploitx:entered_index'));
         return;
     }
@@ -135,9 +122,7 @@ function initDeterministicIntro(forceReplay = false) {
     overlay.style.display = 'flex';
     overlay.classList.remove('intro-fade-out-fast');
 
-    if (isForced) {
-        window.scrollTo({ top: 0, behavior: 'instant' });
-    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
 
     // Lock scroll during intro
     document.documentElement.classList.add('intro-locked');
@@ -177,10 +162,6 @@ function initDeterministicIntro(forceReplay = false) {
             cancelAnimationFrame(animationFrameId);
             animationFrameId = null;
         }
-
-        try {
-            sessionStorage.setItem(SESSION_KEY, 'true');
-        } catch (e) {}
 
         window.removeEventListener('resize', handleResize);
         document.removeEventListener('keydown', handleKeyDown);
@@ -1869,7 +1850,7 @@ function initActiveNavbarRoute() {
 }
 
 /* ==========================================================================
-   THREE.JS AMBIENT MOTION + GSAP SCROLL FADE IN/OUT + 3D INTERACTIVE BOXES
+   THREE.JS AMBIENT MOTION + 3D INTERACTIVE BOXES
    ========================================================================== */
 function isLowBandwidthOrReducedMotion() {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true;
@@ -1998,86 +1979,6 @@ function initThreeMotionBackdrop() {
     } catch (e) {}
 }
 
-function loadExternalScript(src) {
-    return new Promise((resolve, reject) => {
-        const existing = document.querySelector(`script[src="${src}"]`);
-        if (existing) {
-            if (existing.dataset.loaded === '1') return resolve();
-            existing.addEventListener('load', () => resolve(), { once: true });
-            existing.addEventListener('error', reject, { once: true });
-            return;
-        }
-        const s = document.createElement('script');
-        s.src = src;
-        s.async = true;
-        s.onload = () => {
-            s.dataset.loaded = '1';
-            resolve();
-        };
-        s.onerror = reject;
-        document.head.appendChild(s);
-    });
-}
-
-async function initScrollMotionGraphics() {
-    if (isLowBandwidthOrReducedMotion()) return;
-    if (window.innerWidth < 1024) return;
-
-    const selectors = [
-        '#about .bg-white\\/95',
-        '.swiss-card-white',
-        '.tilt-card',
-        '.swiss-track-card',
-        '.swiss-podium-card',
-        '.swiss-accordion-item',
-        '.swiss-gallery-item',
-        '.about-patron-card',
-        '.about-alliance-card',
-        '.swiss-section-header-split',
-        '.swiss-table-responsive',
-        '.swiss-phases-chain',
-        '.swiss-footer, footer'
-    ];
-    const targets = Array.from(document.querySelectorAll(selectors.join(',')))
-        .filter((el, idx, arr) => arr.indexOf(el) === idx && !el.closest('#mobile-nav-drawer') && !el.closest('#xploitx-intro-overlay'));
-
-    if (!targets.length) return;
-
-    try {
-        if (typeof gsap === 'undefined') {
-            await loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js');
-        }
-        if (typeof ScrollTrigger === 'undefined') {
-            await loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js');
-        }
-    } catch (_) {
-        return;
-    }
-
-    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-        gsap.registerPlugin(ScrollTrigger);
-        targets.forEach((el) => {
-            const isCard3D = el.hasAttribute('data-3d-flip-card');
-            gsap.from(el, {
-                y: isCard3D ? 18 : 12,
-                duration: 0.4,
-                ease: 'power2.out',
-                clearProps: 'transform',
-                scrollTrigger: {
-                    trigger: el,
-                    start: 'top 96%',
-                    once: true
-                }
-            });
-        });
-        if (document.readyState === 'complete') {
-            ScrollTrigger.refresh();
-        } else {
-            window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
-        }
-    }
-}
-
 function init3DProfileCards() {
     const cards = document.querySelectorAll('[data-3d-flip-card]');
     if (!cards.length) return;
@@ -2137,12 +2038,10 @@ function initXploitxMotionSuite() {
         if ('requestIdleCallback' in window) {
             requestIdleCallback(() => {
                 initVisitorCounter();
-                initScrollMotionGraphics();
             }, { timeout: 2000 });
         } else {
             setTimeout(() => {
                 initVisitorCounter();
-                initScrollMotionGraphics();
             }, 120);
         }
     };
@@ -2151,27 +2050,6 @@ function initXploitxMotionSuite() {
     } else {
         window.addEventListener('load', runMotion, { once: true });
     }
-}
-
-function initMobileSectionMarquees() {
-    if (typeof document === 'undefined') return;
-    document.querySelectorAll('[data-mobile-marquee]').forEach((wrap) => {
-        const track = wrap.querySelector('.mobile-marquee-track');
-        const group = wrap.querySelector('.mobile-marquee-group');
-        if (!track || !group || wrap.querySelector('.mobile-marquee-dup')) return;
-        const dup = group.cloneNode(true);
-        dup.classList.remove('mobile-marquee-group', 'grid');
-        dup.classList.add('mobile-marquee-dup');
-        dup.setAttribute('aria-hidden', 'true');
-        dup.setAttribute('inert', '');
-        dup.querySelectorAll('[data-tilt]').forEach((el) => el.removeAttribute('data-tilt'));
-        dup.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
-        dup.querySelectorAll('a, button, input, select, textarea, [tabindex], [onclick]').forEach((el) => {
-            el.setAttribute('tabindex', '-1');
-            if (el.hasAttribute('onclick')) el.removeAttribute('onclick');
-        });
-        track.appendChild(dup);
-    });
 }
 
 async function initVisitorCounter() {
