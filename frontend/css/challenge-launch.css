@@ -1,0 +1,58 @@
+/* Same competition window on Home and Schedule. */
+.challenge-launch {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  background: linear-gradient(112deg,#1e1714,#11151a 45%,#101318);
+  border: 1px solid #343639;
+  border-left: 3px solid var(--signal);
+  padding: clamp(18px,2.3vw,34px);
+  border-radius: 5px;
+}
+[data-page="schedule"] .challenge-launch { margin-bottom: var(--block-space); }
+#main-content #schedule .challenge-launch h2, .challenge-launch h2 {
+  display: flex;
+  gap: .27em;
+  align-items: baseline;
+  margin: 0;
+  font: 400 clamp(31px,3vw,46px)/1.12 var(--headline) !important;
+  text-transform: uppercase;
+  letter-spacing: .015em;
+  color: white;
+}
+.challenge-launch h2 span { color: var(--signal-light); font-size: 1.35em; }
+.challenge-launch p {
+  max-width: 63ch;
+  margin: 10px 0 0;
+  color: #cfd6de;
+  font: 400 16px/1.6 var(--wz-font-display);
+  text-wrap: pretty;
+}
+.launch-time {
+  flex: 0 0 auto;
+  padding: 8px 2vw 8px clamp(20px,3vw,48px);
+  border-left: 1px solid #ffffff28;
+  text-transform: uppercase;
+}
+.launch-time span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--signal-light);
+  font: 600 12px/1.4 var(--wz-font-mono);
+  letter-spacing: .07em;
+}
+.launch-time time {
+  display: block;
+  margin-top: 6px;
+  color: white;
+  font: 700 clamp(24px,2.1vw,31px)/1.2 var(--wz-font-military);
+}
+.launch-time b { margin-left: 8px; color: #ff9b64; }
+@media (max-width: 760px) {
+  .challenge-launch { flex-direction: column; align-items: stretch; gap: 16px; }
+  .challenge-launch p { font-size: 15px; }
+  .launch-time { padding: 16px 0 0; border-left: 0; border-top: 1px solid #ffffff28; }
+  #main-content #schedule .challenge-launch h2, .challenge-launch h2 { font-size: clamp(24px,7.5vw,34px) !important; }
+}

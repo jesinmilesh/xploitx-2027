@@ -1,69 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://xploitxctf.me/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
+    <loc>https://www.xploitxctf.me/</loc>
   </url>
   <url>
-    <loc>https://xploitxctf.me/register-national</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
+    <loc>https://www.xploitxctf.me/about</loc>
   </url>
   <url>
-    <loc>https://xploitxctf.me/register-international</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://www.xploitxctf.me/challenges</loc>
   </url>
   <url>
-    <loc>https://xploitxctf.me/portal</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.xploitxctf.me/schedule</loc>
   </url>
   <url>
-    <loc>https://xploitxctf.me/about</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.xploitxctf.me/rules</loc>
   </url>
   <url>
-    <loc>https://xploitxctf.me/challenges</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://www.xploitxctf.me/register</loc>
   </url>
   <url>
-    <loc>https://xploitxctf.me/schedule</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.xploitxctf.me/register-national</loc>
   </url>
   <url>
-    <loc>https://xploitxctf.me/rules</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.xploitxctf.me/register-international</loc>
   </url>
   <url>
-    <loc>https://xploitxctf.me/prizes</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.xploitxctf.me/prizes</loc>
   </url>
   <url>
-    <loc>https://xploitxctf.me/faq</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <loc>https://www.xploitxctf.me/faq</loc>
   </url>
   <url>
-    <loc>https://xploitxctf.me/gallery</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://www.xploitxctf.me/gallery</loc>
+  </url>
+  <url>
+    <loc>https://www.xploitxctf.me/sponsor</loc>
   </url>
 </urlset>

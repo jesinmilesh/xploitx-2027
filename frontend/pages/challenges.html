@@ -4,20 +4,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Challenges & Tracks | XPLOITX 2027 - International Hybrid CTF</title>
-    <meta name="description"
-        content="Explore the 8 official cybersecurity tracks of XPLOITX 2027: Web Exploitation, PWN, Cryptography, Digital Forensics, OSINT, Network Security, Steganography, and Misc.">
+  <title>720 CTF Challenges Across 8 Tracks | XPLOITX 2027</title>
+  <meta name="description" content="Explore 720 cybersecurity challenges across eight tracks, including web security, forensics, cryptography and OSINT. All challenges open simultaneously." />
+  <meta name="author" content="Department of Cyber Security, Prathyusha Engineering College" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://www.xploitxctf.me/challenges" />
 
-  <link rel="stylesheet" href="/css/fontawesome.min.css?v=6.4.0" />
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.xploitxctf.me/challenges" />
+  <meta property="og:title" content="720 CTF Challenges Across 8 Tracks | XPLOITX 2027" />
+  <meta property="og:description" content="Explore 720 cybersecurity challenges across eight tracks, including web security, forensics, cryptography and OSINT. All challenges open simultaneously." />
+  <meta property="og:image" content="https://www.xploitxctf.me/assets/brand/og-xploitx-2027.jpg" />
+  <meta property="og:image:secure_url" content="https://www.xploitxctf.me/assets/brand/og-xploitx-2027.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="XPLOITX 2027 — International 24-Hour Cybersecurity CTF, 10–11 February 2027, 720 simultaneous challenges across 8 tracks" />
+  <meta property="og:site_name" content="XPLOITX 2027" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://www.xploitxctf.me/challenges" />
+  <meta name="twitter:title" content="720 CTF Challenges Across 8 Tracks | XPLOITX 2027" />
+  <meta name="twitter:description" content="Explore 720 cybersecurity challenges across eight tracks, including web security, forensics, cryptography and OSINT. All challenges open simultaneously." />
+  <meta name="twitter:image" content="https://www.xploitxctf.me/assets/brand/og-xploitx-2027.jpg" />
+  <meta name="twitter:image:alt" content="XPLOITX 2027 — International 24-Hour Cybersecurity CTF, 10–11 February 2027, 720 simultaneous challenges across 8 tracks" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.xploitxctf.me/challenges#webpage",
+        "url": "https://www.xploitxctf.me/challenges",
+        "name": "720 CTF Challenges Across 8 Tracks | XPLOITX 2027",
+        "description": "Explore 720 cybersecurity challenges across eight tracks, including web security, forensics, cryptography and OSINT. All challenges open simultaneously.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://www.xploitxctf.me/#website"
+        },
+        "about": {
+          "@id": "https://www.xploitxctf.me/#event-2027"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.xploitxctf.me/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Challenges",
+            "item": "https://www.xploitxctf.me/challenges"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+    <link rel="stylesheet" href="/css/fontawesome.min.css?v=6.4.0" />
     <link rel="stylesheet" href="/css/styles.css?v=4.2">
     <link rel="icon" type="image/jpeg" href="/assets/brand/Favicon.jpeg">
     <link rel="apple-touch-icon" href="/assets/brand/Favicon.jpeg">
   <script src="/js/tailwind.min.js"></script>
   <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/css/warzone.css?v=10.1" />
+  <link rel="stylesheet" href="/css/field-guide.css?v=1" media="screen" />
+  <script src="/js/field-guide.js?v=1" defer></script>
 </head>
 
-<body class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
+<body data-page="challenges" class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
     <!-- SITE-WIDE 3D CYBER CORE AMBIENT BACKGROUND SYSTEM -->
     <div class="cyber-core-ambient-layer" aria-hidden="true">
         <div class="cyber-core-grid"></div>
@@ -43,36 +109,6 @@
     </div>
 
 
-    <!-- FLOATING REGISTER CTA (03 ESPORTS GRADIENT EDITION) -->
-    <a href="/register.html" class="register-floating-btn" id="floating-reg-btn" title="Join The CTF - Register Now">
-        <div class="esports-btn-inner">
-            <div class="esports-main-body">
-                <!-- Glowing Shield Icon with X -->
-                <div class="esports-shield-wrap" aria-hidden="true">
-                    <svg class="esports-shield-svg" viewBox="0 0 34 38" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M17 1.5L31 6.5V17C31 25.5 24.8 32.8 17 35.5C9.2 32.8 3 25.5 3 17V6.5L17 1.5Z" stroke="#00F0FF" stroke-width="2.6" fill="rgba(0, 240, 255, 0.16)" stroke-linejoin="round"/>
-                        <path d="M11 12.5L23 24.5M23 12.5L11 24.5" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
-                    </svg>
-                </div>
-
-                <!-- Slanted Cyan Divider -->
-                <div class="esports-divider" aria-hidden="true"></div>
-
-                <!-- Text Stack -->
-                <div class="esports-content">
-                    <span class="esports-title">JOIN THE CTF</span>
-                    <span class="esports-subtitle">REGISTER NOW</span>
-                </div>
-            </div>
-
-            <!-- Right Green Arrow Chevron Plate -->
-            <div class="esports-arrow-plate" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M4 12H18M18 12L12 6M18 12L12 18" stroke="#032313" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </div>
-        </div>
-    </a>
 
   <!-- Host institution and accreditations -->
   <section class="swiss-institutional-header" aria-label="Prathyusha Engineering College">
@@ -206,7 +242,7 @@
                     MISSION <span class="cyber-text-blue">OPERATIONS</span> <span class="cyber-text-green">&amp; ARENAS</span>
                 </h1>
                 <p class="swiss-page-subtitle">
-                    8 battle-tested cybersecurity divisions engineered by academic scholars and threat intelligence researchers. Capture classified objectives across active combat zones.
+                    8 battle-tested cybersecurity divisions engineered by academic scholars and threat intelligence researchers. All 720 challenges open together at 10:00 IST on 10 February 2027.
                 </p>
             </div>
             <div class="wz-squad-hud flex items-center gap-3.5 shrink-0">
@@ -223,33 +259,6 @@
     <!-- MAIN CONTENT -->
     <main class="swiss-page-content">
         <div class="container">
-
-            <!-- SCORING ENGINE & FLAG CONVENTION HIGHLIGHT -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; margin-bottom: 45px;">
-                <div class="swiss-card-white" style="border-left: 4px solid var(--electric-blue);">
-                    <div class="cyber-badge cyber-badge-blue" style="margin-bottom: 10px;">
-                        <i class="fas fa-flag"></i> FLAG SYNTAX PROTOCOL
-                    </div>
-                    <h3 style="font-family: var(--font-heading); font-size: 1.15rem; color: #080A0D; margin-bottom: 8px;">
-                        Standard Flag Format: <code style="color: #2563EB; background: #EFF6FF; padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono);">XPLOITX{...}</code>
-                    </h3>
-                    <p style="font-size: 0.9rem; color: #475569; margin: 0; line-height: 1.6;">
-                        All flags submitted to the judging portal follow the strict regex pattern <code style="font-family: var(--font-mono); color: #080A0D;">^XPLOITX\{[a-zA-Z0-9_\-!@#$%^&*]+\}$</code>. Flags are strictly case-sensitive.
-                    </p>
-                </div>
-
-                <div class="swiss-card-white" style="border-left: 4px solid var(--neon-green);">
-                    <div class="cyber-badge cyber-badge-green" style="margin-bottom: 10px;">
-                        <i class="fas fa-chart-line"></i> DYNAMIC SCORING ENGINE
-                    </div>
-                    <h3 style="font-family: var(--font-heading); font-size: 1.15rem; color: #080A0D; margin-bottom: 8px;">
-                        Adaptive Decay: 1,000 pts &rarr; 100 pts
-                    </h3>
-                    <p style="font-size: 0.9rem; color: #475569; margin: 0; line-height: 1.6;">
-                        Challenge point values dynamically decay as more teams solve them. Solves in the first hour preserve the highest point allocations. First Blood receives a <strong>+50 pts</strong> bounty.
-                    </p>
-                </div>
-            </div>
 
             <!-- 8 TRACKS DETAILED GRID -->
             <div class="swiss-section-header-split">
@@ -464,6 +473,33 @@
 
             </div>
 
+            <!-- SCORING ENGINE & FLAG CONVENTION HIGHLIGHT -->
+            <div class="track-notes" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; margin-bottom: 45px;">
+                <div class="swiss-card-white" style="border-left: 4px solid var(--electric-blue);">
+                    <div class="cyber-badge cyber-badge-blue" style="margin-bottom: 10px;">
+                        <i class="fas fa-flag"></i> FLAG SYNTAX PROTOCOL
+                    </div>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.15rem; color: #080A0D; margin-bottom: 8px;">
+                        Standard Flag Format: <code style="color: #2563EB; background: #EFF6FF; padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono);">XPLOITX{...}</code>
+                    </h3>
+                    <p style="font-size: 0.9rem; color: #475569; margin: 0; line-height: 1.6;">
+                        All flags submitted to the judging portal follow the strict regex pattern <code style="font-family: var(--font-mono); color: #080A0D;">^XPLOITX\{[a-zA-Z0-9_\-!@#$%^&*]+\}$</code>. Flags are strictly case-sensitive.
+                    </p>
+                </div>
+
+                <div class="swiss-card-white" style="border-left: 4px solid var(--neon-green);">
+                    <div class="cyber-badge cyber-badge-green" style="margin-bottom: 10px;">
+                        <i class="fas fa-chart-line"></i> DYNAMIC SCORING ENGINE
+                    </div>
+                    <h3 style="font-family: var(--font-heading); font-size: 1.15rem; color: #080A0D; margin-bottom: 8px;">
+                        Adaptive Decay: 1,000 pts &rarr; 100 pts
+                    </h3>
+                    <p style="font-size: 0.9rem; color: #475569; margin: 0; line-height: 1.6;">
+                        Challenge point values dynamically decay as more teams solve them. Solves in the first hour preserve the highest point allocations. First Blood receives a <strong>+50 pts</strong> bounty.
+                    </p>
+                </div>
+            </div>
+
             <!-- ENLIST CTA BANNER -->
             <div class="swiss-card-white" style="text-align: center; padding: 45px 30px; background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);">
                 <span class="cyber-badge cyber-badge-blue" style="margin-bottom: 12px;">READY TO COMPETE?</span>
@@ -531,6 +567,35 @@
                         <a href="/rules.html" aria-label="Rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l5 5-3 3-5-5 3-3zm-5 5l5 5-3 3-5-5 3-3zM3 21l7.5-7.5"/></svg></a>
                         <a href="/register.html" aria-label="Register"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg></a>
                     </div>
+                    <a href="/register.html" class="register-floating-btn" id="floating-reg-btn" title="Join The CTF - Register Now">
+                        <div class="esports-btn-inner">
+                            <div class="esports-main-body">
+                                <!-- Glowing Shield Icon with X -->
+                                <div class="esports-shield-wrap" aria-hidden="true">
+                                    <svg class="esports-shield-svg" viewBox="0 0 34 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17 1.5L31 6.5V17C31 25.5 24.8 32.8 17 35.5C9.2 32.8 3 25.5 3 17V6.5L17 1.5Z" stroke="#00F0FF" stroke-width="2.6" fill="rgba(0, 240, 255, 0.16)" stroke-linejoin="round"/>
+                                        <path d="M11 12.5L23 24.5M23 12.5L11 24.5" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+
+                                <!-- Slanted Cyan Divider -->
+                                <div class="esports-divider" aria-hidden="true"></div>
+
+                                <!-- Text Stack -->
+                                <div class="esports-content">
+                                    <span class="esports-title">JOIN THE CTF</span>
+                                    <span class="esports-subtitle">REGISTER NOW</span>
+                                </div>
+                            </div>
+
+                            <!-- Right Green Arrow Chevron Plate -->
+                            <div class="esports-arrow-plate" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 12H18M18 12L12 6M18 12L12 18" stroke="#032313" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </a>
                 </div>
 
                 <!-- Quick Links -->

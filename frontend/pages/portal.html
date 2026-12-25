@@ -4,8 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Team Portal | XPLOITX 3rd Edition - International 24-Hour Cybersecurity CTF</title>
-  <meta name="description" content="Official Team Portal for XPLOITX 3rd Edition. Manage team roster, track change requests with admin approval, and view verified team registration details.">
+  <title>Team Portal | XPLOITX 2027</title>
+  <meta name="description" content="Official authenticated Team Portal for XPLOITX 2027 registered participants." />
+  <meta name="author" content="Department of Cyber Security, Prathyusha Engineering College" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://www.xploitxctf.me/portal" />
 
   <link rel="stylesheet" href="/css/fontawesome.min.css?v=6.4.0" />
   
@@ -156,9 +159,10 @@
   </style>
   <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/css/warzone.css?v=10.1" />
+  <link rel="stylesheet" href="/css/field-guide.css?v=1" media="screen" />
 </head>
 
-<body class="min-h-screen antialiased selection:bg-[#00e659] selection:text-slate-950 flex flex-col justify-between">
+<body data-page="portal" class="min-h-screen antialiased selection:bg-[#00e659] selection:text-slate-950 flex flex-col justify-between">
     <!-- SITE-WIDE 3D CYBER CORE AMBIENT BACKGROUND SYSTEM (RESTRAINED OPERATIONAL MODE) -->
     <div class="cyber-core-ambient-layer" aria-hidden="true">
         <div class="cyber-core-grid"></div>
@@ -914,12 +918,12 @@
         <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 class="font-display font-extrabold text-base sm:text-lg text-slate-900">Event Updates</h3>
-            <p class="text-xs text-slate-500">Live notices for competition schedule adjustments, challenge drops, and technical updates.</p>
+            <p class="text-xs text-slate-500">Live notices for competition schedule adjustments, the challenge launch, and technical updates.</p>
           </div>
           <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl flex-wrap">
             <button onclick="filterUpdates('ALL')" id="upd-filter-ALL" type="button" class="upd-filter-btn active px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer">All</button>
             <button onclick="filterUpdates('Schedule')" id="upd-filter-Schedule" type="button" class="upd-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">Schedule</button>
-            <button onclick="filterUpdates('Challenge Release')" id="upd-filter-Challenge" type="button" class="upd-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">Drops</button>
+            <button onclick="filterUpdates('Challenge Release')" id="upd-filter-Challenge" type="button" class="upd-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">Challenge launch</button>
             <button onclick="filterUpdates('Rule Clarification')" id="upd-filter-Rules" type="button" class="upd-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">Rules</button>
             <button onclick="filterUpdates('Technical Maintenance')" id="upd-filter-Tech" type="button" class="upd-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-600 cursor-pointer">Tech</button>
           </div>
@@ -2925,7 +2929,7 @@
       }
 
       if (items.length === 0) {
-        container.innerHTML = '<div class="py-6 text-center text-slate-400 text-xs">No announcements broadcast yet. Check back during competition phases.</div>';
+        container.innerHTML = '<div class="py-6 text-center text-slate-400 text-xs">No announcements broadcast yet. Check back during the competition.</div>';
         return;
       }
 
