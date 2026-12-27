@@ -9,7 +9,7 @@
   overflow: hidden;
 }
 .partner-directory.featured {
-  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-columns: repeat(4,minmax(0,1fr));
   background: transparent;
   gap: clamp(12px,1.45vw,22px);
   border: 0;
@@ -68,6 +68,16 @@
 .partner-directory.featured .partner-mark { width: min(100%,100px); height: 94px; }
 .partner-directory.featured .partner-mark img { height: 94px; border-radius: 8px; }
 .partner-directory.featured .hackviser-mark { width: min(100%,238px); }
+.partner-directory.featured .cyberhx-mark {
+  width: min(100%,220px);
+  background: #0a0a0a;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.partner-directory.featured .cyberhx-mark img {
+  height: 82px;
+  object-fit: contain;
+}
 .partner-directory .light-mark.wide-mark {
   padding: 0 8px;
   border-radius: 6px;
@@ -101,6 +111,7 @@ body[data-page="sponsor"] .sponsor-directory .featured + h2 { margin-top: 36px; 
 .sponsor-jump:hover { text-decoration: underline; text-underline-offset: 4px; }
 #sponsors, #community-partners { scroll-margin-top: calc(var(--nav-height) + 18px); }
 @media (max-width: 1060px) {
+  .partner-directory.featured { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .partner-directory.community { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 @media (max-width: 760px) {
