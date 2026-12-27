@@ -29,6 +29,19 @@
   transform: none !important;
   box-shadow: none !important;
 }
+.partner-directory a.community-partner-card {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+.partner-directory a.community-partner-card:hover {
+  background: #161c24 !important;
+}
+.partner-directory a.community-partner-card:focus-visible {
+  outline: 2px solid #ff9a65;
+  outline-offset: -2px;
+}
 .partner-directory.featured .community-partner-card {
   background: linear-gradient(140deg,#171c22,#101317 74%) !important;
   border: 1px solid #30353e !important;
