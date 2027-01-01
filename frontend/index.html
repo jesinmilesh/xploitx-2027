@@ -441,6 +441,7 @@
   <link rel="stylesheet" href="/css/sponsor-logos.css?v=4" />
   <link rel="stylesheet" href="/css/challenge-launch.css?v=1" />
   <link rel="stylesheet" href="/css/event-ui.css?v=4" media="screen" />
+  <link rel="stylesheet" href="/css/new-year-intro.css?v=2" />
 </head>
 
 <body class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
@@ -592,6 +593,24 @@
       </div>
     </div>
   </header>
+
+  <!-- Global International Registration Announcement Banner -->
+  <aside class="global-reg-banner" aria-label="Global Registration Announcement">
+    <div class="global-reg-banner-inner">
+      <div class="global-reg-banner-copy">
+        <div class="global-reg-globe" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg>
+          <span class="global-reg-pulse"></span>
+        </div>
+        <div class="global-reg-text">
+          <span class="global-reg-headline">GLOBAL REGISTRATION OPENS | 6 JANUARY 2027</span>
+          <span class="global-reg-sub">Calling cybersecurity enthusiasts worldwide. International online registration for XPLOITX 2.0 opens on 6 January 2027.</span>
+        </div>
+      </div>
+      <a href="/register-international.html" class="global-reg-cta">Notify Me <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </aside>
+
 
   <!-- MOBILE SLIDE-OUT NAVIGATION DRAWER -->
   <div id="mobile-nav-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
@@ -1320,14 +1339,14 @@
       </div>
     </div>
 
-    <div class="partner-directory resources" aria-label="Student Resources">
-        <a href="https://www.jetbrains.com/" target="_blank" rel="noopener noreferrer" class="community-partner-card" title="JetBrains" aria-label="Visit JetBrains (jetbrains.com)">
+    <div class="partner-directory resources" aria-label="JetBrains Student Pack">
+        <a href="https://jb.gg/studentlicense" target="_blank" rel="noopener noreferrer" class="community-partner-card" title="JetBrains Student Pack" aria-label="Visit JetBrains Student Pack (jb.gg/studentlicense)">
             <picture class="partner-mark jetbrains-mark">
-                <img src="/assets/sponsors/jetbrains.svg" alt="JetBrains" class="community-partner-logo" width="298" height="64" decoding="async" loading="lazy" />
+                <img src="/assets/sponsors/jetbrains.svg" alt="JetBrains Student Pack" class="community-partner-logo" width="298" height="64" decoding="async" loading="lazy" />
             </picture>
             <div class="partner-caption">
-                <strong aria-hidden="true">JetBrains</strong>
-                <span>Student Resources Partner</span>
+                <strong aria-hidden="true">JetBrains Student Pack</strong>
+                <span>Free Student License</span>
             </div>
         </a>
     </div>
@@ -1386,31 +1405,81 @@
                 <span>Community Sponsor</span>
             </div>
         </a>
-        <a href="https://www.knowafest.com/" target="_blank" rel="noopener noreferrer" class="community-partner-card" title="Knowafest" aria-label="Visit Knowafest (knowafest.com)">
-            <picture class="partner-mark light-mark wide-mark">
-                <img src="/assets/sponsors/Knowafest.png" alt="Knowafest" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy">
+        <a href="https://www.codereviewlab.com/" target="_blank" rel="noopener noreferrer" class="community-partner-card" title="Code Review Lab" aria-label="Visit Code Review Lab (codereviewlab.com)">
+            <picture class="partner-mark">
+                <img src="/assets/sponsors/code-review-lab-mint.png" alt="Code Review Lab" class="community-partner-logo" width="256" height="256" decoding="async" loading="lazy" />
             </picture>
             <div class="partner-caption">
-                <strong aria-hidden="true">Knowafest</strong>
-                <span>Community Sponsor</span>
+                <strong aria-hidden="true">Code Review Lab</strong>
+                <span>Community Partner / Prize Support</span>
+                <small class="partner-note">3 months Premium for top 3 teams in both divisions (up to 24 codes)</small>
             </div>
         </a>
-        <a href="https://unstop.com/" target="_blank" rel="noopener noreferrer" class="community-partner-card" title="Unstop" aria-label="Visit Unstop (unstop.com)">
-            <picture class="partner-mark light-mark wide-mark">
-                <img src="/assets/sponsors/unstop.svg" alt="Unstop" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy">
+        <a href="https://www.devcatalyst.in/" target="_blank" rel="noopener noreferrer" class="community-partner-card" title="DevCatalyst" aria-label="Visit DevCatalyst (devcatalyst.in)">
+            <picture class="partner-mark">
+                <img src="/assets/sponsors/devcatalyst-white.png" alt="DevCatalyst" class="community-partner-logo" width="600" height="406" decoding="async" loading="lazy" />
             </picture>
             <div class="partner-caption">
-                <strong aria-hidden="true">Unstop</strong>
-                <span>Community Sponsor</span>
+                <strong aria-hidden="true">DevCatalyst</strong>
+                <span>Community Partner</span>
+                <small class="partner-note">Community outreach &amp; promotion via Instagram and WhatsApp</small>
             </div>
         </a>
-        <a href="https://eventopia.in/" target="_blank" rel="noopener noreferrer" class="community-partner-card" title="Eventopia" aria-label="Visit Eventopia (eventopia.in)">
+    </div>
+  </section>
+
+  <!-- 8B. OUTREACH PARTNERS -->
+  <section id="outreach-partners" class="max-w-7xl mx-auto px-4 sm:px-8 pb-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span aria-hidden="true" class="w-3.5 h-3.5 rounded-[3px] bg-emerald-600 flex items-center justify-center text-white text-[9px] font-bold shadow-sm">+</span>
+          <span class="font-mono font-bold text-[11px] tracking-widest uppercase text-emerald-400">EVENT DISCOVERY</span>
+        </div>
+        <h2 class="font-display font-extrabold text-2xl xs:text-3xl sm:text-4xl text-slate-950 tracking-tight uppercase">
+          OUTREACH <span class="text-emerald-500">PARTNERS</span>
+        </h2>
+        <p class="text-slate-600 text-xs sm:text-sm md:text-[15px] mt-1.5 max-w-xl">
+          Event discovery and outreach platforms.
+        </p>
+      </div>
+    </div>
+
+    <div class="partner-directory outreach" aria-label="Outreach Partners">
+        <a href="https://eventopia.in/event/xploitx-2-0-international-cybersecurity-ctf-2027-2027-02-10-kwe" target="_blank" rel="noopener noreferrer" class="community-partner-card" title="Eventopia" aria-label="View XPLOITX 2.0 on Eventopia">
             <picture class="partner-mark light-mark wide-mark eventopia-mark">
-                <img src="/assets/sponsors/Eventopia.jpeg" alt="Eventopia" class="community-partner-logo" width="300" height="100" decoding="async" loading="lazy">
+                <img src="/assets/sponsors/Eventopia.jpeg" alt="Eventopia" class="community-partner-logo" width="300" height="100" decoding="async" loading="lazy" />
             </picture>
             <div class="partner-caption">
                 <strong aria-hidden="true">Eventopia</strong>
-                <span>Community Sponsor</span>
+                <span class="outreach-cta">View Event <span aria-hidden="true">&nearr;</span></span>
+            </div>
+        </a>
+        <a href="https://www.knowafest.com/event/xploitx-20-international-cybersecurity-ctf-2027" target="_blank" rel="noopener noreferrer" class="community-partner-card" title="KnowAFest" aria-label="View XPLOITX 2.0 on KnowAFest">
+            <picture class="partner-mark light-mark wide-mark">
+                <img src="/assets/sponsors/Knowafest.png" alt="KnowAFest" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
+            </picture>
+            <div class="partner-caption">
+                <strong aria-hidden="true">KnowAFest</strong>
+                <span class="outreach-cta">View Event <span aria-hidden="true">&nearr;</span></span>
+            </div>
+        </a>
+        <a href="https://unstop.com/p/xploitx-20-international-cybersecurity-capture-the-flag-ctf-2027-xploitx-20-prathyusha-engineering-college-1843499" target="_blank" rel="noopener noreferrer" class="community-partner-card" title="Unstop" aria-label="View XPLOITX 2.0 on Unstop">
+            <picture class="partner-mark light-mark wide-mark">
+                <img src="/assets/sponsors/unstop.svg" alt="Unstop" class="community-partner-logo" width="120" height="120" decoding="async" loading="lazy" />
+            </picture>
+            <div class="partner-caption">
+                <strong aria-hidden="true">Unstop</strong>
+                <span class="outreach-cta">View Event <span aria-hidden="true">&nearr;</span></span>
+            </div>
+        </a>
+        <a href="https://devnovate.co/events" target="_blank" rel="noopener noreferrer" class="community-partner-card" title="Devnovate" aria-label="View XPLOITX 2.0 on Devnovate">
+            <picture class="partner-mark devnovate-mark">
+                <img src="/assets/sponsors/devnovate.jpg" alt="Devnovate" class="community-partner-logo" width="411" height="130" decoding="async" loading="lazy" />
+            </picture>
+            <div class="partner-caption">
+                <strong aria-hidden="true">Devnovate</strong>
+                <span class="outreach-cta">View Event <span aria-hidden="true">&nearr;</span></span>
             </div>
         </a>
     </div>
@@ -1738,5 +1807,6 @@
 
   <script src="/js/script.min.js?v=5.0" defer></script>
   <script src="/js/warzone-fx.min.js?v=6.0" defer></script>
+  <script src="/js/new-year-intro.js?v=2" defer></script>
 </body>
 </html>

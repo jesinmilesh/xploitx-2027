@@ -1,0 +1,458 @@
+/* Global Registration Announcement Banner */
+.global-reg-banner {
+  position: relative;
+  z-index: 25;
+  background: linear-gradient(90deg, rgba(6, 22, 18, 0.96) 0%, rgba(10, 26, 22, 0.96) 50%, rgba(8, 16, 20, 0.96) 100%);
+  border-bottom: 1px solid rgba(16, 185, 129, 0.34);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+.global-reg-banner-inner {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 10px clamp(14px, 3vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+.global-reg-banner-copy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.global-reg-globe {
+  position: relative;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  display: grid;
+  place-items: center;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.42);
+}
+.global-reg-pulse {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: #34d399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .global-reg-pulse { animation: grbPulse 2s ease-out infinite; }
+}
+@keyframes grbPulse {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+  70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+.global-reg-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.global-reg-headline {
+  font-family: var(--wz-font-mono, 'JetBrains Mono', monospace);
+  font-size: clamp(11px, 1.1vw, 12.5px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #6ee7b7;
+  line-height: 1.3;
+}
+.global-reg-sub {
+  font-family: var(--wz-font-display, 'Inter', sans-serif);
+  font-size: clamp(12px, 1.05vw, 13.5px);
+  color: #cbd5e1;
+  line-height: 1.38;
+}
+.global-reg-cta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 8px 16px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #031510 !important;
+  font-family: var(--wz-font-display, 'Inter', sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid rgba(110, 231, 183, 0.55);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+.global-reg-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+  filter: brightness(1.06);
+}
+.global-reg-cta:focus-visible { outline: 2px solid #6ee7b7; outline-offset: 2px; }
+@media (max-width: 720px) {
+  .global-reg-banner-inner { flex-direction: column; align-items: stretch; gap: 10px; }
+  .global-reg-cta { width: 100%; }
+}
+
+/* ============================================================================
+   LUXURY CINEMATIC NEW YEAR 2027 OPENING TITLE SEQUENCE
+   Midnight Black • Deep Emerald Aurora • Digital Skyline • Sculpted Gold 2027
+   ============================================================================ */
+#ny2027-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: radial-gradient(ellipse 95% 75% at 50% 62%, #0a2a20 0%, #04130f 45%, #020506 86%);
+  color: #f8fafc;
+  overflow: hidden;
+  opacity: 0;
+  animation: nySceneIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1), transform 0.65s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.65s ease;
+}
+#ny2027-intro.is-leaving {
+  opacity: 0;
+  transform: scale(1.035);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Layered Emerald Aurora Sky */
+.ny-aurora {
+  position: absolute;
+  inset: -12% -15% 28%;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 52% 48% at 24% 38%, rgba(16, 185, 129, 0.3) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 40% at 76% 30%, rgba(5, 150, 105, 0.24) 0%, transparent 70%),
+    radial-gradient(ellipse 42% 30% at 50% 58%, rgba(216, 180, 106, 0.14) 0%, transparent 68%);
+  filter: blur(28px);
+  will-change: transform, opacity;
+  animation: nyAuroraDrift 7s ease-in-out infinite alternate;
+}
+
+/* Sweeping Cinematic Light Beam (0.0–0.5s + slow shimmer) */
+.ny-horizon-sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(108deg, transparent 28%, rgba(110, 231, 183, 0.1) 44%, rgba(246, 224, 154, 0.16) 50%, rgba(16, 185, 129, 0.08) 56%, transparent 72%);
+  transform: translate3d(-110%, 0, 0);
+  animation: nyBeamSweep 1.15s 0.08s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Fireworks Canvas (Behind Typography, Above Skyline) */
+#ny2027-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Digital City Skyline Layer */
+.ny-skyline-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24%;
+  height: clamp(120px, 24vh, 230px);
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  animation: nySkylineIn 0.7s 0.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.ny-skyline-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Atmospheric Horizon Haze */
+.ny-haze {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 22%;
+  height: clamp(70px, 14vh, 140px);
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgba(16, 185, 129, 0.2) 55%, rgba(212, 175, 95, 0.16) 78%, rgba(2, 6, 5, 0.94) 100%);
+}
+
+/* Perspective Circuit-Grid Floor */
+.ny-floor {
+  position: absolute;
+  left: -25%;
+  right: -25%;
+  bottom: 0;
+  height: 28%;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(6, 26, 20, 0.95) 0%, #020605 100%);
+  border-top: 1px solid rgba(110, 231, 183, 0.26);
+  perspective: 420px;
+}
+.ny-floor-grid {
+  position: absolute;
+  inset: -40% -20% 0;
+  transform-origin: center top;
+  transform: rotateX(62deg);
+  background-image:
+    linear-gradient(to right, rgba(52, 211, 153, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 194, 117, 0.16) 1px, transparent 1px);
+  background-size: 56px 42px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.1) 88%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.1) 88%);
+  will-change: transform;
+  animation: nyGridAdvance 5s linear infinite;
+}
+.ny-floor-reflection {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(68vw, 620px);
+  height: 110%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(235, 198, 114, 0.22) 0%, rgba(16, 185, 129, 0.1) 42%, transparent 78%);
+}
+
+/* Balanced Top Brand Header */
+.ny-header {
+  position: relative;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(14px, 2.6vw, 26px) clamp(16px, 3.6vw, 40px);
+}
+.ny-brands {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.8vw, 18px);
+}
+.ny-brand-pec {
+  height: clamp(34px, 4.4vw, 48px);
+  width: auto;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 2px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+.ny-brand-sep {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(180deg, transparent, rgba(232, 199, 122, 0.55), transparent);
+}
+.ny-brand-x {
+  height: clamp(30px, 4vw, 42px);
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.55));
+}
+.ny-skip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 15px;
+  border-radius: 9999px;
+  background: rgba(5, 18, 14, 0.72);
+  color: #e2e8f0;
+  border: 1px solid rgba(232, 199, 122, 0.4);
+  font-family: var(--wz-font-mono, 'JetBrains Mono', monospace);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.ny-skip:hover {
+  background: rgba(232, 199, 122, 0.16);
+  border-color: #f6e09a;
+  color: #fff8dc;
+}
+.ny-skip:focus-visible { outline: 2px solid #f6e09a; outline-offset: 2px; }
+
+/* Centerpiece Title Stage */
+.ny-stage {
+  position: relative;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 clamp(14px, 4vw, 32px);
+  margin-top: -4vh;
+  will-change: transform;
+  animation: nyCameraPush 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.ny-greeting {
+  font-family: var(--wz-font-mono, 'JetBrains Mono', monospace);
+  font-size: clamp(0.74rem, 1.55vw, 0.98rem);
+  font-weight: 600;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: #d7f5e9;
+  text-shadow: 0 2px 18px rgba(16, 185, 129, 0.45);
+  margin: 0 0 clamp(6px, 1.2vh, 14px);
+  padding-left: 0.42em;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: nyRevealUp 0.7s 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.ny-year-wrap {
+  position: relative;
+  width: min(88vw, 680px);
+  opacity: 0;
+  transform: translateY(16px) scale(0.9);
+  filter: blur(4px);
+  animation: nyYearEmerge 0.85s 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.ny-year-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 18px 42px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 28px rgba(230, 190, 102, 0.24));
+}
+.ny-year-shadow {
+  width: 72%;
+  height: 18px;
+  margin: -4px auto 0;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(235, 198, 114, 0.32), rgba(16, 185, 129, 0.14) 55%, transparent 80%);
+  filter: blur(8px);
+}
+.ny-tagline {
+  margin: clamp(10px, 1.6vh, 18px) 0 0;
+  font-family: var(--wz-font-display, 'Inter', sans-serif);
+  font-size: clamp(1.02rem, 2.2vw, 1.48rem);
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  color: #f3e4be;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.72);
+  opacity: 0;
+  transform: translateY(10px);
+  animation: nyRevealUp 0.65s 1.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Luxury Footer Bar */
+.ny-footer {
+  position: relative;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding: clamp(14px, 2.4vw, 24px) clamp(16px, 3.6vw, 40px) clamp(18px, 3vw, 30px);
+  opacity: 0;
+  transform: translateY(8px);
+  animation: nyRevealUp 0.6s 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.ny-event-meta {
+  font-family: var(--wz-font-mono, 'JetBrains Mono', monospace);
+  font-size: clamp(10.5px, 1.15vw, 12.5px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(241, 228, 194, 0.9);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+.ny-enter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 22px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #f5e0a3 0%, #c89a45 55%, #e8c77a 100%);
+  color: #0b0e0d;
+  border: 1px solid rgba(255, 243, 196, 0.65);
+  font-family: var(--wz-font-display, 'Inter', sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(212, 175, 95, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+.ny-enter-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px rgba(212, 175, 95, 0.42);
+  filter: brightness(1.06);
+}
+.ny-enter-btn:focus-visible { outline: 2px solid #fff3c4; outline-offset: 2px; }
+
+/* Keyframes */
+@keyframes nySceneIn { to { opacity: 1; } }
+@keyframes nySkylineIn { to { opacity: 0.94; } }
+@keyframes nyAuroraDrift {
+  from { transform: translate3d(-2%, 0, 0) scale(1); opacity: 0.85; }
+  to { transform: translate3d(2%, -2%, 0) scale(1.06); opacity: 1; }
+}
+@keyframes nyBeamSweep {
+  from { transform: translate3d(-110%, 0, 0); }
+  to { transform: translate3d(120%, 0, 0); }
+}
+@keyframes nyGridAdvance {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 0 0, 0 42px; }
+}
+@keyframes nyCameraPush {
+  from { transform: scale(0.965) translate3d(0, 8px, 0); }
+  to { transform: scale(1.02) translate3d(0, 0, 0); }
+}
+@keyframes nyYearEmerge {
+  0% { opacity: 0; transform: translateY(16px) scale(0.9); filter: blur(4px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes nyRevealUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Dedicated Mobile Composition */
+@media (max-width: 640px) {
+  .ny-skyline-wrap { bottom: 26%; height: 120px; }
+  .ny-floor { height: 28%; }
+  .ny-stage { margin-top: -2vh; }
+  .ny-greeting { letter-spacing: 0.28em; padding-left: 0.28em; }
+  .ny-year-wrap { width: 92vw; }
+  .ny-tagline { font-size: 0.98rem; letter-spacing: 0.06em; }
+  .ny-footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+  }
+  .ny-enter-btn { width: min(100%, 260px); }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #ny2027-intro, .ny-aurora, .ny-horizon-sweep, .ny-skyline-wrap,
+  .ny-floor-grid, .ny-stage, .ny-greeting, .ny-year-wrap, .ny-tagline, .ny-footer {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

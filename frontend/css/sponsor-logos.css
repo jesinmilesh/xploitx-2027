@@ -1,7 +1,7 @@
 /* The same partner directory appears on Home, About and Sponsors. */
 .partner-directory {
   display: grid;
-  grid-template-columns: repeat(6,minmax(0,1fr));
+  grid-template-columns: repeat(4,minmax(0,1fr));
   gap: 1px;
   background: #2a3036;
   border: 1px solid #2a3036;
@@ -29,6 +29,67 @@
   transform: none !important;
   box-shadow: none !important;
 }
+.partner-directory.community {
+  grid-template-columns: repeat(5,minmax(0,1fr));
+}
+.partner-directory.community .community-partner-card {
+  justify-content: flex-start;
+}
+.partner-directory.outreach {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  background: transparent;
+  gap: clamp(12px,1.45vw,20px);
+  border: 0;
+  overflow: visible;
+}
+.partner-directory.outreach .community-partner-card {
+  justify-content: space-between;
+  background: linear-gradient(155deg, rgba(16, 28, 25, 0.96) 0%, rgba(12, 16, 21, 0.98) 100%) !important;
+  border: 1px solid rgba(16, 185, 129, 0.28) !important;
+  border-radius: 10px !important;
+  padding: 22px 14px 18px;
+  gap: 14px;
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.08), 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+.partner-directory.outreach .community-partner-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(52, 211, 153, 0.62) !important;
+  box-shadow: 0 0 22px rgba(16, 185, 129, 0.2), 0 12px 28px rgba(0, 0, 0, 0.45) !important;
+}
+.partner-directory.outreach .partner-mark {
+  width: min(100%, 152px);
+  height: 74px;
+}
+.partner-directory.outreach .partner-mark img {
+  height: 74px;
+  object-fit: contain;
+}
+.partner-directory.outreach .devnovate-mark {
+  background: #050505;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+.partner-directory.outreach .outreach-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.38);
+  color: #6ee7b7;
+  font: 600 12px/1 var(--wz-font-display);
+  letter-spacing: 0.02em;
+}
+.partner-directory.outreach .community-partner-card:hover .outreach-cta {
+  background: rgba(16, 185, 129, 0.24);
+  border-color: rgba(110, 231, 183, 0.72);
+  color: #ecfdf5;
+}
+body[data-page="sponsor"] .sponsor-directory .outreach + h2 { margin-top: 36px; }
+#outreach-partners { scroll-margin-top: calc(var(--nav-height) + 18px); }
 .partner-directory a.community-partner-card {
   text-decoration: none;
   color: inherit;
@@ -130,6 +191,12 @@ body[data-page="sponsor"] .sponsor-directory .resources + h2 { margin-top: 36px;
   font: 500 13px/1.4 var(--wz-font-display);
   color: #b5bfc9;
 }
+.partner-directory .partner-caption .partner-note {
+  font: 400 11.5px/1.38 var(--wz-font-display);
+  color: #93a1af;
+  max-width: 24ch;
+  margin: 2px auto 0;
+}
 .partner-directory.featured .partner-caption span { font-size: 14px; color: #ff9a65; }
 body[data-page="sponsor"] .sponsor-directory .swiss-section-title { margin: 0 0 18px; }
 body[data-page="sponsor"] .sponsor-directory .featured + h2 { margin-top: 36px; }
@@ -148,6 +215,7 @@ body[data-page="sponsor"] .sponsor-directory .featured + h2 { margin-top: 36px; 
 @media (max-width: 1060px) {
   .partner-directory.featured { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .partner-directory.community { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .partner-directory.outreach { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 760px) {
   .partner-directory.resources { grid-template-columns: 1fr; }
@@ -169,4 +237,5 @@ body[data-page="sponsor"] .sponsor-directory .featured + h2 { margin-top: 36px; 
 }
 @media (max-width: 560px) {
   .partner-directory.community { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .partner-directory.outreach { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
 }
