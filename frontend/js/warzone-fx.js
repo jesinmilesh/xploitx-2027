@@ -396,7 +396,14 @@
   }
 
   var heroCanvas = document.getElementById('wz-ember-canvas');
-  if (allowCanvas && heroCanvas) startBattlefieldCanvas(heroCanvas, 'hero');
+  if (allowCanvas && heroCanvas) {
+    var startHeroFx = function () { startBattlefieldCanvas(heroCanvas, 'hero'); };
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(startHeroFx, { timeout: 1500 });
+    } else {
+      window.setTimeout(startHeroFx, 350);
+    }
+  }
 
   // 5. Low-Network Friendly Dual-Track Battlefield Audio Engine (User MP3 Tracks)
   // - Deferred off the critical initial load path so slow connections render instantly first.

@@ -67,16 +67,16 @@
   </script>
 
   <link rel="stylesheet" href="/css/fontawesome.min.css?v=6.4.0" />
-  <link rel="stylesheet" href="/css/styles.css?v=4.2">
+  <link rel="stylesheet" href="/css/styles.min.css?v=4.5">
   <link rel="icon" type="image/jpeg" href="/assets/brand/Favicon.jpeg">
   <link rel="apple-touch-icon" href="/assets/brand/Favicon.jpeg">
-  <script src="/js/tailwind.min.js"></script>
+  <link rel="stylesheet" href="/css/tailwind.css?v=4.5" />
   <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/warzone.css?v=10.1" />
-  <link rel="stylesheet" href="/css/sponsor-logos.css?v=4" />
-  <link rel="stylesheet" href="/css/field-guide.css?v=1" media="screen" />
-  <link rel="stylesheet" href="/css/event-ui.css?v=4" media="screen" />
-  <link rel="stylesheet" href="/css/new-year-intro.css?v=1" />
+  <link rel="stylesheet" href="/css/warzone.min.css?v=10.1" />
+  <link rel="stylesheet" href="/css/sponsor-logos.min.css?v=5" />
+  <link rel="stylesheet" href="/css/field-guide.min.css?v=1" media="screen" />
+  <link rel="stylesheet" href="/css/event-ui.min.css?v=4" media="screen" />
+  <link rel="stylesheet" href="/css/new-year-intro.min.css?v=2" />
 </head>
 
 <body data-page="sponsor" class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
@@ -87,7 +87,7 @@
     <div class="cyber-core-glow-bottomleft"></div>
     <picture class="cyber-core-watermark">
       <source srcset="/assets/brand/cyber_globe_art.webp" type="image/webp" />
-      <img src="/assets/brand/cyber_globe_art.png" alt="" class="w-full h-full object-contain select-none" />
+      <img src="/assets/brand/cyber_globe_art.png" alt="" class="w-full h-full object-contain select-none" width="1024" height="1024" />
     </picture>
   </div>
 
@@ -113,7 +113,7 @@
 
     <div class="swiss-partner-strip">
       <div class="swiss-partner-container">
-        <img src="/assets/brand/Header(2nd).webp" alt="Institutional Accreditations &amp; Recognitions" class="swiss-partner-logos-img" decoding="async" />
+        <img src="/assets/brand/Header(2nd).webp" alt="Institutional Accreditations &amp; Recognitions" class="swiss-partner-logos-img" decoding="async" width="1200" height="120" />
       </div>
     </div>
   </section>
@@ -121,12 +121,12 @@
   <!-- Event navigation -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.05)] py-2 sm:py-3 px-3 sm:px-8">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-      <a href="/index.html" class="flex items-center group focus:outline-none flex-shrink-0" aria-label="XPLOITX Home">
-        <img src="/assets/brand/xploitx_logo.webp" alt="XPLOITX 3rd Edition Logo" class="h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" decoding="async" />
+      <a href="/" class="flex items-center group focus:outline-none flex-shrink-0" aria-label="XPLOITX Home">
+        <img src="/assets/brand/xploitx_logo.webp" alt="XPLOITX 3rd Edition Logo" class="h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" decoding="async" width="280" height="90" />
       </a>
 
       <nav class="hidden lg:flex items-center bg-slate-50 border border-slate-200/90 rounded-full px-6 py-2 space-x-5 text-[13.5px] font-semibold text-slate-700" id="desktop-navbar-links" aria-label="Main Navigation">
-        <a href="/index.html" class="swiss-nav-pill">Home<span class="nav-active-indicator"></span></a>
+        <a href="/" class="swiss-nav-pill">Home<span class="nav-active-indicator"></span></a>
         <a href="/about.html" class="swiss-nav-pill">About<span class="nav-active-indicator"></span></a>
         <a href="/challenges.html" class="swiss-nav-pill">Challenges<span class="nav-active-indicator"></span></a>
         <a href="/schedule.html" class="swiss-nav-pill">Schedule<span class="nav-active-indicator"></span></a>
@@ -178,13 +178,13 @@
       <div>
         <div class="flex items-center justify-between pb-4 border-b border-slate-100">
           <div class="flex items-center">
-            <img src="/assets/brand/xploitx_logo.webp" alt="XPLOITX 3rd Edition Logo" class="h-10 sm:h-12 w-auto object-contain" decoding="async" />
+            <img src="/assets/brand/xploitx_logo.webp" alt="XPLOITX 3rd Edition Logo" class="h-10 sm:h-12 w-auto object-contain" decoding="async" width="280" height="90" />
           </div>
           <button id="mobile-nav-close" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition">✕</button>
         </div>
 
         <nav class="mt-5 flex flex-col space-y-1.5 text-sm font-semibold">
-          <a href="/index.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50">Home</a>
+          <a href="/" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50">Home</a>
           <a href="/about.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50">About</a>
           <a href="/challenges.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50">Challenges</a>
           <a href="/schedule.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50">Schedule</a>
@@ -620,7 +620,7 @@
     <div class="container">
       <div class="swiss-footer-grid">
         <div class="swiss-footer-brand">
-          <img src="/assets/brand/xploitx_logo.webp" alt="XPLOITX 3rd Edition Logo" class="swiss-footer-logo" decoding="async" loading="lazy">
+          <img src="/assets/brand/xploitx_logo.webp" alt="XPLOITX 3rd Edition Logo" class="swiss-footer-logo" decoding="async" loading="lazy" width="280" height="90">
           <p class="swiss-footer-tagline">
             A global platform for the next generation of cybersecurity talent. Think. Exploit. Defend.
           </p>
@@ -657,7 +657,7 @@
         <div class="swiss-footer-links-col">
           <h4>Quick Links</h4>
           <ul>
-            <li><a href="/index.html">Home</a></li>
+            <li><a href="/">Home</a></li>
             <li><a href="/about.html">About</a></li>
             <li><a href="/challenges.html">Challenges</a></li>
             <li><a href="/schedule.html">Schedule</a></li>
@@ -679,7 +679,7 @@
           <h4>Organized By</h4>
           <div class="swiss-org-card" style="align-items: flex-start;">
             <a href="https://prathyusha.edu.in/rt-department/cybersecurity/" target="_blank" rel="noopener noreferrer" class="flex-shrink-0">
-              <img src="/assets/brand/PEC Logo.webp" alt="Prathyusha Engineering College" class="swiss-org-logo" decoding="async" loading="lazy" />
+              <img src="/assets/brand/PEC Logo.webp" alt="Prathyusha Engineering College" class="swiss-org-logo" decoding="async" loading="lazy" width="105" height="105" />
             </a>
             <div class="swiss-org-text">
               <a href="https://prathyusha.edu.in/rt-department/cybersecurity/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
@@ -706,9 +706,9 @@
   </footer>
 
   <script src="/js/config.js"></script>
-  <script src="/js/script.js?v=5.0"></script>
+  <script src="/js/script.min.js?v=5.0"></script>
   <script src="/js/sponsor.js?v=1.0"></script>
-  <script src="/js/warzone-fx.js?v=6.0" defer></script>
+  <script src="/js/warzone-fx.min.js?v=6.1" defer></script>
 </body>
 
 </html>

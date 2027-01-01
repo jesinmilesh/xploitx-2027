@@ -12,10 +12,10 @@
 
   <link rel="stylesheet" href="/css/fontawesome.min.css?v=6.4.0" />
   
-  <link rel="stylesheet" href="/css/styles.css?v=3.7">
+  <link rel="stylesheet" href="/css/styles.min.css?v=4.5">
   <link rel="icon" type="image/jpeg" href="/assets/brand/Favicon.jpeg">
   <link rel="apple-touch-icon" href="/assets/brand/Favicon.jpeg">
-  <script src="/js/tailwind.min.js"></script>
+  <link rel="stylesheet" href="/css/tailwind.css?v=4.5" />
 
   <style>
     /* Swiss Light Custom Tokens */
@@ -158,9 +158,9 @@
     }
   </style>
   <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/warzone.css?v=10.1" />
-  <link rel="stylesheet" href="/css/field-guide.css?v=1" media="screen" />
-  <link rel="stylesheet" href="/css/event-ui.css?v=4" media="screen" />
+  <link rel="stylesheet" href="/css/warzone.min.css?v=10.1" />
+  <link rel="stylesheet" href="/css/field-guide.min.css?v=1" media="screen" />
+  <link rel="stylesheet" href="/css/event-ui.min.css?v=4" media="screen" />
 </head>
 
 <body data-page="portal" class="min-h-screen antialiased selection:bg-[#00e659] selection:text-slate-950 flex flex-col justify-between">
@@ -182,7 +182,7 @@
         </svg>
         <picture class="cyber-core-watermark" style="opacity: 0.08; width: 340px; height: 340px; top: 140px; right: -70px;">
             <source srcset="/assets/brand/cyber_globe_art.webp" type="image/webp" />
-            <img src="/assets/brand/cyber_globe_art.png" alt="" class="w-full h-full object-contain select-none" />
+            <img src="/assets/brand/cyber_globe_art.png" alt="" class="w-full h-full object-contain select-none" width="1024" height="1024" />
         </picture>
     </div>
 
@@ -210,7 +210,7 @@
     <!-- Tier 2: Institutional & Partner Logo Strip -->
     <div class="swiss-partner-strip">
       <div class="swiss-partner-container">
-        <img src="/assets/brand/Header(2nd).webp" alt="Institutional Accreditations: Autonomous, IIC, Anna University, NAAC, AICTE, NBA, IdeaLab, GDG, IEEE, Rotaract" class="swiss-partner-logos-img" decoding="async" />
+        <img src="/assets/brand/Header(2nd).webp" alt="Institutional Accreditations: Autonomous, IIC, Anna University, NAAC, AICTE, NBA, IdeaLab, GDG, IEEE, Rotaract" class="swiss-partner-logos-img" decoding="async" width="1200" height="120" />
       </div>
     </div>
   </section>
@@ -219,13 +219,13 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-[0_2px_12px_rgba(15,23,42,0.04)] py-2 sm:py-2.5 px-3 sm:px-8 no-print">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
       <!-- Left: Brand Logo -->
-      <a href="/index.html" class="flex items-center group focus:outline-none flex-shrink-0" aria-label="XPLOITX Home">
-        <img src="/assets/brand/xploitx_logo.webp" alt="XPLOITX 3rd Edition Logo" class="h-9 sm:h-11 md:h-12 w-auto object-contain transition-transform group-hover:scale-105" decoding="async" />
+      <a href="/" class="flex items-center group focus:outline-none flex-shrink-0" aria-label="XPLOITX Home">
+        <img src="/assets/brand/xploitx_logo.webp" alt="XPLOITX 3rd Edition Logo" class="h-9 sm:h-11 md:h-12 w-auto object-contain transition-transform group-hover:scale-105" decoding="async" width="280" height="90" />
       </a>
 
       <!-- Center: Navigation Links -->
       <nav class="hidden lg:flex items-center bg-slate-50 border border-slate-200/90 rounded-full px-5 py-1.5 space-x-4 text-[13px] font-semibold text-slate-700" id="desktop-navbar-links" aria-label="Main Navigation">
-        <a href="/index.html" class="swiss-nav-pill">Home<span class="nav-active-indicator"></span></a>
+        <a href="/" class="swiss-nav-pill">Home<span class="nav-active-indicator"></span></a>
         <a href="/about.html" class="swiss-nav-pill">About<span class="nav-active-indicator"></span></a>
         <a href="/challenges.html" class="swiss-nav-pill">Challenges<span class="nav-active-indicator"></span></a>
         <a href="/schedule.html" class="swiss-nav-pill">Schedule<span class="nav-active-indicator"></span></a>
@@ -268,7 +268,7 @@
 
     <!-- Mobile Dropdown Navigation -->
     <div id="mobile-nav-menu" class="hidden lg:hidden border-t border-slate-200 mt-2 pt-3 pb-2 space-y-1">
-      <a href="/index.html" class="block px-3 py-2 rounded-md text-sm font-semibold text-slate-700 hover:bg-slate-100">Home</a>
+      <a href="/" class="block px-3 py-2 rounded-md text-sm font-semibold text-slate-700 hover:bg-slate-100">Home</a>
       <a href="/about.html" class="block px-3 py-2 rounded-md text-sm font-semibold text-slate-700 hover:bg-slate-100">About</a>
       <a href="/challenges.html" class="block px-3 py-2 rounded-md text-sm font-semibold text-slate-700 hover:bg-slate-100">Challenges</a>
       <a href="/schedule.html" class="block px-3 py-2 rounded-md text-sm font-semibold text-slate-700 hover:bg-slate-100">Schedule</a>
@@ -1097,7 +1097,7 @@
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-100">
               <div class="flex items-center gap-3.5">
                 <div class="w-12 h-12 rounded-xl bg-slate-50 border border-slate-200 p-1 flex items-center justify-center flex-shrink-0">
-                  <img src="/assets/brand/PEC Logo.webp" alt="PEC Crest" class="h-full w-auto object-contain" decoding="async" />
+                  <img src="/assets/brand/PEC Logo.webp" alt="PEC Crest" class="h-full w-auto object-contain" decoding="async" width="105" height="105" />
                 </div>
                 <div>
                   <div class="flex items-center gap-2">
@@ -3400,7 +3400,7 @@
 
           <div id="printable-od-letter" class="bg-white border border-slate-300 rounded-xl p-6 sm:p-10 text-black shadow-xs max-w-4xl mx-auto overflow-x-auto" style="font-family: 'Times New Roman', Georgia, serif;">
             <div class="flex items-center gap-4 pb-3 border-b border-slate-900">
-              <img src="/assets/brand/PEC Logo.webp" alt="Prathyusha Engineering College Logo" class="w-16 h-16 sm:w-20 sm:h-20 object-contain flex-shrink-0" decoding="async" />
+              <img src="/assets/brand/PEC Logo.webp" alt="Prathyusha Engineering College Logo" class="w-16 h-16 sm:w-20 sm:h-20 object-contain flex-shrink-0" decoding="async" width="105" height="105" />
               <div class="flex-1 text-center leading-tight">
                 <div class="text-base sm:text-xl font-bold uppercase tracking-wide">PRATHYUSHA ENGINEERING COLLEGE</div>
                 <div class="text-xs sm:text-sm font-bold uppercase mt-0.5">AN AUTONOMOUS INSTITUTION</div>
@@ -3411,7 +3411,7 @@
             </div>
 
             <div class="relative flex items-center justify-center pt-2 pb-3">
-              <img src="/assets/brand/xploitx_logo.webp" alt="XPLOITX" class="h-12 sm:h-14 w-auto object-contain" decoding="async" />
+              <img src="/assets/brand/xploitx_logo.webp" alt="XPLOITX" class="h-12 sm:h-14 w-auto object-contain" decoding="async" width="280" height="90" />
               <div class="sm:absolute sm:right-0 sm:top-2 text-xs sm:text-sm font-bold ml-auto">Date: ${dateStr}</div>
             </div>
 
@@ -3852,6 +3852,6 @@
     }
 
   </script>
-  <script src="/js/warzone-fx.js?v=6.0" defer></script>
+  <script src="/js/warzone-fx.min.js?v=6.1" defer></script>
 </body>
 </html>

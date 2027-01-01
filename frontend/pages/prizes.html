@@ -68,38 +68,15 @@
 
     <link rel="stylesheet" href="/css/fontawesome.min.css?v=6.4.0" />
   <link rel="stylesheet" href="/css/tailwind.css" />
-      <script src="/js/tailwind.min.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          screens: { 'xs': '420px' },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Space Grotesk', 'sans-serif'],
-            cyber: ['Orbitron', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            swissBg: '#F6F8FB',
-            xGreen: '#00E676',
-            xGreenDark: '#00C864',
-            xRed: '#EF4444',
-            xBlue: '#2563EB',
-            darkCard: '#0B101B',
-          }
-        }
-      }
-    };
-  </script>
-    <link rel="stylesheet" href="/css/styles.css?v=4.2">
+      <link rel="stylesheet" href="/css/tailwind.css?v=4.5" />
+    <link rel="stylesheet" href="/css/styles.min.css?v=4.5">
     <link rel="icon" type="image/jpeg" href="/assets/brand/Favicon.jpeg">
     <link rel="apple-touch-icon" href="/assets/brand/Favicon.jpeg">
   <link rel="preload" href="/assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/warzone.css?v=10.1" />
-  <link rel="stylesheet" href="/css/field-guide.css?v=1" media="screen" />
-  <link rel="stylesheet" href="/css/event-ui.css?v=4" media="screen" />
-  <link rel="stylesheet" href="/css/new-year-intro.css?v=1" />
+  <link rel="stylesheet" href="/css/warzone.min.css?v=10.1" />
+  <link rel="stylesheet" href="/css/field-guide.min.css?v=1" media="screen" />
+  <link rel="stylesheet" href="/css/event-ui.min.css?v=4" media="screen" />
+  <link rel="stylesheet" href="/css/new-year-intro.min.css?v=2" />
 </head>
 
 <body data-page="prizes" class="antialiased selection:bg-xGreen selection:text-slate-950 relative">
@@ -123,7 +100,7 @@
         </svg>
         <picture class="cyber-core-watermark">
             <source srcset="/assets/brand/cyber_globe_art.webp" type="image/webp" />
-            <img src="/assets/brand/cyber_globe_art.png" alt="" class="w-full h-full object-contain select-none" />
+            <img src="/assets/brand/cyber_globe_art.png" alt="" class="w-full h-full object-contain select-none" width="1024" height="1024" />
         </picture>
     </div>
 
@@ -150,7 +127,7 @@
     <!-- Tier 2: Institutional & Partner Logo Strip -->
     <div class="swiss-partner-strip">
       <div class="swiss-partner-container">
-        <img src="/assets/brand/Header(2nd).webp" alt="Institutional Accreditations &amp; Recognitions: Autonomous, IIC, Anna University, NAAC, AICTE, NBA, IdeaLab, GDG, IEEE, Rotaract" class="swiss-partner-logos-img" decoding="async" />
+        <img src="/assets/brand/Header(2nd).webp" alt="Institutional Accreditations &amp; Recognitions: Autonomous, IIC, Anna University, NAAC, AICTE, NBA, IdeaLab, GDG, IEEE, Rotaract" class="swiss-partner-logos-img" decoding="async" width="1200" height="120" />
       </div>
     </div>
   </section>
@@ -159,13 +136,13 @@
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-[0_4px_20px_rgba(15,23,42,0.05)] py-2 sm:py-3 px-3 sm:px-8">
     <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
       <!-- Left: XPLOITX Logo -->
-      <a href="/index.html" class="flex items-center group focus:outline-none flex-shrink-0" aria-label="XPLOITX Home">
-        <img src="/assets/brand/xploitx_logo.webp" alt="XPLOITX 3rd Edition Logo" class="h-8 xs:h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" decoding="async" />
+      <a href="/" class="flex items-center group focus:outline-none flex-shrink-0" aria-label="XPLOITX Home">
+        <img src="/assets/brand/xploitx_logo.webp" alt="XPLOITX 3rd Edition Logo" class="h-8 xs:h-9 sm:h-12 md:h-14 lg:h-[64px] w-auto object-contain transition-transform group-hover:scale-105" decoding="async" width="280" height="90" />
       </a>
 
             <!-- Center: Navigation Links to Separate Pages (Desktop) -->
       <nav class="hidden lg:flex items-center bg-slate-50 border border-slate-200/90 rounded-full px-6 py-2 space-x-5 text-[13.5px] font-semibold text-slate-700" id="desktop-navbar-links" aria-label="Main Navigation">
-        <a href="/index.html" class="swiss-nav-pill">Home<span class="nav-active-indicator"></span></a>
+        <a href="/" class="swiss-nav-pill">Home<span class="nav-active-indicator"></span></a>
         <a href="/about.html" class="swiss-nav-pill">About<span class="nav-active-indicator"></span></a>
         <a href="/challenges.html" class="swiss-nav-pill">Challenges<span class="nav-active-indicator"></span></a>
         <a href="/schedule.html" class="swiss-nav-pill">Schedule<span class="nav-active-indicator"></span></a>
@@ -220,13 +197,13 @@
       <div>
         <div class="flex items-center justify-between pb-4 border-b border-slate-100">
           <div class="flex items-center">
-            <img src="/assets/brand/xploitx_logo.webp" alt="XPLOITX 3rd Edition Logo" class="h-10 sm:h-12 w-auto object-contain" decoding="async" />
+            <img src="/assets/brand/xploitx_logo.webp" alt="XPLOITX 3rd Edition Logo" class="h-10 sm:h-12 w-auto object-contain" decoding="async" width="280" height="90" />
           </div>
           <button id="mobile-nav-close" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition" aria-label="Close navigation menu">✕</button>
         </div>
 
         <nav class="mt-5 flex flex-col space-y-1.5 text-sm font-semibold">
-          <a href="/index.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
+          <a href="/" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
             <i class="fas fa-home text-blue-600 text-xs"></i> Home
           </a>
           <a href="/about.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition">
@@ -349,7 +326,7 @@
                         <div class="swiss-podium-rank-badge"><i class="fas fa-medal mr-1" aria-hidden="true"></i>RUNNER UP • RANK #2</div>
                         <h3 class="swiss-podium-team-title" style="font-size: 1.3rem; color: #1D4ED8;">Second Place</h3>
                         <div style="font-size: 0.85rem; color: #64748B; margin-bottom: 15px;">National Silver Medalist Squad</div>
-                        <img src="/assets/brand/feature_trophy.jpg" alt="Silver Trophy" class="swiss-podium-trophy-img" style="filter: drop-shadow(0 4px 12px rgba(37,99,235,0.25));" decoding="async" loading="lazy">
+                        <img src="/assets/brand/feature_trophy.jpg" alt="Silver Trophy" class="swiss-podium-trophy-img" style="filter: drop-shadow(0 4px 12px rgba(37,99,235,0.25));" decoding="async" loading="lazy" width="1376" height="768">
                     </div>
                     <div>
                         <div class="swiss-podium-cash" style="color: #1D4ED8;">₹15,000</div>
@@ -364,7 +341,7 @@
                         <div class="swiss-podium-rank-badge"><i class="fas fa-crown mr-1" aria-hidden="true"></i>GRAND CHAMPION • RANK #1</div>
                         <h3 class="swiss-podium-team-title" style="font-size: 1.4rem; color: #DC2626;">First Place</h3>
                         <div style="font-size: 0.9rem; color: #64748B; margin-bottom: 15px;">National CTF Champion</div>
-                        <img src="/assets/brand/feature_trophy.jpg" alt="Championship Trophy" class="swiss-podium-trophy-img" style="filter: drop-shadow(0 6px 18px rgba(239,68,68,0.35));" decoding="async" loading="lazy">
+                        <img src="/assets/brand/feature_trophy.jpg" alt="Championship Trophy" class="swiss-podium-trophy-img" style="filter: drop-shadow(0 6px 18px rgba(239,68,68,0.35));" decoding="async" loading="lazy" width="1376" height="768">
                     </div>
                     <div>
                         <div class="swiss-podium-cash" style="color: #DC2626;">₹25,000</div>
@@ -379,7 +356,7 @@
                         <div class="swiss-podium-rank-badge"><i class="fas fa-award mr-1" aria-hidden="true"></i>2ND RUNNER UP • RANK #3</div>
                         <h3 class="swiss-podium-team-title" style="font-size: 1.3rem; color: #047857;">Third Place</h3>
                         <div style="font-size: 0.85rem; color: #64748B; margin-bottom: 15px;">National Bronze Medalist Squad</div>
-                        <img src="/assets/brand/feature_trophy.jpg" alt="Bronze Trophy" class="swiss-podium-trophy-img" style="filter: drop-shadow(0 4px 12px rgba(0,230,118,0.25));" decoding="async" loading="lazy">
+                        <img src="/assets/brand/feature_trophy.jpg" alt="Bronze Trophy" class="swiss-podium-trophy-img" style="filter: drop-shadow(0 4px 12px rgba(0,230,118,0.25));" decoding="async" loading="lazy" width="1376" height="768">
                     </div>
                     <div>
                         <div class="swiss-podium-cash" style="color: #047857;">₹10,000</div>
@@ -405,7 +382,7 @@
                         <div class="swiss-podium-rank-badge"><i class="fas fa-medal mr-1" aria-hidden="true"></i>RUNNER UP • RANK #2</div>
                         <h3 class="swiss-podium-team-title" style="font-size: 1.3rem; color: #1D4ED8;">Second Place</h3>
                         <div style="font-size: 0.85rem; color: #64748B; margin-bottom: 15px;">International Silver Squad</div>
-                        <img src="/assets/brand/feature_trophy.jpg" alt="Silver Trophy" class="swiss-podium-trophy-img" style="filter: drop-shadow(0 4px 12px rgba(37,99,235,0.25));" decoding="async" loading="lazy">
+                        <img src="/assets/brand/feature_trophy.jpg" alt="Silver Trophy" class="swiss-podium-trophy-img" style="filter: drop-shadow(0 4px 12px rgba(37,99,235,0.25));" decoding="async" loading="lazy" width="1376" height="768">
                     </div>
                     <div>
                         <div class="swiss-podium-cash" style="color: #1D4ED8;">$150</div>
@@ -420,7 +397,7 @@
                         <div class="swiss-podium-rank-badge"><i class="fas fa-crown mr-1" aria-hidden="true"></i>GLOBAL CHAMPION • RANK #1</div>
                         <h3 class="swiss-podium-team-title" style="font-size: 1.4rem; color: #DC2626;">First Place</h3>
                         <div style="font-size: 0.9rem; color: #64748B; margin-bottom: 15px;">International CTF Champion</div>
-                        <img src="/assets/brand/feature_trophy.jpg" alt="Championship Trophy" class="swiss-podium-trophy-img" style="filter: drop-shadow(0 6px 18px rgba(239,68,68,0.35));" decoding="async" loading="lazy">
+                        <img src="/assets/brand/feature_trophy.jpg" alt="Championship Trophy" class="swiss-podium-trophy-img" style="filter: drop-shadow(0 6px 18px rgba(239,68,68,0.35));" decoding="async" loading="lazy" width="1376" height="768">
                     </div>
                     <div>
                         <div class="swiss-podium-cash" style="color: #DC2626;">$250</div>
@@ -435,7 +412,7 @@
                         <div class="swiss-podium-rank-badge"><i class="fas fa-award mr-1" aria-hidden="true"></i>2ND RUNNER UP • RANK #3</div>
                         <h3 class="swiss-podium-team-title" style="font-size: 1.3rem; color: #047857;">Third Place</h3>
                         <div style="font-size: 0.85rem; color: #64748B; margin-bottom: 15px;">International Bronze Squad</div>
-                        <img src="/assets/brand/feature_trophy.jpg" alt="Bronze Trophy" class="swiss-podium-trophy-img" style="filter: drop-shadow(0 4px 12px rgba(0,230,118,0.25));" decoding="async" loading="lazy">
+                        <img src="/assets/brand/feature_trophy.jpg" alt="Bronze Trophy" class="swiss-podium-trophy-img" style="filter: drop-shadow(0 4px 12px rgba(0,230,118,0.25));" decoding="async" loading="lazy" width="1376" height="768">
                     </div>
                     <div>
                         <div class="swiss-podium-cash" style="color: #047857;">$100</div>
@@ -524,8 +501,8 @@
       <div class="swiss-footer-grid">
         <!-- Brand & Actions -->
         <div class="swiss-footer-brand">
-          <a href="/index.html" class="inline-block" aria-label="XPLOITX Home">
-            <img src="/assets/brand/xploitx_logo.webp" alt="XPLOITX 2027 Logo" class="swiss-footer-logo" decoding="async" loading="lazy" />
+          <a href="/" class="inline-block" aria-label="XPLOITX Home">
+            <img src="/assets/brand/xploitx_logo.webp" alt="XPLOITX 2027 Logo" class="swiss-footer-logo" decoding="async" loading="lazy" width="280" height="90" />
           </a>
           <p class="swiss-footer-tagline">
             A global platform for the next generation of cybersecurity talent. Think. Exploit. Defend.
@@ -542,7 +519,7 @@
         <div class="swiss-footer-links-col">
           <h4>Quick Links</h4>
           <ul>
-            <li><a href="/index.html">Home</a></li>
+            <li><a href="/">Home</a></li>
             <li><a href="/about.html">About</a></li>
             <li><a href="/challenges.html">Challenges</a></li>
             <li><a href="/schedule.html">Schedule</a></li>
@@ -567,7 +544,7 @@
           <h4>Organized By</h4>
           <div class="swiss-org-card" style="align-items: flex-start;">
             <a href="https://prathyusha.edu.in/rt-department/cybersecurity/" target="_blank" rel="noopener noreferrer" class="flex-shrink-0" title="Department of Cyber Security — Prathyusha Engineering College">
-              <img src="/assets/brand/PEC Logo.webp" alt="Prathyusha Engineering College" class="swiss-org-logo" decoding="async" loading="lazy" />
+              <img src="/assets/brand/PEC Logo.webp" alt="Prathyusha Engineering College" class="swiss-org-logo" decoding="async" loading="lazy" width="105" height="105" />
             </a>
             <div class="swiss-org-text">
               <a href="https://prathyusha.edu.in/rt-department/cybersecurity/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit;">
@@ -596,8 +573,8 @@
     </div>
   </footer>
 
-    <script src="/js/script.js?v=5.0"></script>
-  <script src="/js/warzone-fx.js?v=6.0" defer></script>
+    <script src="/js/script.min.js?v=5.0"></script>
+  <script src="/js/warzone-fx.min.js?v=6.1" defer></script>
 </body>
 
 </html>
