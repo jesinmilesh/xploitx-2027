@@ -7,13 +7,16 @@
 (function () {
   var EXPIRES_AT = Date.parse('2027-01-06T23:59:59+05:30');
   var SESSION_KEY = 'xploitx_ny2027_seen';
-  var DURATION_MS = 3400;
+  var DURATION_MS = 2600;
 
   var forced = window.location.search && window.location.search.indexOf('ny2027=1') !== -1;
   if (!forced && Date.now() > EXPIRES_AT) return;
 
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reducedMotion && !forced) return;
+  if (reducedMotion && !forced) {
+    try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (_) {}
+    return;
+  }
 
   if (!forced) {
     try {
