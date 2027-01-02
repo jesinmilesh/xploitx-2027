@@ -334,7 +334,7 @@
   width: min(88vw, 680px);
   opacity: 0;
   transform: translateY(16px) scale(0.9);
-  filter: blur(4px);
+  will-change: transform, opacity;
   animation: nyYearEmerge 0.85s 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 .ny-year-svg {
@@ -424,16 +424,16 @@
   to { transform: translate3d(120%, 0, 0); }
 }
 @keyframes nyGridAdvance {
-  from { background-position: 0 0, 0 0; }
-  to { background-position: 0 0, 0 42px; }
+  from { transform: rotateX(62deg) translate3d(0, 0, 0); }
+  to { transform: rotateX(62deg) translate3d(0, 42px, 0); }
 }
 @keyframes nyCameraPush {
   from { transform: scale(0.965) translate3d(0, 8px, 0); }
   to { transform: scale(1.02) translate3d(0, 0, 0); }
 }
 @keyframes nyYearEmerge {
-  0% { opacity: 0; transform: translateY(16px) scale(0.9); filter: blur(4px); }
-  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  0% { opacity: 0; transform: translateY(16px) scale(0.9); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 @keyframes nyRevealUp {
   to { opacity: 1; transform: translateY(0); }

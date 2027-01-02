@@ -197,7 +197,7 @@
 
       function explode(x, y, palette) {
         rings.push({ x: x, y: y, r: 8, maxR: 72 + Math.random() * 44, alpha: 0.45, color: palette[0] });
-        var count = window.innerWidth < 640 ? 44 : 68;
+        var count = window.innerWidth < 640 ? 28 : 42;
         for (var i = 0; i < count; i++) {
           var isInner = i % 3 === 0;
           var ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.09;

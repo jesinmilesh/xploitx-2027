@@ -216,7 +216,6 @@ header.sticky { position: sticky !important; z-index: 40 !important; }
 }
 
 /* Native Cross-Document View Transitions */
-@view-transition { navigation: auto; }
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 0.24s;
